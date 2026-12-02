@@ -128,11 +128,11 @@ const rows = lines.map((line, index) => {
 const hash = (values) => createHash("sha256").update(JSON.stringify(values)).digest("hex");
 const contracts = {
   name: "cde7b7edbd114528e621a752c2d8ecff7fd09b5e5305fc3866b27517694a69fe",
-  href: "ed325d60697fc9be3b0f343d288d56de474e29af6c0f638da90f20c3a95c3038",
+  href: "5bdc6254839d9f9b93579d305d1e0dda2934176ba1afeef37e7a7d4946f109ed",
   logo: "9fc1113e2e37183666e9470b085ff1c34f401fe7699b114a65daee9195cf0e34",
   state: "f16f85dbabf87f276359cbdbb1b924ec62a9c010068ed4bdb0cfb02d0ca5b8e9",
   about: "2eba8ba392ffb5e08027814facf63bc1dca37371fd25576002bcab337e6eb99c",
-  evidence: "d291bd3b423f02a2e9399c0b351e4fc81dd91e5541887efabb39772c567e8ea0",
+  evidence: "64144ac7005cfc0f5cb8519517682aba92ca67a7c008a601e27e1cb6af0ce55d",
 };
 
 for (const [field, expected] of Object.entries(contracts)) {

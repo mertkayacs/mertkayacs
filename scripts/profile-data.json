@@ -397,7 +397,13 @@
               "logo": "hf-hub.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "Hugging Face's Python client for the Hub's models and datasets, downloaded 233M times a month from PyPI."
+              "about": "Hugging Face's Python client for the Hub's models and datasets, downloaded 233M times a month from PyPI.",
+              "evidence": [
+                {
+                  "text": "#5514 credit",
+                  "href": "https://github.com/huggingface/huggingface_hub/pull/5514"
+                }
+              ]
             },
             {
               "name": "DeepSeek Harness",
@@ -409,7 +415,7 @@
             },
             {
               "name": "Ollama",
-              "href": "https://github.com/ollama/ollama/pull/19110",
+              "href": "https://github.com/ollama/ollama/pulls?q=is%3Apr+author%3Amertkayacs",
               "logo": "ollama.png",
               "logoDark": "ollama-on-dark.png",
               "state": "In progress",
