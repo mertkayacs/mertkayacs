@@ -99,9 +99,9 @@
           ],
           "downloads": {
             "label": "npm",
-            "message": "8,790",
+            "message": "12,831",
             "logo": "npm",
-            "alt": "8,790 npm downloads",
+            "alt": "12,831 npm downloads",
             "link": "https://www.npmjs.com/package/reevesagents"
           }
         },
@@ -122,9 +122,9 @@
           ],
           "downloads": {
             "label": "Hugging Face",
-            "message": "4,747",
+            "message": "7,452",
             "logo": "huggingface",
-            "alt": "4,747 Hugging Face model downloads",
+            "alt": "7,452 Hugging Face model downloads",
             "link": "https://huggingface.co/collections/mertkayacs/jevalt-decision-models"
           }
         },
@@ -139,10 +139,10 @@
           ],
           "downloads": {
             "label": "Hugging Face",
-            "message": "1,882",
+            "message": "3,064",
             "logo": "huggingface",
-            "alt": "1,882 Hugging Face downloads",
-            "link": "https://huggingface.co/mertkayacs/xdfdet"
+            "alt": "3,064 Hugging Face downloads",
+            "link": "https://huggingface.co/eschatialabs/xdfdet"
           }
         },
         {
@@ -156,10 +156,10 @@
           ],
           "downloads": {
             "label": "Hugging Face",
-            "message": "2,650",
+            "message": "3,857",
             "logo": "huggingface",
-            "alt": "Tholos-2B: 2,650 Hugging Face downloads",
-            "link": "https://huggingface.co/mertkayacs/Tholos-2B"
+            "alt": "Tholos-2B: 3,857 Hugging Face downloads",
+            "link": "https://huggingface.co/eschatialabs/Tholos-2B"
           }
         },
         {
@@ -173,9 +173,9 @@
           ],
           "downloads": {
             "label": "npm",
-            "message": "2,340",
+            "message": "2,607",
             "logo": "npm",
-            "alt": "2,340 npm downloads",
+            "alt": "2,607 npm downloads",
             "link": "https://www.npmjs.com/package/ultramod"
           }
         },
@@ -190,7 +190,7 @@
           ]
         }
       ],
-      "note": "Download counts from 7 November 2026: 12,997 on Hugging Face (9,279 for models, 3,718 for datasets) and 11,130 on npm."
+      "note": "Download counts from 6 December 2026: 19,430 on Hugging Face (14,373 for models, 5,057 for datasets) and 15,438 on npm."
     },
     "career": [
       {
@@ -624,14 +624,6 @@
               "about": "OpenAI's coding agent for the terminal, downloaded 118M times a month from npm."
             },
             {
-              "name": "agent-browser",
-              "href": "https://github.com/vercel-labs/agent-browser/pull/2848",
-              "logo": "agent-browser.png",
-              "state": "In progress",
-              "kind": "Bug fix",
-              "about": "Vercel Labs' agent-browser gives AI agents a browser they drive from the shell, downloaded 12M times a month from npm."
-            },
-            {
               "name": "Matplotlib",
               "href": "https://github.com/matplotlib/matplotlib/pull/32539",
               "logo": "matplotlib.png",
@@ -693,7 +685,7 @@
               "href": "https://github.com/heygen-com/hyperframes/pull/7253",
               "logo": "hyperframes.png",
               "state": "Merged",
-              "kind": "Bug fix",
+              "kind": "Bug fixes",
               "about": "HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 6.1M times a month from npm.",
               "evidence": [
                 {

@@ -37,13 +37,13 @@
       <a href="https://github.com/mertkayacs/reevesagents"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/reevesagents/master/docs/brand/svg/reevesagents-logo-on-dark.svg"><img alt="ReevesAgents" src="https://raw.githubusercontent.com/mertkayacs/reevesagents/master/docs/brand/svg/reevesagents-logo-on-light.svg" width="236"></picture></a>
       <p>Runs Claude Code, Codex and 20+ other coding assistants side by side in one terminal, with one of them coordinating the rest.</p>
       <a href="https://github.com/mertkayacs/reevesagents"><img alt="ReevesAgents GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/reevesagents?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://www.npmjs.com/package/reevesagents"><img alt="8,790 npm downloads" src="https://img.shields.io/badge/npm-8%2C790-1E2A38?style=flat-square&logo=npm&logoColor=white"></a>
+      <a href="https://www.npmjs.com/package/reevesagents"><img alt="12,831 npm downloads" src="https://img.shields.io/badge/npm-12%2C831-1E2A38?style=flat-square&logo=npm&logoColor=white"></a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/jevalt"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-dark.svg"><img alt="JevAlt" src="https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-light.svg" width="137"></picture></a>
       <p>The three 4B decision models for English, Turkish and German behind <a href="https://emberwick.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-card">Emberwick</a>, a medieval village you play in the browser.</p>
       <a href="https://github.com/mertkayacs/jevalt"><img alt="JevAlt GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/jevalt?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://huggingface.co/collections/mertkayacs/jevalt-decision-models"><img alt="4,747 Hugging Face model downloads" src="https://img.shields.io/badge/Hugging%20Face-4%2C747-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
+      <a href="https://huggingface.co/collections/mertkayacs/jevalt-decision-models"><img alt="7,452 Hugging Face model downloads" src="https://img.shields.io/badge/Hugging%20Face-7%2C452-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
     </td>
   </tr>
   <tr>
@@ -51,13 +51,13 @@
       <a href="https://github.com/mertkayacs/xdfdet"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/xdfdet/main/docs/brand/svg/xdfdet-logo-on-dark.svg"><img alt="xdfdet" src="https://raw.githubusercontent.com/mertkayacs/xdfdet/main/docs/brand/svg/xdfdet-logo-on-light.svg" width="143"></picture></a>
       <p>Explainable deepfake detection: eight EfficientNet-B4 models with Grad-CAM evidence, the code behind the MSc thesis and the IEEE UBMK 2026 paper.</p>
       <a href="https://github.com/mertkayacs/xdfdet"><img alt="xdfdet GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/xdfdet?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://huggingface.co/mertkayacs/xdfdet"><img alt="1,882 Hugging Face downloads" src="https://img.shields.io/badge/Hugging%20Face-1%2C882-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
+      <a href="https://huggingface.co/eschatialabs/xdfdet"><img alt="3,064 Hugging Face downloads" src="https://img.shields.io/badge/Hugging%20Face-3%2C064-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/tholos"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/tholos/main/docs/brand/svg/tholos-logo-on-dark.svg"><img alt="Tholos" src="https://raw.githubusercontent.com/mertkayacs/tholos/main/docs/brand/svg/tholos-logo-on-light.svg" width="151"></picture></a>
       <p>Small local assistants that share tables, notes and a task board, every action behind a rule.</p>
       <a href="https://github.com/mertkayacs/tholos"><img alt="Tholos GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/tholos?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://huggingface.co/mertkayacs/Tholos-2B"><img alt="Tholos-2B: 2,650 Hugging Face downloads" src="https://img.shields.io/badge/Hugging%20Face-2%2C650-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
+      <a href="https://huggingface.co/eschatialabs/Tholos-2B"><img alt="Tholos-2B: 3,857 Hugging Face downloads" src="https://img.shields.io/badge/Hugging%20Face-3%2C857-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
     </td>
   </tr>
   <tr>
@@ -65,7 +65,7 @@
       <a href="https://github.com/mertkayacs/ultramod"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/ultramod/main/docs/brand/svg/ultramod-logo-on-dark.svg"><img alt="Ultra Mod" src="https://raw.githubusercontent.com/mertkayacs/ultramod/main/docs/brand/svg/ultramod-logo-on-light.svg" width="196"></picture></a>
       <p>The all-in-one mod pack for Claude Code, with ten mods in one plugin.</p>
       <a href="https://github.com/mertkayacs/ultramod"><img alt="Ultra Mod GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/ultramod?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://www.npmjs.com/package/ultramod"><img alt="2,340 npm downloads" src="https://img.shields.io/badge/npm-2%2C340-1E2A38?style=flat-square&logo=npm&logoColor=white"></a>
+      <a href="https://www.npmjs.com/package/ultramod"><img alt="2,607 npm downloads" src="https://img.shields.io/badge/npm-2%2C607-1E2A38?style=flat-square&logo=npm&logoColor=white"></a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/jevoss"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/jevoss/main/docs/brand/svg/jevoss-logo-on-dark.svg"><img alt="JevOss" src="https://raw.githubusercontent.com/mertkayacs/jevoss/main/docs/brand/svg/jevoss-logo-on-light.svg" width="147"></picture></a>
@@ -75,7 +75,7 @@
   </tr>
 </table>
 
-<p align="center"><sub>Download counts from 7 November 2026: 12,997 on Hugging Face (9,279 for models, 3,718 for datasets) and 11,130 on npm.</sub></p>
+<p align="center"><sub>Download counts from 6 December 2026: 19,430 on Hugging Face (14,373 for models, 5,057 for datasets) and 15,438 on npm.</sub></p>
 
 ## About
 
@@ -142,7 +142,6 @@ Also: SQL, NLTK, Weaviate.
 - <a href="https://github.com/DietrichGebert/ponytail/pull/1363"><img src="assets/logos/ponytail.png" height="16" alt="" align="absmiddle"> <b>Ponytail</b></a> · In progress · Bug fix · With 205K GitHub stars, Ponytail steers coding agents toward only the code a task needs. ([issue #1362](https://github.com/DietrichGebert/ponytail/issues/1362))
 - <a href="https://github.com/ollama/ollama/pulls?q=is%3Apr+author%3Amertkayacs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/ollama-on-dark.png"><img src="assets/logos/ollama.png" height="16" alt="" align="absmiddle"></picture> <b>Ollama</b></a> · In progress · Bug fixes · Ollama runs open models on your own machine or in the cloud; its Docker image has been pulled 210M times.
 - <a href="https://github.com/openai/codex/issues/56057"><img src="assets/logos/codex.png" height="16" alt="" align="absmiddle"> <b>Codex</b></a> · In progress · Bug report · OpenAI's coding agent for the terminal, downloaded 118M times a month from npm.
-- <a href="https://github.com/vercel-labs/agent-browser/pull/2848"><img src="assets/logos/agent-browser.png" height="16" alt="" align="absmiddle"> <b>agent-browser</b></a> · In progress · Bug fix · Vercel Labs' agent-browser gives AI agents a browser they drive from the shell, downloaded 12M times a month from npm.
 - <a href="https://github.com/matplotlib/matplotlib/pull/32539"><img src="assets/logos/matplotlib.png" height="16" alt="" align="absmiddle"> <b>Matplotlib</b></a> · In progress · Bug fix · Matplotlib makes static, animated and interactive plots in Python, downloaded 210M times a month from PyPI.
 - <a href="https://github.com/huggingface/datasets/pulls?q=is%3Apr+author%3Amertkayacs"><img src="assets/logos/hf-datasets.png" height="16" alt="" align="absmiddle"> <b>Datasets</b></a> · In progress · Bug fixes · Hugging Face's library for loading and processing machine learning datasets, downloaded 64M times a month from PyPI.
 - <a href="https://github.com/huggingface/accelerate/pull/4616"><img src="assets/logos/accelerate.png" height="16" alt="" align="absmiddle"> <b>Accelerate</b></a> · In progress · Bug fixes · Hugging Face's Accelerate launches and trains PyTorch models on almost any device or distributed setup, downloaded 25M times a month from PyPI. ([#4617](https://github.com/huggingface/accelerate/pull/4617))
@@ -154,7 +153,7 @@ Also: SQL, NLTK, Weaviate.
 <details>
 <summary><b>Widely used developer tools</b></summary>
 
-- <a href="https://github.com/heygen-com/hyperframes/pull/7253"><img src="assets/logos/hyperframes.png" height="16" alt="" align="absmiddle"> <b>HyperFrames</b></a> · Merged · Bug fix · HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 6.1M times a month from npm. ([#9383](https://github.com/heygen-com/hyperframes/pull/9383), [#9384](https://github.com/heygen-com/hyperframes/pull/9384))
+- <a href="https://github.com/heygen-com/hyperframes/pull/7253"><img src="assets/logos/hyperframes.png" height="16" alt="" align="absmiddle"> <b>HyperFrames</b></a> · Merged · Bug fixes · HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 6.1M times a month from npm. ([#9383](https://github.com/heygen-com/hyperframes/pull/9383), [#9384](https://github.com/heygen-com/hyperframes/pull/9384))
 - <a href="https://github.com/bilawalsidhu/gods-eye-view/pull/1585"><img src="assets/logos/gods-eye-view.png" height="16" alt="" align="absmiddle"> <b>God's Eye View</b></a> · Merged · Bug fix · God's Eye View puts live public data on an explorable globe, with 68K GitHub stars.
 - <a href="https://github.com/Gathin23/cleanyourtv/pull/3398"><img src="assets/logos/cleanyourtv.png" height="16" alt="" align="absmiddle"> <b>CleanYourTV</b></a> · Merged · Bug fix · CleanYourTV disables unwanted software on Android TV and Google TV over Wi-Fi, starred 63K times on GitHub.
 - <a href="https://github.com/JustVugg/colibri/pull/2609"><img src="assets/logos/colibri.png" height="16" alt="" align="absmiddle"> <b>colibrì</b></a> · Merged · Bug fix · colibrì runs large open mixture-of-experts models on hardware you already have, with 55K GitHub stars.
