@@ -84,17 +84,18 @@ assert.deepEqual(
 );
 assert.deepEqual(
   groups.map((match) => match[2].split("\n").filter((line) => line.startsWith("- <a ")).length),
-  [13, 16, 4],
+  [16, 21, 5],
   "Contributions moved between groups.",
 );
 
 const lines = openSource[1].split("\n").filter((line) => line.startsWith("- <a "));
 const expectedLabels = [
-  "Bug fixes", "Official plugin and bug fixes", "Bug fix and tests", "Bug fix", "Bug fix", "Bug fix",
-  "Bug report", "Bug fixes", "Bug fix", "Bug report", "Bug fix", "Bug fixes", "Bug fix",
-  "Bug fix", "Bug fix", "Bug fix", "Bug fix", "Bug fix", "Bug fix", "Bug fix", "Bug fix",
-  "Bug fix", "New feature", "Bug fixes", "Bug fix", "Bug fix", "Bug fix", "Bug fix", "Bug fix",
-  "Bug fix", "Bug fixes", "Bug fix", "Bug report",
+  "Bug fixes", "Official plugin and bug fixes", "Bug fix and tests", "Bug fix", "Bug fixes", "Bug fix", "Bug report",
+  "Bug fix", "Bug fixes", "Bug report", "Bug fix", "Bug fix", "Bug fixes", "Bug fixes",
+  "Bug fix", "Bug fixes", "Bug fix", "Bug fix", "Bug fix", "Bug fix", "Bug fix",
+  "Bug fix", "Bug fixes", "Bug fix", "Bug fix", "Bug fixes", "Bug fix", "Bug fix",
+  "Bug fix", "New feature", "Bug fixes", "Bug fixes", "Bug fix", "Bug fix", "Bug fix",
+  "Bug fix", "Bug fix", "Bug fix", "Bug fixes", "Bug fix", "Bug report", "Bug fixes",
 ];
 
 assert.equal(lines.length, expectedLabels.length, "Contribution count changed.");
@@ -127,12 +128,12 @@ const rows = lines.map((line, index) => {
 
 const hash = (values) => createHash("sha256").update(JSON.stringify(values)).digest("hex");
 const contracts = {
-  name: "cde7b7edbd114528e621a752c2d8ecff7fd09b5e5305fc3866b27517694a69fe",
-  href: "5bdc6254839d9f9b93579d305d1e0dda2934176ba1afeef37e7a7d4946f109ed",
-  logo: "9fc1113e2e37183666e9470b085ff1c34f401fe7699b114a65daee9195cf0e34",
-  state: "f16f85dbabf87f276359cbdbb1b924ec62a9c010068ed4bdb0cfb02d0ca5b8e9",
-  about: "2eba8ba392ffb5e08027814facf63bc1dca37371fd25576002bcab337e6eb99c",
-  evidence: "64144ac7005cfc0f5cb8519517682aba92ca67a7c008a601e27e1cb6af0ce55d",
+  name: "4ba6866bb9251e9d6554c37a11f10eff61f97c60286318196bf2de1f39333f0f",
+  href: "c2b5b521e860c5e446b1f5ec10779c8e53b872eb64bf5e2dad22660f00f5aec0",
+  logo: "148de78207adaeb1a632c0657c0345bf2cc9de933ff1995684d978f501100e0f",
+  state: "7eb3f8ed2d6f44d86fb12d42ddc38ce55028ce212e577763d7e078cc45ef0467",
+  about: "5ae6f06bc01dcae378aefbd2a1371f0f77588a6252a0d9086c76fa7f7ddbfb7d",
+  evidence: "1ff7753602d9d2dabfeb7c82c8db72f0a1d544bae09e04a235d7faf18f6166e5",
 };
 
 for (const [field, expected] of Object.entries(contracts)) {
@@ -158,4 +159,4 @@ assert.ok(!/[–—]/.test(readme), "Em or en dash found.");
 assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u.test(readme), "Emoji found.");
 assert.ok(!/avatars\.githubusercontent\.com|gravatar\.com/i.test(readme), "A profile photo is linked.");
 
-console.log("README contract: generated from profile-data.json; header, 6 project cards, closed details, paper line, activity cards and views badge in place; 33 contribution lines (13, 16, 4); order, states, labels, about sentences, logos, links and evidence match.");
+console.log("README contract: generated from profile-data.json; header, 6 project cards, closed details, paper line, activity cards and views badge in place; 42 contribution lines (16, 21, 5); order, states, labels, about sentences, logos, links and evidence match.");

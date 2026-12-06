@@ -232,85 +232,254 @@
         {
           "label": "Languages",
           "items": [
-            { "name": "Python", "icon": "py" },
-            { "name": "TypeScript", "icon": "ts" },
-            { "name": "JavaScript", "icon": "js" },
-            { "name": "Java", "icon": "java" },
-            { "name": "Go", "icon": "go" },
-            { "name": "C++", "icon": "cpp" },
-            { "name": "C#", "icon": "cs" },
-            { "name": "Dart", "icon": "dart" },
-            { "name": "PHP", "icon": "php" },
-            { "name": "Bash", "icon": "bash" }
+            {
+              "name": "Python",
+              "icon": "py"
+            },
+            {
+              "name": "TypeScript",
+              "icon": "ts"
+            },
+            {
+              "name": "JavaScript",
+              "icon": "js"
+            },
+            {
+              "name": "Java",
+              "icon": "java"
+            },
+            {
+              "name": "Go",
+              "icon": "go"
+            },
+            {
+              "name": "C++",
+              "icon": "cpp"
+            },
+            {
+              "name": "C#",
+              "icon": "cs"
+            },
+            {
+              "name": "Dart",
+              "icon": "dart"
+            },
+            {
+              "name": "PHP",
+              "icon": "php"
+            },
+            {
+              "name": "Bash",
+              "icon": "bash"
+            }
           ]
         },
         {
           "label": "AI and data",
           "items": [
-            { "name": "PyTorch", "icon": "pytorch" },
-            { "name": "TensorFlow", "icon": "tensorflow" },
-            { "name": "Keras", "tile": "keras" },
-            { "name": "Hugging Face", "tile": "huggingface" },
-            { "name": "scikit-learn", "icon": "sklearn" },
-            { "name": "OpenCV", "icon": "opencv" },
-            { "name": "Jupyter", "tile": "jupyter" },
-            { "name": "Kaggle", "tile": "kaggle" },
-            { "name": "Ollama", "tile": "ollama" },
-            { "name": "Gradio", "tile": "gradio" },
-            { "name": "Streamlit", "tile": "streamlit" }
+            {
+              "name": "PyTorch",
+              "icon": "pytorch"
+            },
+            {
+              "name": "TensorFlow",
+              "icon": "tensorflow"
+            },
+            {
+              "name": "Keras",
+              "tile": "keras"
+            },
+            {
+              "name": "Hugging Face",
+              "tile": "huggingface"
+            },
+            {
+              "name": "scikit-learn",
+              "icon": "sklearn"
+            },
+            {
+              "name": "OpenCV",
+              "icon": "opencv"
+            },
+            {
+              "name": "Jupyter",
+              "tile": "jupyter"
+            },
+            {
+              "name": "Kaggle",
+              "tile": "kaggle"
+            },
+            {
+              "name": "Ollama",
+              "tile": "ollama"
+            },
+            {
+              "name": "Gradio",
+              "tile": "gradio"
+            },
+            {
+              "name": "Streamlit",
+              "tile": "streamlit"
+            }
           ]
         },
         {
           "label": "Web, apps and games",
           "items": [
-            { "name": "React", "icon": "react" },
-            { "name": "Next.js", "icon": "nextjs" },
-            { "name": "Astro", "icon": "astro" },
-            { "name": "Vue.js", "icon": "vue" },
-            { "name": "Node.js", "icon": "nodejs" },
-            { "name": "FastAPI", "icon": "fastapi" },
-            { "name": "Flask", "icon": "flask" },
-            { "name": "Tailwind CSS", "icon": "tailwind" },
-            { "name": "Vite", "icon": "vite" },
-            { "name": "Flutter", "icon": "flutter" },
-            { "name": "Firebase", "icon": "firebase" },
-            { "name": "Unity", "icon": "unity" },
-            { "name": "htmx", "icon": "htmx" }
+            {
+              "name": "React",
+              "icon": "react"
+            },
+            {
+              "name": "Next.js",
+              "icon": "nextjs"
+            },
+            {
+              "name": "Astro",
+              "icon": "astro"
+            },
+            {
+              "name": "Vue.js",
+              "icon": "vue"
+            },
+            {
+              "name": "Node.js",
+              "icon": "nodejs"
+            },
+            {
+              "name": "FastAPI",
+              "icon": "fastapi"
+            },
+            {
+              "name": "Flask",
+              "icon": "flask"
+            },
+            {
+              "name": "Tailwind CSS",
+              "icon": "tailwind"
+            },
+            {
+              "name": "Vite",
+              "icon": "vite"
+            },
+            {
+              "name": "Flutter",
+              "icon": "flutter"
+            },
+            {
+              "name": "Firebase",
+              "icon": "firebase"
+            },
+            {
+              "name": "Unity",
+              "icon": "unity"
+            },
+            {
+              "name": "htmx",
+              "icon": "htmx"
+            }
           ]
         },
         {
           "label": "Databases",
           "items": [
-            { "name": "PostgreSQL", "icon": "postgres" },
-            { "name": "MySQL", "icon": "mysql" },
-            { "name": "SQLite", "icon": "sqlite" },
-            { "name": "Neo4j", "tile": "neo4j" },
-            { "name": "Supabase", "icon": "supabase" }
+            {
+              "name": "PostgreSQL",
+              "icon": "postgres"
+            },
+            {
+              "name": "MySQL",
+              "icon": "mysql"
+            },
+            {
+              "name": "SQLite",
+              "icon": "sqlite"
+            },
+            {
+              "name": "Neo4j",
+              "tile": "neo4j"
+            },
+            {
+              "name": "Supabase",
+              "icon": "supabase"
+            }
           ]
         },
         {
           "label": "Infrastructure and tools",
           "items": [
-            { "name": "Docker", "icon": "docker" },
-            { "name": "Linux", "icon": "linux" },
-            { "name": "Ubuntu", "icon": "ubuntu" },
-            { "name": "Arch", "icon": "arch" },
-            { "name": "Git", "icon": "git" },
-            { "name": "GitHub Actions", "icon": "githubactions" },
-            { "name": "Cloudflare", "icon": "cloudflare" },
-            { "name": "Azure", "icon": "azure" },
-            { "name": "Nginx", "icon": "nginx" },
-            { "name": "Ansible", "icon": "ansible" },
-            { "name": "Grafana", "icon": "grafana" },
-            { "name": "Prometheus", "icon": "prometheus" },
-            { "name": "Arduino", "icon": "arduino" },
-            { "name": "npm", "icon": "npm" },
-            { "name": "pnpm", "icon": "pnpm" },
-            { "name": "LaTeX", "icon": "latex" }
+            {
+              "name": "Docker",
+              "icon": "docker"
+            },
+            {
+              "name": "Linux",
+              "icon": "linux"
+            },
+            {
+              "name": "Ubuntu",
+              "icon": "ubuntu"
+            },
+            {
+              "name": "Arch",
+              "icon": "arch"
+            },
+            {
+              "name": "Git",
+              "icon": "git"
+            },
+            {
+              "name": "GitHub Actions",
+              "icon": "githubactions"
+            },
+            {
+              "name": "Cloudflare",
+              "icon": "cloudflare"
+            },
+            {
+              "name": "Azure",
+              "icon": "azure"
+            },
+            {
+              "name": "Nginx",
+              "icon": "nginx"
+            },
+            {
+              "name": "Ansible",
+              "icon": "ansible"
+            },
+            {
+              "name": "Grafana",
+              "icon": "grafana"
+            },
+            {
+              "name": "Prometheus",
+              "icon": "prometheus"
+            },
+            {
+              "name": "Arduino",
+              "icon": "arduino"
+            },
+            {
+              "name": "npm",
+              "icon": "npm"
+            },
+            {
+              "name": "pnpm",
+              "icon": "pnpm"
+            },
+            {
+              "name": "LaTeX",
+              "icon": "latex"
+            }
           ]
         }
       ],
-      "also": ["SQL", "NLTK", "Weaviate"]
+      "also": [
+        "SQL",
+        "NLTK",
+        "Weaviate"
+      ]
     },
     "openSource": {
       "groups": [
@@ -323,7 +492,7 @@
               "logo": "rea.png",
               "state": "Credited",
               "kind": "Bug fixes",
-              "about": "rea gives AI agents tools for reverse engineering software, downloaded 1.66M times a month from npm.",
+              "about": "rea gives AI agents tools for reverse engineering software, downloaded 1.38M times a month from npm.",
               "evidence": [
                 {
                   "text": "6.8.0",
@@ -345,7 +514,7 @@
               "logo": "hermes-agent.png",
               "state": "Merged",
               "kind": "Official plugin and bug fixes",
-              "about": "Nous Research's open agent that learns from experience and remembers across sessions, with 261K GitHub stars.",
+              "about": "Nous Research's open agent that learns from experience and remembers across sessions, with 269K GitHub stars.",
               "evidence": [
                 {
                   "text": "Hermes Marketplace",
@@ -367,7 +536,7 @@
               "logo": "hermes-agent.png",
               "state": "Merged",
               "kind": "Bug fix and tests",
-              "about": "The official plugin collection for Hermes Agent, starred 607 times on GitHub.",
+              "about": "The official plugin collection for Hermes Agent, starred 871 times on GitHub.",
               "evidence": [
                 {
                   "text": "#7",
@@ -376,20 +545,30 @@
               ]
             },
             {
-              "name": "Claude-Mem",
-              "href": "https://github.com/thedotmack/claude-mem/pull/5407",
-              "logo": "claude-mem.png",
-              "state": "Merged",
-              "kind": "Bug fix",
-              "about": "Claude-Mem gives Claude Code a memory that carries across sessions, with 114K GitHub stars."
-            },
-            {
               "name": "VoiceStudio",
               "href": "https://github.com/debpalash/VoiceStudio/pull/3827",
               "logo": "voice-studio.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "VoiceStudio clones voices, dubs and transcribes on your own device, with 102K GitHub stars."
+              "about": "VoiceStudio clones voices, dubs and transcribes on your own device, with 124K GitHub stars."
+            },
+            {
+              "name": "Claude-Mem",
+              "href": "https://github.com/thedotmack/claude-mem/pull/5407",
+              "logo": "claude-mem.png",
+              "state": "Merged",
+              "kind": "Bug fixes",
+              "about": "Claude-Mem gives Claude Code a memory that carries across sessions, with 122K GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#6735",
+                  "href": "https://github.com/thedotmack/claude-mem/pull/6735"
+                },
+                {
+                  "text": "v17.2.1",
+                  "href": "https://github.com/thedotmack/claude-mem/releases/tag/v17.2.1"
+                }
+              ]
             },
             {
               "name": "Hugging Face Hub",
@@ -397,7 +576,7 @@
               "logo": "hf-hub.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "Hugging Face's Python client for the Hub's models and datasets, downloaded 233M times a month from PyPI.",
+              "about": "Hugging Face's Python client for the Hub's models and datasets, downloaded 309M times a month from PyPI.",
               "evidence": [
                 {
                   "text": "#5514 credit",
@@ -411,16 +590,7 @@
               "logo": "deepseek-harness.png",
               "state": "In progress",
               "kind": "Bug report",
-              "about": "DeepSeek's agent harness, where every part of an agent runs as a plugin, downloaded 2.2M times a month from npm."
-            },
-            {
-              "name": "Ollama",
-              "href": "https://github.com/ollama/ollama/pulls?q=is%3Apr+author%3Amertkayacs",
-              "logo": "ollama.png",
-              "logoDark": "ollama-on-dark.png",
-              "state": "In progress",
-              "kind": "Bug fixes",
-              "about": "Ollama runs open models on your own machine or in the cloud; its Docker image has been pulled 197M times."
+              "about": "DeepSeek's agent harness, where every part of an agent runs as a plugin, downloaded 3.1M times a month from npm."
             },
             {
               "name": "Ponytail",
@@ -428,7 +598,7 @@
               "logo": "ponytail.png",
               "state": "In progress",
               "kind": "Bug fix",
-              "about": "With 186K GitHub stars, Ponytail steers coding agents toward only the code a task needs.",
+              "about": "With 205K GitHub stars, Ponytail steers coding agents toward only the code a task needs.",
               "evidence": [
                 {
                   "text": "issue #1362",
@@ -437,12 +607,29 @@
               ]
             },
             {
+              "name": "Ollama",
+              "href": "https://github.com/ollama/ollama/pulls?q=is%3Apr+author%3Amertkayacs",
+              "logo": "ollama.png",
+              "logoDark": "ollama-on-dark.png",
+              "state": "In progress",
+              "kind": "Bug fixes",
+              "about": "Ollama runs open models on your own machine or in the cloud; its Docker image has been pulled 210M times."
+            },
+            {
               "name": "Codex",
               "href": "https://github.com/openai/codex/issues/56057",
               "logo": "codex.png",
               "state": "In progress",
               "kind": "Bug report",
-              "about": "OpenAI's coding agent for the terminal, downloaded 91M times a month from npm."
+              "about": "OpenAI's coding agent for the terminal, downloaded 118M times a month from npm."
+            },
+            {
+              "name": "agent-browser",
+              "href": "https://github.com/vercel-labs/agent-browser/pull/2848",
+              "logo": "agent-browser.png",
+              "state": "In progress",
+              "kind": "Bug fix",
+              "about": "Vercel Labs' agent-browser gives AI agents a browser they drive from the shell, downloaded 12M times a month from npm."
             },
             {
               "name": "Matplotlib",
@@ -450,7 +637,7 @@
               "logo": "matplotlib.png",
               "state": "In progress",
               "kind": "Bug fix",
-              "about": "Matplotlib makes static, animated and interactive plots in Python, downloaded 159M times a month from PyPI."
+              "about": "Matplotlib makes static, animated and interactive plots in Python, downloaded 210M times a month from PyPI."
             },
             {
               "name": "Datasets",
@@ -458,7 +645,21 @@
               "logo": "hf-datasets.png",
               "state": "In progress",
               "kind": "Bug fixes",
-              "about": "Hugging Face's library for loading and processing machine learning datasets, downloaded 67M times a month from PyPI."
+              "about": "Hugging Face's library for loading and processing machine learning datasets, downloaded 64M times a month from PyPI."
+            },
+            {
+              "name": "Accelerate",
+              "href": "https://github.com/huggingface/accelerate/pull/4616",
+              "logo": "accelerate.png",
+              "state": "In progress",
+              "kind": "Bug fixes",
+              "about": "Hugging Face's Accelerate launches and trains PyTorch models on almost any device or distributed setup, downloaded 25M times a month from PyPI.",
+              "evidence": [
+                {
+                  "text": "#4617",
+                  "href": "https://github.com/huggingface/accelerate/pull/4617"
+                }
+              ]
             },
             {
               "name": "Claude Agent SDK",
@@ -466,7 +667,21 @@
               "logo": "claude-agent-sdk.png",
               "state": "In progress",
               "kind": "Bug fix",
-              "about": "Anthropic's Python SDK for building agents on Claude Code, downloaded 30M times a month from PyPI."
+              "about": "Anthropic's Python SDK for building agents on Claude Code, downloaded 42M times a month from PyPI."
+            },
+            {
+              "name": "safetensors",
+              "href": "https://github.com/safetensors/safetensors/pull/1042",
+              "logo": "safetensors.png",
+              "state": "In progress",
+              "kind": "Bug fixes",
+              "about": "safetensors is Hugging Face's safe, zero-copy file format for model weights, downloaded 94M times a month from PyPI.",
+              "evidence": [
+                {
+                  "text": "#1046",
+                  "href": "https://github.com/safetensors/safetensors/pull/1046"
+                }
+              ]
             }
           ]
         },
@@ -479,7 +694,17 @@
               "logo": "hyperframes.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 4.2M times a month from npm."
+              "about": "HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 6.1M times a month from npm.",
+              "evidence": [
+                {
+                  "text": "#9383",
+                  "href": "https://github.com/heygen-com/hyperframes/pull/9383"
+                },
+                {
+                  "text": "#9384",
+                  "href": "https://github.com/heygen-com/hyperframes/pull/9384"
+                }
+              ]
             },
             {
               "name": "God's Eye View",
@@ -487,7 +712,7 @@
               "logo": "gods-eye-view.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "God's Eye View puts live public data on an explorable globe, with 63K GitHub stars."
+              "about": "God's Eye View puts live public data on an explorable globe, with 68K GitHub stars."
             },
             {
               "name": "CleanYourTV",
@@ -495,7 +720,7 @@
               "logo": "cleanyourtv.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "CleanYourTV disables unwanted software on Android TV and Google TV over Wi-Fi, starred 53K times on GitHub."
+              "about": "CleanYourTV disables unwanted software on Android TV and Google TV over Wi-Fi, starred 63K times on GitHub."
             },
             {
               "name": "colibrì",
@@ -503,7 +728,7 @@
               "logo": "colibri.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "colibrì runs large open mixture-of-experts models on hardware you already have, with 48K GitHub stars."
+              "about": "colibrì runs large open mixture-of-experts models on hardware you already have, with 55K GitHub stars."
             },
             {
               "name": "Claude Code Router",
@@ -511,7 +736,7 @@
               "logo": "claude-code-router.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "Claude Code Router sends Claude Code requests to the model provider you choose, downloaded 158K times a month from npm."
+              "about": "Claude Code Router sends Claude Code requests to the model provider you choose, downloaded 210K times a month from npm."
             },
             {
               "name": "Laya",
@@ -519,7 +744,59 @@
               "logo": "laya.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "Laya turns text into choices, scores and yes-or-no answers, downloaded 272K times a month from PyPI."
+              "about": "Laya turns text into choices, scores and yes-or-no answers, downloaded 282K times a month from PyPI."
+            },
+            {
+              "name": "CloakBrowser",
+              "href": "https://github.com/CloakHQ/CloakBrowser/pull/670",
+              "logo": "cloakbrowser.png",
+              "state": "Merged",
+              "kind": "Bug fixes",
+              "about": "CloakBrowser is a stealth Chromium build for browser automation, with 35K GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#671",
+                  "href": "https://github.com/CloakHQ/CloakBrowser/pull/671"
+                },
+                {
+                  "text": "Manager #75",
+                  "href": "https://github.com/CloakHQ/CloakBrowser-Manager/pull/75"
+                },
+                {
+                  "text": "Manager #76",
+                  "href": "https://github.com/CloakHQ/CloakBrowser-Manager/pull/76"
+                }
+              ]
+            },
+            {
+              "name": "Diffusers",
+              "href": "https://github.com/huggingface/diffusers/pull/15468",
+              "logo": "diffusers.png",
+              "state": "Merged",
+              "kind": "Bug fix",
+              "about": "Hugging Face's Diffusers library generates images, video and audio with PyTorch, downloaded 6.5M times a month from PyPI."
+            },
+            {
+              "name": "Filee",
+              "href": "https://github.com/KnifeLemon/Filee/pull/1208",
+              "logo": "filee.png",
+              "state": "Merged",
+              "kind": "Bug fix",
+              "about": "With 34K GitHub stars, Filee converts files between hundreds of formats offline by drag and drop."
+            },
+            {
+              "name": "OpenMausBot",
+              "href": "https://github.com/milind-soni/OpenMausBot/pull/8449",
+              "logo": "openmausbot.png",
+              "state": "Merged",
+              "kind": "Bug fixes",
+              "about": "OpenMausBot runs teams of local AI agents in a chat app, with 31K GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#8481 credit",
+                  "href": "https://github.com/milind-soni/OpenMausBot/pull/8481"
+                }
+              ]
             },
             {
               "name": "Claude HUD",
@@ -530,20 +807,34 @@
               "about": "Claude HUD shows Claude Code's context, tools, agents and tasks at a glance, with 29K GitHub stars."
             },
             {
-              "name": "Filee",
-              "href": "https://github.com/KnifeLemon/Filee/pull/1208",
-              "logo": "filee.png",
-              "state": "Merged",
-              "kind": "Bug fix",
-              "about": "With 23K GitHub stars, Filee converts files between hundreds of formats offline by drag and drop."
-            },
-            {
               "name": "Moli",
               "href": "https://github.com/lexmount/moli/pull/2436",
               "logo": "moli.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "Moli lets AI agents fetch pages and run browser tasks, with 23K GitHub stars."
+              "about": "Moli lets AI agents fetch pages and run browser tasks, with 25K GitHub stars."
+            },
+            {
+              "name": "PdfCraft",
+              "href": "https://github.com/storytold/pdfcraft/pull/9329",
+              "logo": "pdfcraft.png",
+              "state": "Merged",
+              "kind": "Bug fix",
+              "about": "PdfCraft reads, organizes, merges, splits and secures PDFs in a native app, with 23K GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#9331",
+                  "href": "https://github.com/storytold/pdfcraft/pull/9331"
+                },
+                {
+                  "text": "#6389",
+                  "href": "https://github.com/storytold/pdfcraft/pull/6389"
+                },
+                {
+                  "text": "craft-libs#1600",
+                  "href": "https://github.com/storytold/craft-libs/pull/1600"
+                }
+              ]
             },
             {
               "name": "ccstatusline",
@@ -551,7 +842,7 @@
               "logo": "ccstatusline.png",
               "state": "Merged",
               "kind": "New feature",
-              "about": "ccstatusline puts Claude Code metrics in a customizable status line, downloaded 198K times a month from npm.",
+              "about": "ccstatusline puts Claude Code metrics in a customizable status line, downloaded 189K times a month from npm.",
               "evidence": [
                 {
                   "text": "v2.2.33",
@@ -582,12 +873,34 @@
               ]
             },
             {
-              "name": "PhotoCraft",
-              "href": "https://github.com/storytold/photocraft/pull/11567",
-              "logo": "photocraft.png",
+              "name": "Unsloth",
+              "href": "https://github.com/unslothai/unsloth/pull/20466",
+              "logo": "unsloth.png",
+              "state": "In progress",
+              "kind": "Bug fixes",
+              "about": "Unsloth is a local app and library for training and running open LLMs, with 81K GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#20467",
+                  "href": "https://github.com/unslothai/unsloth/pull/20467"
+                },
+                {
+                  "text": "unsloth-zoo#3036",
+                  "href": "https://github.com/unslothai/unsloth-zoo/pull/3036"
+                },
+                {
+                  "text": "unsloth-zoo#3301",
+                  "href": "https://github.com/unslothai/unsloth-zoo/pull/3301"
+                }
+              ]
+            },
+            {
+              "name": "DeepTutor",
+              "href": "https://github.com/HKUDS/DeepTutor/pull/3215",
+              "logo": "deeptutor.png",
               "state": "In progress",
               "kind": "Bug fix",
-              "about": "PhotoCraft is a native Rust editor for layered images and PSD files, with 77K GitHub stars."
+              "about": "DeepTutor, from the Data Intelligence Lab at the University of Hong Kong, is an AI tutor for lifelong personalized learning, with 66K GitHub stars."
             },
             {
               "name": "SGLang",
@@ -595,7 +908,7 @@
               "logo": "sglang.png",
               "state": "In progress",
               "kind": "Bug fix",
-              "about": "SGLang is a serving framework for language, vision and diffusion models, downloaded 3.0M times a month from PyPI."
+              "about": "SGLang is a serving framework for language, vision and diffusion models, downloaded 514K times a month from PyPI."
             },
             {
               "name": "Qwen Code",
@@ -603,21 +916,15 @@
               "logo": "qwen-code.png",
               "state": "In progress",
               "kind": "Bug fix",
-              "about": "The Qwen team's open-source coding agent for terminals and editors, downloaded 363K times a month from npm."
+              "about": "The Qwen team's open-source coding agent for terminals and editors, downloaded 779K times a month from npm."
             },
             {
-              "name": "PdfCraft",
-              "href": "https://github.com/storytold/pdfcraft/pull/6389",
-              "logo": "pdfcraft.png",
+              "name": "Dyad",
+              "href": "https://github.com/dyad-sh/dyad/pull/5115",
+              "logo": "dyad.png",
               "state": "In progress",
               "kind": "Bug fix",
-              "about": "PdfCraft reads, organizes, merges, splits and secures PDFs in a native app, with 20K GitHub stars.",
-              "evidence": [
-                {
-                  "text": "craft-libs#1600",
-                  "href": "https://github.com/storytold/craft-libs/pull/1600"
-                }
-              ]
+              "about": "Dyad is a local, open-source AI app builder, with 23K GitHub stars."
             },
             {
               "name": "LM Evaluation Harness",
@@ -625,7 +932,7 @@
               "logo": "lm-eval.png",
               "state": "In progress",
               "kind": "Bug fix",
-              "about": "EleutherAI's harness for testing language models across many evaluation tasks, downloaded 1.0M times a month from PyPI."
+              "about": "EleutherAI's harness for testing language models across many evaluation tasks, downloaded 1.11M times a month from PyPI."
             }
           ]
         },
@@ -638,7 +945,7 @@
               "logo": "claude-swap.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "claude-swap switches between Claude Code accounts and tracks their usage, downloaded 19K times a month from PyPI.",
+              "about": "claude-swap switches between Claude Code accounts and tracks their usage, downloaded 44K times a month from PyPI.",
               "evidence": [
                 {
                   "text": "v0.27.2",
@@ -652,7 +959,7 @@
               "logo": "manimgx.png",
               "state": "Merged",
               "kind": "Bug fixes",
-              "about": "ManimGX renders 2D and 3D animations through Manim's Python API, with 2,564 GitHub stars."
+              "about": "ManimGX renders 2D and 3D animations through Manim's Python API, with 3,012 GitHub stars."
             },
             {
               "name": "ccswap",
@@ -660,7 +967,7 @@
               "logo": "claude-swap.png",
               "state": "Credited",
               "kind": "Bug fix",
-              "about": "ccswap switches Claude Code and Codex accounts and tracks usage, downloaded 979 times a month from PyPI."
+              "about": "ccswap switches Claude Code and Codex accounts and tracks usage, downloaded 8,975 times a month from PyPI."
             },
             {
               "name": "Kimi Code",
@@ -668,7 +975,21 @@
               "logo": "kimi-code.png",
               "state": "In progress",
               "kind": "Bug report",
-              "about": "Moonshot AI's coding agent for the terminal, downloaded 291K times a month from npm."
+              "about": "Moonshot AI's coding agent for the terminal, downloaded 792K times a month from npm."
+            },
+            {
+              "name": "Clicky",
+              "href": "https://github.com/farzaa/clicky/pull/154",
+              "logo": "clicky.png",
+              "state": "In progress",
+              "kind": "Bug fixes",
+              "about": "Clicky is Farza's open-source AI teacher that sits next to your cursor and sees your screen, with 8,099 GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#155",
+                  "href": "https://github.com/farzaa/clicky/pull/155"
+                }
+              ]
             }
           ]
         }
