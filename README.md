@@ -33,13 +33,12 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td colspan="2" valign="top">
       <a href="https://deixisai.com"><img alt="Deixis" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg" width="64"></a>
       <p><a href="https://deixisai.com"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>
       <a href="https://github.com/EschatiaLabs/Deixis"><img alt="Deixis GitHub stars" src="https://img.shields.io/github/stars/EschatiaLabs/Deixis?style=flat-square&logo=github&color=8A6D3B"></a>
       <a href="https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc"><img alt="Deixis models on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-Deixis-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
     </td>
-    <td width="50%" valign="top"></td>
   </tr>
   <tr>
     <td width="50%" valign="top">
