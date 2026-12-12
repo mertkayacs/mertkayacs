@@ -545,6 +545,21 @@
               ]
             },
             {
+              "name": "Ollama",
+              "href": "https://github.com/ollama/ollama/pull/19110",
+              "logo": "ollama.png",
+              "logoDark": "ollama-on-dark.png",
+              "state": "Merged",
+              "kind": "Bug fixes",
+              "about": "Ollama runs open models on your own machine or in the cloud; its Docker image has been pulled 210M times.",
+              "evidence": [
+                {
+                  "text": "#19106",
+                  "href": "https://github.com/ollama/ollama/pull/19106"
+                }
+              ]
+            },
+            {
               "name": "VoiceStudio",
               "href": "https://github.com/debpalash/VoiceStudio/pull/3827",
               "logo": "voice-studio.png",
@@ -605,15 +620,6 @@
                   "href": "https://github.com/DietrichGebert/ponytail/issues/1362"
                 }
               ]
-            },
-            {
-              "name": "Ollama",
-              "href": "https://github.com/ollama/ollama/pulls?q=is%3Apr+author%3Amertkayacs",
-              "logo": "ollama.png",
-              "logoDark": "ollama-on-dark.png",
-              "state": "In progress",
-              "kind": "Bug fixes",
-              "about": "Ollama runs open models on your own machine or in the cloud; its Docker image has been pulled 210M times."
             },
             {
               "name": "Codex",
@@ -695,6 +701,24 @@
                 {
                   "text": "#9384",
                   "href": "https://github.com/heygen-com/hyperframes/pull/9384"
+                }
+              ]
+            },
+            {
+              "name": "Unsloth",
+              "href": "https://github.com/unslothai/unsloth/pull/20467",
+              "logo": "unsloth.png",
+              "state": "Merged",
+              "kind": "Bug fixes",
+              "about": "Unsloth is a local app and library for training and running open LLMs, with 84K GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#20466",
+                  "href": "https://github.com/unslothai/unsloth/pull/20466"
+                },
+                {
+                  "text": "unsloth-zoo#3301",
+                  "href": "https://github.com/unslothai/unsloth-zoo/pull/3301"
                 }
               ]
             },
@@ -861,28 +885,6 @@
                 {
                   "text": "#119",
                   "href": "https://github.com/esimov/caire/pull/119"
-                }
-              ]
-            },
-            {
-              "name": "Unsloth",
-              "href": "https://github.com/unslothai/unsloth/pull/20466",
-              "logo": "unsloth.png",
-              "state": "In progress",
-              "kind": "Bug fixes",
-              "about": "Unsloth is a local app and library for training and running open LLMs, with 81K GitHub stars.",
-              "evidence": [
-                {
-                  "text": "#20467",
-                  "href": "https://github.com/unslothai/unsloth/pull/20467"
-                },
-                {
-                  "text": "unsloth-zoo#3036",
-                  "href": "https://github.com/unslothai/unsloth-zoo/pull/3036"
-                },
-                {
-                  "text": "unsloth-zoo#3301",
-                  "href": "https://github.com/unslothai/unsloth-zoo/pull/3301"
                 }
               ]
             },

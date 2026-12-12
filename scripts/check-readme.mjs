@@ -90,11 +90,11 @@ assert.deepEqual(
 
 const lines = openSource[1].split("\n").filter((line) => line.startsWith("- <a "));
 const expectedLabels = [
-  "Bug fixes", "Official plugin and bug fixes", "Bug fix and tests", "Bug fix", "Bug fixes", "Bug fix", "Bug report",
-  "Bug fix", "Bug fixes", "Bug report", "Bug fix", "Bug fixes", "Bug fixes", "Bug fix",
-  "Bug fixes", "Bug fixes", "Bug fix", "Bug fix", "Bug fix", "Bug fix", "Bug fix",
-  "Bug fixes", "Bug fix", "Bug fix", "Bug fixes", "Bug fix", "Bug fix", "Bug fix",
-  "New feature", "Bug fixes", "Bug fixes", "Bug fix", "Bug fix", "Bug fix", "Bug fix",
+  "Bug fixes", "Official plugin and bug fixes", "Bug fix and tests", "Bug fixes", "Bug fix", "Bug fixes", "Bug fix",
+  "Bug report", "Bug fix", "Bug report", "Bug fix", "Bug fixes", "Bug fixes", "Bug fix",
+  "Bug fixes", "Bug fixes", "Bug fixes", "Bug fix", "Bug fix", "Bug fix", "Bug fix",
+  "Bug fix", "Bug fixes", "Bug fix", "Bug fix", "Bug fixes", "Bug fix", "Bug fix",
+  "Bug fix", "New feature", "Bug fixes", "Bug fix", "Bug fix", "Bug fix", "Bug fix",
   "Bug fix", "Bug fix", "Bug fixes", "Bug fix", "Bug report", "Bug fixes",
 ];
 
@@ -128,12 +128,12 @@ const rows = lines.map((line, index) => {
 
 const hash = (values) => createHash("sha256").update(JSON.stringify(values)).digest("hex");
 const contracts = {
-  name: "f6ea032f714dba855f84db6fcc4e74a22a8c69f610d2e64928c62c928fb8f74a",
-  href: "17d83242a8a1b7c473970fcb6a063fe3f95e2a2dc44f4d6c5adf60c7216d73e5",
-  logo: "57845a0283a5683d8f9098d73a79250f362f84391e9845b31645a0964afeed99",
-  state: "d249bf0ab7d8fafccab4806e0b94deae1b5cc481d6b6942a2bd7aed168e0fa82",
-  about: "27a2b48649ef5b045c69dd716b62dbe3ef36ef86e34f8afcd998aafb6f0ddbe7",
-  evidence: "a46f2e42b541712476a28b5f12ac143013d6c61d0fd28a341350437a14f07827",
+  name: "5d532e0aa4afd8466763d39635ad9e2cc89d89fd8f5bd025d8b17758171748b6",
+  href: "4bc049a7d4ec07a51cf3da6fd1eeb0255282345a4f94d677708591ec01bd520c",
+  logo: "f9f117f1795d15f1af48f744b6b637c7f7e18fd4aa8ab100cb50db170d3cd253",
+  state: "421529fdee326565b1410fda41c6e20a281d601b436df343acffb88ef582e95d",
+  about: "0f02bdb97ab04a20170ffba63c9e6c96213a0cce994dba598efea8e591fd87ef",
+  evidence: "8d40463cde4e409c9b72eec08c8ee8164ca12f77c5284261fd387c44bc4dfdf2",
 };
 
 for (const [field, expected] of Object.entries(contracts)) {
