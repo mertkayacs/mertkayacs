@@ -33,6 +33,15 @@
 
 <table>
   <tr>
+    <td colspan="2" valign="top">
+      <a href="https://deixisai.com"><img alt="Deixis" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg" width="64"></a>
+      <p><a href="https://deixisai.com"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>
+      <a href="https://github.com/EschatiaLabs/Deixis"><img alt="Deixis GitHub stars" src="https://img.shields.io/github/stars/EschatiaLabs/Deixis?style=flat-square&logo=github&color=8A6D3B"></a>
+      <a href="https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc"><img alt="Deixis models on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-Deixis-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
+      <a href="https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF"><img alt="Deixis GGUF builds for llama.cpp" src="https://img.shields.io/badge/GGUF-llama.cpp-1E2A38?style=flat-square"></a>
+    </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/reevesagents"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/reevesagents/master/docs/brand/svg/reevesagents-logo-on-dark.svg"><img alt="ReevesAgents" src="https://raw.githubusercontent.com/mertkayacs/reevesagents/master/docs/brand/svg/reevesagents-logo-on-light.svg" width="236"></picture></a>
       <p>Runs Claude Code, Codex and 20+ other coding assistants side by side in one terminal, with one of them coordinating the rest.</p>
@@ -76,6 +85,10 @@
 </table>
 
 <p align="center"><sub>Download counts from 6 December 2026: 19,430 on Hugging Face (14,373 for models, 5,057 for datasets) and 15,438 on npm.</sub></p>
+
+## Contribute
+
+Issues and pull requests are welcome in all of these projects. To find a place to start, search for [good first issues](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue&type=issues) or [help wanted](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22help+wanted%22+state%3Aopen+is%3Aissue&type=issues) across my repositories. Each repository has a CONTRIBUTING.md with the setup and the checks a pull request has to pass. Also from me: [postkitty](https://github.com/mertkayacs/postkitty), a Hermes Agent plugin that prepares one draft, photo or video for eight platforms.
 
 ## About
 

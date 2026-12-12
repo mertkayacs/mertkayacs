@@ -36,10 +36,15 @@ for (const link of ownLinks) {
   assert.match(link, /\?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=[\w-]+$/, `Link to an own site without UTM tags: ${link}`);
 }
 
-// Projects: two cards per row, three rows; each card shows the project's logo kit from its own repo.
+// Projects: the featured Deixis card, then two cards per row; each regular card shows the project's logo kit from its own repo.
 const grid = readme.match(/## Projects\n\n<table>\n([\s\S]+?)\n<\/table>\n\n<p align="center"><sub>Download counts from \d{1,2} [A-Z][a-z]+ \d{4}: [^<]+<\/sub><\/p>\n/);
 assert.ok(grid, "The project grid or its dated download note is missing.");
-assert.equal(grid[1].match(/<tr>/g)?.length, 3, "The project grid needs three rows.");
+assert.equal(grid[1].match(/<tr>/g)?.length, 4, "The project grid needs the featured row and three regular rows.");
+assert.match(
+  grid[1],
+  /^  <tr>\n    <td colspan="2" valign="top">\n      <a href="https:\/\/deixisai\.com"><img alt="Deixis" src="https:\/\/raw\.githubusercontent\.com\/mertkayacs\/mertkayacs\/master\/docs\/brand\/svg\/deixis-logo\.svg" width="64"><\/a>\n      <p><a href="https:\/\/deixisai\.com"><b>Deixis<\/b><\/a>: Deixis-0\.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages\.<\/p>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/Deixis"><img alt="Deixis GitHub stars" src="https:\/\/img\.shields\.io\/github\/stars\/EschatiaLabs\/Deixis\?style=flat-square&logo=github&color=8A6D3B"><\/a>\n      <a href="https:\/\/huggingface\.co\/collections\/eschatialabs\/deixis-6b179a00cb06ec3bde1181fc"><img alt="Deixis models on Hugging Face" src="https:\/\/img\.shields\.io\/badge\/Hugging%20Face-Deixis-1E2A38\?style=flat-square&logo=huggingface&logoColor=white"><\/a>\n      <a href="https:\/\/huggingface\.co\/eschatialabs\/Deixis-0\.8B-GGUF"><img alt="Deixis GGUF builds for llama\.cpp" src="https:\/\/img\.shields\.io\/badge\/GGUF-llama\.cpp-1E2A38\?style=flat-square"><\/a>\n    <\/td>\n  <\/tr>/,
+  "The featured Deixis card changed.",
+);
 const cards = [...grid[1].matchAll(/    <td width="50%" valign="top">\n([\s\S]+?)\n    <\/td>/g)].map((match) => match[1]);
 const projects = [
   ["reevesagents", "master", "reevesagents"],
@@ -60,6 +65,13 @@ cards.forEach((card, index) => {
   assert.ok(card.includes(`https://img.shields.io/github/stars/mertkayacs/${repo}?style=flat-square`), `${repo}: stars badge missing.`);
 });
 assert.match(cards[1], /Emberwick/, "The JevAlt card must say that Emberwick runs on it.");
+
+const contribute = readme.match(/\n## Contribute\n\n([\s\S]+?)\n\n## About\n/);
+assert.equal(
+  contribute?.[1],
+  "Issues and pull requests are welcome in all of these projects. To find a place to start, search for [good first issues](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue&type=issues) or [help wanted](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22help+wanted%22+state%3Aopen+is%3Aissue&type=issues) across my repositories. Each repository has a CONTRIBUTING.md with the setup and the checks a pull request has to pass. Also from me: [postkitty](https://github.com/mertkayacs/postkitty), a Hermes Agent plugin that prepares one draft, photo or video for eight platforms.",
+  "The Contribute section changed.",
+);
 
 // Career, education and stack sit in closed details with bold summaries, as do the open-source groups and the activity cards.
 const about = readme.match(/\n## About\n\n([\s\S]+?)\n\n## Open source Contributions of mine\n/);

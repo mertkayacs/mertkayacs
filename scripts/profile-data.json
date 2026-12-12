@@ -87,6 +87,33 @@
       }
     ],
     "projects": {
+      "featured": {
+        "name": "Deixis",
+        "link": "https://deixisai.com",
+        "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
+        "logoWidth": 64,
+        "text": "Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or \"not found\", in six languages.",
+        "badges": [
+          {
+            "stars": "EschatiaLabs/Deixis",
+            "alt": "Deixis GitHub stars",
+            "link": "https://github.com/EschatiaLabs/Deixis"
+          },
+          {
+            "label": "Hugging Face",
+            "message": "Deixis",
+            "logo": "huggingface",
+            "alt": "Deixis models on Hugging Face",
+            "link": "https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc"
+          },
+          {
+            "label": "GGUF",
+            "message": "llama.cpp",
+            "alt": "Deixis GGUF builds for llama.cpp",
+            "link": "https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF"
+          }
+        ]
+      },
       "items": [
         {
           "name": "ReevesAgents",
@@ -192,6 +219,7 @@
       ],
       "note": "Download counts from 6 December 2026: 19,430 on Hugging Face (14,373 for models, 5,057 for datasets) and 15,438 on npm."
     },
+    "contribute": "Issues and pull requests are welcome in all of these projects. To find a place to start, search for [good first issues](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue&type=issues) or [help wanted](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22help+wanted%22+state%3Aopen+is%3Aissue&type=issues) across my repositories. Each repository has a CONTRIBUTING.md with the setup and the checks a pull request has to pass. Also from me: [postkitty](https://github.com/mertkayacs/postkitty), a Hermes Agent plugin that prepares one draft, photo or video for eight platforms.",
     "career": [
       {
         "text": "**Senior AI Engineer**, Enocta, since 2025. Assistants that answer from company documents (RAG), an agentic customer-success workflow, role-play training simulations."

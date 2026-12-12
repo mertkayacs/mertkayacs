@@ -156,8 +156,22 @@ ${badges.join("\n")}
     </td>`;
 }
 
+function featuredProjectCard(p, r) {
+  const badges = p.badges.map((badge) => {
+    const src = badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, r.colors.accent);
+    return `      ${linkedImage(badge.link, badge.alt, src)}`;
+  });
+  return `  <tr>
+    <td colspan="2" valign="top">
+      <a href="${p.link}"><img alt="${escapeAttr(p.name)}" src="${p.logo}" width="${p.logoWidth}"></a>
+      <p><a href="${p.link}"><b>${escapeText(p.name)}</b></a>: ${escapeText(p.text)}</p>
+${badges.join("\n")}
+    </td>
+  </tr>`;
+}
+
 function projectGrid(r, campaign) {
-  const rows = [];
+  const rows = [featuredProjectCard(r.projects.featured, r)];
   for (let i = 0; i < r.projects.items.length; i += 2) {
     const cards = r.projects.items.slice(i, i + 2).map((p) => projectCard(p, r, campaign));
     rows.push(`  <tr>\n${cards.join("\n")}\n  </tr>`);
@@ -217,6 +231,10 @@ export function renderReadme(data) {
 ## Projects
 
 ${projectGrid(r, campaign)}
+
+## Contribute
+
+${r.contribute}
 
 ## About
 
