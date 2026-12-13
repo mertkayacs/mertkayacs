@@ -849,8 +849,16 @@
               "logo": "claude-mem.png",
               "state": "Merged",
               "kind": "Bug fixes",
-              "about": "Claude-Mem gives Claude Code a memory that carries across sessions, with 122K GitHub stars.",
+              "about": "Claude-Mem gives Claude Code a memory that carries across sessions, with 123K GitHub stars.",
               "evidence": [
+                {
+                  "text": "#7161",
+                  "href": "https://github.com/thedotmack/claude-mem/pull/7161"
+                },
+                {
+                  "text": "#7162",
+                  "href": "https://github.com/thedotmack/claude-mem/pull/7162"
+                },
                 {
                   "text": "#6735",
                   "href": "https://github.com/thedotmack/claude-mem/pull/6735"
@@ -1173,6 +1181,28 @@
               "about": "DeepTutor, from the Data Intelligence Lab at the University of Hong Kong, is an AI tutor for lifelong personalized learning, with 66K GitHub stars."
             },
             {
+              "name": "PageIndex",
+              "href": "https://github.com/VectifyAI/PageIndex/pull/767",
+              "logo": "pageindex.png",
+              "state": "In progress",
+              "kind": "Bug fixes",
+              "about": "PageIndex builds a document index for vectorless, reasoning-based RAG, with 41K GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#769",
+                  "href": "https://github.com/VectifyAI/PageIndex/pull/769"
+                },
+                {
+                  "text": "#770",
+                  "href": "https://github.com/VectifyAI/PageIndex/pull/770"
+                },
+                {
+                  "text": "#771",
+                  "href": "https://github.com/VectifyAI/PageIndex/pull/771"
+                }
+              ]
+            },
+            {
               "name": "SGLang",
               "href": "https://github.com/sgl-project/sglang/pull/43377",
               "logo": "sglang.png",
@@ -1258,6 +1288,24 @@
                 {
                   "text": "#155",
                   "href": "https://github.com/farzaa/clicky/pull/155"
+                }
+              ]
+            },
+            {
+              "name": "OpenKB",
+              "href": "https://github.com/VectifyAI/OpenKB/pull/284",
+              "logo": "openkb.png",
+              "state": "In progress",
+              "kind": "Bug fixes",
+              "about": "OpenKB is an open LLM knowledge base, with 5,074 GitHub stars.",
+              "evidence": [
+                {
+                  "text": "#285",
+                  "href": "https://github.com/VectifyAI/OpenKB/pull/285"
+                },
+                {
+                  "text": "#286",
+                  "href": "https://github.com/VectifyAI/OpenKB/pull/286"
                 }
               ]
             }
