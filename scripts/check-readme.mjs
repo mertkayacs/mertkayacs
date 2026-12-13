@@ -29,7 +29,7 @@ for (const button of buttons) {
   assert.match(button, /^  <a href="https:\/\/[^"]+"><img alt="[^"]+" src="https:\/\/img\.shields\.io\/badge\/[^"]*\?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2C[^"]+&logoColor=white"><\/a>$/, `Button is not a linked for-the-badge button with a Lucide icon: ${button}`);
 }
 
-const profiles = [...profileRow.matchAll(/^  <a href="([^"]+)"><img alt="([^"]+)" src="https:\/\/img\.shields\.io\/badge\/[^"]*\?style=flat-square&logo=([^&]+)&logoColor=white"><\/a>$/gm)];
+const profiles = [...profileRow.matchAll(/^  <a href="([^"]+)"><img alt="([^"]+)" src="https:\/\/img\.shields\.io\/badge\/[^"]*\?style=flat-square&logo=([^&]+)&logoColor=white" height="24"><\/a>$/gm)];
 assert.deepEqual(
   profiles.map((profile) => profile.slice(1)),
   [

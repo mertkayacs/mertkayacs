@@ -119,7 +119,7 @@ function header(r, campaign) {
     return `  ${linkedImage(withUtm(cta.link, campaign, cta.slot ?? "readme-link"), cta.label, src)}`;
   });
   const profiles = r.profiles.map((profile) => (
-    `  ${linkedImage(profile.link, profile.label, staticBadge(profile, r.colors.ink))}`
+    `  <a href="${profile.link}"><img alt="${escapeAttr(profile.label)}" src="${staticBadge(profile, r.colors.ink)}" height="24"></a>`
   ));
   return `<p align="center">
   <picture>
