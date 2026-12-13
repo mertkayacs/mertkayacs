@@ -118,9 +118,10 @@ function header(r, campaign) {
     const src = `https://img.shields.io/badge/${shieldText(cta.label)}-${color}?style=for-the-badge&logo=${lucideLogo(cta.icon)}&logoColor=white`;
     return `  ${linkedImage(withUtm(cta.link, campaign, cta.slot ?? "readme-link"), cta.label, src)}`;
   });
-  const profiles = r.profiles.map((profile) => (
-    `  <a href="${profile.link}"><img alt="${escapeAttr(profile.label)}" src="${staticBadge(profile, r.colors.ink)}" height="24"></a>`
-  ));
+  const profiles = r.profiles.map((profile) => {
+    const src = `https://img.shields.io/badge/${shieldText(profile.label)}-${hex(r.colors.ink)}?style=for-the-badge&logo=${profile.logo}&logoColor=white`;
+    return `  ${linkedImage(profile.link, profile.label, src)}`;
+  });
   return `<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="${r.logo.dark}">

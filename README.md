@@ -30,12 +30,12 @@
 </p>
 
 <p align="center">
-  <a href="https://scholar.google.com/citations?user=mVC2KhUAAAAJ"><img alt="Google Scholar" src="https://img.shields.io/badge/Google%20Scholar-2B2F33?style=flat-square&logo=googlescholar&logoColor=white" height="24"></a>
-  <a href="https://huggingface.co/mertkayacs"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-2B2F33?style=flat-square&logo=huggingface&logoColor=white" height="24"></a>
-  <a href="https://ollama.com/mertkayacs"><img alt="Ollama" src="https://img.shields.io/badge/Ollama-2B2F33?style=flat-square&logo=ollama&logoColor=white" height="24"></a>
-  <a href="https://github.com/mertkayacs"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-2B2F33?style=flat-square&logo=github&logoColor=white" height="24"></a>
-  <a href="https://www.linkedin.com/in/mertkayacs"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-2B2F33?style=flat-square&logo=linkedin&logoColor=white" height="24"></a>
-  <a href="https://x.com/mertkayaai"><img alt="X" src="https://img.shields.io/badge/X-2B2F33?style=flat-square&logo=x&logoColor=white" height="24"></a>
+  <a href="https://scholar.google.com/citations?user=mVC2KhUAAAAJ"><img alt="Google Scholar" src="https://img.shields.io/badge/Google%20Scholar-2B2F33?style=for-the-badge&logo=googlescholar&logoColor=white"></a>
+  <a href="https://huggingface.co/mertkayacs"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-2B2F33?style=for-the-badge&logo=huggingface&logoColor=white"></a>
+  <a href="https://ollama.com/mertkayacs"><img alt="Ollama" src="https://img.shields.io/badge/Ollama-2B2F33?style=for-the-badge&logo=ollama&logoColor=white"></a>
+  <a href="https://github.com/mertkayacs"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-2B2F33?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/mertkayacs"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-2B2F33?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+  <a href="https://x.com/mertkayaai"><img alt="X" src="https://img.shields.io/badge/X-2B2F33?style=for-the-badge&logo=x&logoColor=white"></a>
 </p>
 
 ## Projects
