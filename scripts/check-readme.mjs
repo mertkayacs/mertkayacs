@@ -10,9 +10,9 @@ assert.equal(readme, renderReadme(loadData()), "README.md is not the output of s
 
 // Header, in the order of the project READMEs: logo, tagline, subtitle, badge row, button row, profile row.
 const header = readme.match(
-  /^<p align="center">\n  <picture>\n    <source media="\(prefers-color-scheme: dark\)" srcset="docs\/brand\/svg\/mertkaya-logo-on-dark\.svg">\n    <img src="docs\/brand\/svg\/mertkaya-logo-on-light\.svg" alt="Mert Kaya" width="260">\n  <\/picture>\n<\/p>\n\n<h1 align="center">([^<]+)<\/h1>\n\n<p align="center">\n  ([^<]+)<br>\n  <b>([^<]+)<\/b>\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n## Projects\n/,
+  /^<p align="center">\n  <picture>\n    <source media="\(prefers-color-scheme: dark\)" srcset="docs\/brand\/svg\/mertkaya-logo-on-dark\.svg">\n    <img src="docs\/brand\/svg\/mertkaya-logo-on-light\.svg" alt="Mert Kaya" width="260">\n  <\/picture>\n<\/p>\n\n<h1 align="center">([^<]+)<\/h1>\n\n<p align="center">\n  ([^<]+)<br>\n  <b>([^<]+)<\/b>\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n## Models\n/,
 );
-assert.ok(header, "Header blocks are missing or out of order: logo, tagline, subtitle, badge row, button row, profile row, then Projects.");
+assert.ok(header, "Header blocks are missing or out of order: logo, tagline, subtitle, badge row, button row, profile row, then Models.");
 const [, tagline, role, lab, badgeRow, buttonRow, profileRow] = header;
 assert.ok([1, 2].includes(tagline.match(/[.!?](?= |$)/g)?.length), "The tagline must be one or two short sentences.");
 assert.match(role, /Enocta/, "The subtitle must name the role at Enocta.");
@@ -31,23 +31,74 @@ for (const button of buttons) {
 
 const profiles = [...profileRow.matchAll(/^  <a href="([^"]+)"><img alt="([^"]+)" src="https:\/\/img\.shields\.io\/badge\/[^"]*\?style=for-the-badge&logo=([^&]+)&logoColor=white"><\/a>$/gm)];
 assert.deepEqual(
-  profiles.map((profile) => profile.slice(1)),
+  profiles.map((profile) => profile.slice(1, 3)),
   [
-    ["https://scholar.google.com/citations?user=mVC2KhUAAAAJ", "Google Scholar", "googlescholar"],
-    ["https://huggingface.co/mertkayacs", "Hugging Face", "huggingface"],
-    ["https://ollama.com/mertkayacs", "Ollama", "ollama"],
-    ["https://github.com/mertkayacs", "GitHub", "github"],
-    ["https://www.linkedin.com/in/mertkayacs", "LinkedIn", "linkedin"],
-    ["https://x.com/mertkayaai", "X", "x"],
+    ["https://scholar.google.com/citations?user=mVC2KhUAAAAJ", "Google Scholar"],
+    ["https://huggingface.co/mertkayacs", "Hugging Face"],
+    ["https://ollama.com/mertkayacs", "Ollama"],
+    ["https://lmstudio.ai/mertkayaai", "LM Studio"],
+    ["https://hub.docker.com/u/mertkayacs", "Docker Hub"],
+    ["https://www.modelscope.ai/profile/mertkayaai", "ModelScope"],
+    ["https://github.com/mertkayacs", "GitHub"],
+    ["https://www.linkedin.com/in/mertkayacs", "LinkedIn"],
+    ["https://x.com/mertkayaai", "X"],
   ],
-  "The compact profile row must contain the six personal links in order.",
+  "The compact profile row must contain the nine personal and model-platform links in order.",
 );
+assert.deepEqual(
+  [profiles[0][3], profiles[1][3], profiles[2][3], profiles[4][3], profiles[6][3], profiles[7][3], profiles[8][3]],
+  ["googlescholar", "huggingface", "ollama", "docker", "github", "linkedin", "x"],
+  "Profile badges with Simple Icons changed.",
+);
+assert.match(profiles[3][3], /^data%3Aimage%2Fsvg%2Bxml%3Bbase64%2C/, "The LM Studio profile badge needs the embedded LobeHub icon.");
+assert.match(profiles[5][3], /^data%3Aimage%2Fsvg%2Bxml%3Bbase64%2C/, "The ModelScope profile badge needs the embedded LobeHub icon.");
 
 // Every link to Mert's own sites carries the README UTM tags.
 const ownLinks = [...readme.matchAll(/(?:href="|\]\()(https:\/\/(?:[\w-]+\.)*(?:mertkayacs|eschatialabs)\.com[^")\s]*)/g)].map((match) => match[1]);
 assert.ok(ownLinks.length >= 4, "Links to mertkayacs.com and eschatialabs.com are missing.");
 for (const link of ownLinks) {
   assert.match(link, /\?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=[\w-]+$/, `Link to an own site without UTM tags: ${link}`);
+}
+
+// Models: four two-card rows between the header and Projects; every card has all five platform links.
+const modelGrid = readme.match(/## Models\n\n<table>\n([\s\S]+?)\n<\/table>\n\n## Projects\n/);
+assert.ok(modelGrid, "The model grid is missing or is not immediately before Projects.");
+assert.equal(modelGrid[1].match(/<tr>/g)?.length, 4, "The model grid needs four rows.");
+const modelCards = [...modelGrid[1].matchAll(/    <td width="50%" valign="top">\n([\s\S]+?)\n    <\/td>/g)].map((match) => match[1]);
+const models = [
+  ["Deixis-0.8B", "Deixis-0.8B", "deixis-0.8b"],
+  ["Deixis-4B", "Deixis-4B", "deixis-4b"],
+  ["Deixis-0.8B-Games", "Deixis-0.8B-Games", "deixis-0.8b-games"],
+  ["Deixis-4B-Games", "Deixis-4B-Games", "deixis-4b-games"],
+  ["Tholos-2B", "Tholos-2B", "tholos-2b"],
+  ["Deem-4B", "Deem-4B", "deem-4b"],
+  ["Karar-4B", "Karar-4B", "karar-4b"],
+  ["Wähler-4B", "Wahler-4B", "wahler-4b"],
+];
+assert.equal(modelCards.length, models.length, "The model grid needs eight cards.");
+modelCards.forEach((card, index) => {
+  const [name, repo, slug] = models[index];
+  assert.ok(card.includes(`<p><a href="https://huggingface.co/eschatialabs/${repo}"><b>${name}</b></a>:`), `${name}: linked model name missing.`);
+  const sentence = card.match(/<\/a>: ([^<]+)<\/p>/)?.[1];
+  assert.ok(sentence && sentence.endsWith(".") && !/\.\s/.test(sentence), `${name}: the card needs exactly one sentence.`);
+  for (const link of [
+    `https://huggingface.co/eschatialabs/${repo}`,
+    `https://ollama.com/mertkayacs/${slug}`,
+    `https://lmstudio.ai/mertkayaai/${slug}`,
+    `https://hub.docker.com/r/mertkayacs/${slug}`,
+    `https://www.modelscope.ai/models/mertkayaai/${repo}`,
+  ]) {
+    assert.ok(card.includes(`href="${link}"`), `${name}: platform link missing: ${link}`);
+  }
+  assert.equal(card.match(/style=flat-square/g)?.length, 5, `${name}: five flat-square badges required.`);
+  assert.equal(card.match(/-1E2A38\?style=flat-square/g)?.length, 5, `${name}: every platform badge must use navy.`);
+});
+for (const index of [0, 1, 2, 3]) {
+  assert.ok(modelCards[index].includes("mertkayacs/master/docs/brand/svg/deixis-logo.svg"), `${models[index][0]}: Deixis logo missing.`);
+}
+assert.ok(modelCards[4].includes("tholos-logo-on-dark.svg") && modelCards[4].includes("tholos-logo-on-light.svg"), "Tholos-2B: Tholos logos missing.");
+for (const index of [5, 6, 7]) {
+  assert.ok(modelCards[index].includes("jevalt-logo-on-dark.svg") && modelCards[index].includes("jevalt-logo-on-light.svg"), `${models[index][0]}: JevAlt logos missing.`);
 }
 
 // Projects: the featured Deixis card, then two cards per row; each regular card shows the project's logo kit from its own repo.

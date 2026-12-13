@@ -74,9 +74,21 @@ function lucideLogo(name) {
   return quote(`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`);
 }
 
+// A LobeHub brand icon normalized to a white 24 by 24 SVG for Shields' logo= value.
+function lobeLogo(name) {
+  const source = readFileSync(join(root, "node_modules/@lobehub/icons-static-svg/icons", `${name}.svg`), "utf8");
+  const svg = source
+    .replace(/<title>.*?<\/title>/, "")
+    .replace('height="1em"', 'height="24"')
+    .replace('width="1em"', 'width="24"')
+    .replaceAll("currentColor", "#ffffff");
+  return quote(`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`);
+}
+
 function staticBadge(badge, color) {
   const text = badge.message ? `${shieldText(badge.label)}-${shieldText(badge.message)}` : shieldText(badge.label);
-  const logo = badge.logo ? `&logo=${badge.logo}&logoColor=white` : "";
+  const logoName = badge.lobeIcon ? lobeLogo(badge.lobeIcon) : badge.logo;
+  const logo = logoName ? `&logo=${logoName}&logoColor=white` : "";
   return `https://img.shields.io/badge/${text}-${hex(color)}?style=flat-square${logo}`;
 }
 
@@ -119,7 +131,8 @@ function header(r, campaign) {
     return `  ${linkedImage(withUtm(cta.link, campaign, cta.slot ?? "readme-link"), cta.label, src)}`;
   });
   const profiles = r.profiles.map((profile) => {
-    const src = `https://img.shields.io/badge/${shieldText(profile.label)}-${hex(r.colors.ink)}?style=for-the-badge&logo=${profile.logo}&logoColor=white`;
+    const logo = profile.lobeIcon ? lobeLogo(profile.lobeIcon) : profile.logo;
+    const src = `https://img.shields.io/badge/${shieldText(profile.label)}-${hex(r.colors.ink)}?style=for-the-badge&logo=${logo}&logoColor=white`;
     return `  ${linkedImage(profile.link, profile.label, src)}`;
   });
   return `<p align="center">
@@ -147,6 +160,37 @@ ${ctas.join("\n")}
 <p align="center">
 ${profiles.join("\n")}
 </p>`;
+}
+
+function modelCard(model, r) {
+  const modelUrl = `https://huggingface.co/eschatialabs/${model.repo}`;
+  const logo = typeof model.logo === "string"
+    ? `<img alt="${escapeAttr(model.name)}" src="${model.logo}" width="${model.logoWidth}">`
+    : picture(model.logo.dark, model.logo.light, model.name, model.logoWidth);
+  const platforms = [
+    { label: "Hugging Face", logo: "huggingface", link: modelUrl },
+    { label: "Ollama", logo: "ollama", link: `https://ollama.com/mertkayacs/${model.slug}` },
+    { label: "LM Studio", lobeIcon: "lmstudio", link: `https://lmstudio.ai/mertkayaai/${model.slug}` },
+    { label: "Docker Hub", logo: "docker", link: `https://hub.docker.com/r/mertkayacs/${model.slug}` },
+    { label: "ModelScope", lobeIcon: "modelscope", link: `https://www.modelscope.ai/models/mertkayaai/${model.repo}` },
+  ];
+  const badges = platforms.map((platform) =>
+    `      ${linkedImage(platform.link, `${model.name} on ${platform.label}`, staticBadge(platform, r.colors.accent))}`,
+  );
+  return `    <td width="50%" valign="top">
+      <a href="${modelUrl}">${logo}</a>
+      <p><a href="${modelUrl}"><b>${escapeText(model.name)}</b></a>: ${escapeText(model.text)}</p>
+${badges.join("\n")}
+    </td>`;
+}
+
+function modelGrid(r) {
+  const rows = [];
+  for (let i = 0; i < r.models.length; i += 2) {
+    const cards = r.models.slice(i, i + 2).map((model) => modelCard(model, r));
+    rows.push(`  <tr>\n${cards.join("\n")}\n  </tr>`);
+  }
+  return `<table>\n${rows.join("\n")}\n</table>`;
 }
 
 // One card: the project's logo from its own repo (light and dark), one sentence, stars and a
@@ -236,6 +280,10 @@ export function renderReadme(data) {
     .join("\n\n");
 
   return `${header(r, campaign)}
+
+## Models
+
+${modelGrid(r)}
 
 ## Projects
 

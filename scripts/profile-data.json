@@ -38,6 +38,12 @@
         "link": "https://orcid.org/0009-0006-7018-3027"
       },
       {
+        "label": "OpenBMB",
+        "message": "MiniCPM Global Ambassador",
+        "alt": "OpenBMB MiniCPM Global Ambassador",
+        "link": "https://openbmb.cn/en/ambassador"
+      },
+      {
         "label": "npm",
         "message": "mkcsai",
         "logo": "npm",
@@ -103,6 +109,21 @@
         "logo": "ollama"
       },
       {
+        "label": "LM Studio",
+        "link": "https://lmstudio.ai/mertkayaai",
+        "lobeIcon": "lmstudio"
+      },
+      {
+        "label": "Docker Hub",
+        "link": "https://hub.docker.com/u/mertkayacs",
+        "logo": "docker"
+      },
+      {
+        "label": "ModelScope",
+        "link": "https://www.modelscope.ai/profile/mertkayaai",
+        "lobeIcon": "modelscope"
+      },
+      {
         "label": "GitHub",
         "link": "https://github.com/mertkayacs",
         "logo": "github"
@@ -116,6 +137,84 @@
         "label": "X",
         "link": "https://x.com/mertkayaai",
         "logo": "x"
+      }
+    ],
+    "models": [
+      {
+        "name": "Deixis-0.8B",
+        "repo": "Deixis-0.8B",
+        "slug": "deixis-0.8b",
+        "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
+        "logoWidth": 64,
+        "text": "Clicks, boxes, drags or returns not_found on screenshots in 6 languages."
+      },
+      {
+        "name": "Deixis-4B",
+        "repo": "Deixis-4B",
+        "slug": "deixis-4b",
+        "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
+        "logoWidth": 64,
+        "text": "Larger vision model for screenshot grounding in 6 languages."
+      },
+      {
+        "name": "Deixis-0.8B-Games",
+        "repo": "Deixis-0.8B-Games",
+        "slug": "deixis-0.8b-games",
+        "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
+        "logoWidth": 64,
+        "text": "Grounds board games and app screens in 6 languages."
+      },
+      {
+        "name": "Deixis-4B-Games",
+        "repo": "Deixis-4B-Games",
+        "slug": "deixis-4b-games",
+        "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
+        "logoWidth": 64,
+        "text": "Larger model for grounding board games and app screens in 6 languages."
+      },
+      {
+        "name": "Tholos-2B",
+        "repo": "Tholos-2B",
+        "slug": "tholos-2b",
+        "logo": {
+          "dark": "https://raw.githubusercontent.com/mertkayacs/tholos/main/docs/brand/svg/tholos-logo-on-dark.svg",
+          "light": "https://raw.githubusercontent.com/mertkayacs/tholos/main/docs/brand/svg/tholos-logo-on-light.svg"
+        },
+        "logoWidth": 151,
+        "text": "Makes structured tool calls for local agents."
+      },
+      {
+        "name": "Deem-4B",
+        "repo": "Deem-4B",
+        "slug": "deem-4b",
+        "logo": {
+          "dark": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-dark.svg",
+          "light": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-light.svg"
+        },
+        "logoWidth": 137,
+        "text": "Classifies, routes and makes decisions in English."
+      },
+      {
+        "name": "Karar-4B",
+        "repo": "Karar-4B",
+        "slug": "karar-4b",
+        "logo": {
+          "dark": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-dark.svg",
+          "light": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-light.svg"
+        },
+        "logoWidth": 137,
+        "text": "Classifies, routes and makes decisions in Turkish."
+      },
+      {
+        "name": "Wähler-4B",
+        "repo": "Wahler-4B",
+        "slug": "wahler-4b",
+        "logo": {
+          "dark": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-dark.svg",
+          "light": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-light.svg"
+        },
+        "logoWidth": 137,
+        "text": "Classifies, routes and makes decisions in German."
       }
     ],
     "projects": {
