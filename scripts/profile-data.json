@@ -994,7 +994,7 @@
               "logo": "unsloth.png",
               "state": "Merged",
               "kind": "Bug fixes",
-              "about": "Unsloth is a local app and library for training and running open LLMs, with 84K GitHub stars.",
+              "about": "Unsloth is a local app and library for training and running open LLMs, with 84K GitHub stars. Made dataset formatting check every row, escaped custom system messages in Ollama templates, and made Studio replay current Gemini CLI edits on import.",
               "evidence": [
                 {
                   "text": "#23200",
@@ -1024,7 +1024,7 @@
               "logo": "deeptutor.png",
               "state": "Merged",
               "kind": "Bug fixes",
-              "about": "DeepTutor, from the Data Intelligence Lab at the University of Hong Kong, is an AI tutor for lifelong personalized learning, with 67K GitHub stars."
+              "about": "DeepTutor, from the Data Intelligence Lab at the University of Hong Kong, is an AI tutor for lifelong personalized learning, with 67K GitHub stars. Made imported calendar rules that repeat on weekdays describe those days, and stopped vector-only indexing from building the BM25 index it is meant to skip."
             },
             {
               "name": "CleanYourTV",
