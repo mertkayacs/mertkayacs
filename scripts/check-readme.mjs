@@ -247,8 +247,8 @@ const contracts = {
   href: "7a83050d50d234db0f5b94b7fa8b2f11e24897b3a79295c41c3fd92523f785b7",
   logo: "d806cba0d09a774bee6de53cc9a8fbbc4117cbaf469cfef2a14b18a9d3348dd4",
   state: "2f2f7ce9b8842b15e7e896a9c90b7152be3bf3f04ae54cb813901421bf1c89a5",
-  about: "df3efc8cf4e96cddf3eb4f89cda9ce71a891c589ea4c404b930a805dad068e7b",
-  evidence: "b39d57691cc3107174552da0d0f4d4e0354bbc468e74814eb9df4e63545e8a2a",
+  about: "b7c8f55910352909797c9ccb78df1e6da0f4155ecfdcaad372a60b840d060921",
+  evidence: "0125d9167aa72fd3bdadfa6388c3c376a7eb9c76e4ae0f06b5b8df179e18b6c3",
 };
 
 for (const [field, expected] of Object.entries(contracts)) {

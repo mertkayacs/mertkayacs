@@ -4,16 +4,16 @@
     "huggingFace": {
       "ok": true,
       "asOf": "2026-12-13",
-      "total": 27225,
+      "total": 27236,
       "byOwner": {
         "mertkayacs": 0,
-        "eschatialabs": 27225
+        "eschatialabs": 27236
       },
       "items": {
         "dataset:eschatialabs/DeixisBench": {
           "type": "dataset",
-          "downloads": 101,
-          "downloads30Days": 101,
+          "downloads": 112,
+          "downloads30Days": 112,
           "project": "deixis"
         },
         "dataset:eschatialabs/emberwick-videos": {
@@ -345,6 +345,10 @@
           "stars": 3,
           "project": "deixis"
         },
+        "EschatiaLabs/reach-totals": {
+          "stars": 0,
+          "project": "other"
+        },
         "EschatiaLabs/reevesagents": {
           "stars": 118,
           "project": "reevesagents"
@@ -355,9 +359,9 @@
     "ollama": {
       "ok": true,
       "asOf": "2026-12-13",
-      "total": 98,
+      "total": 117,
       "byOwner": {
-        "mertkayacs": 98
+        "mertkayacs": 117
       },
       "items": {
         "mertkayacs/deem-4b": {
@@ -373,15 +377,21 @@
           "project": "deixis"
         },
         "mertkayacs/deixis-0.8b-games": {
-          "downloads": 3,
+          "downloads": 11,
           "approximate": false,
-          "displayed": "3",
+          "displayed": "11",
           "project": "deixis"
         },
         "mertkayacs/deixis-4b": {
           "downloads": 14,
           "approximate": false,
           "displayed": "14",
+          "project": "deixis"
+        },
+        "mertkayacs/deixis-4b-games": {
+          "downloads": 10,
+          "approximate": false,
+          "displayed": "10",
           "project": "deixis"
         },
         "mertkayacs/karar-4b": {
@@ -391,9 +401,9 @@
           "project": "jevalt"
         },
         "mertkayacs/tholos-2b": {
-          "downloads": 26,
+          "downloads": 27,
           "approximate": false,
-          "displayed": "26",
+          "displayed": "27",
           "project": "tholos"
         },
         "mertkayacs/wahler-4b": {
@@ -409,33 +419,33 @@
     "dockerHub": {
       "ok": true,
       "asOf": "2026-12-13",
-      "total": 145,
+      "total": 169,
       "byOwner": {
-        "mertkayacs": 145
+        "mertkayacs": 169
       },
       "items": {
         "mertkayacs/deem-4b": {
-          "downloads": 22,
+          "downloads": 24,
           "project": "jevalt"
         },
         "mertkayacs/deixis-0.8b": {
-          "downloads": 37,
+          "downloads": 40,
           "project": "deixis"
         },
         "mertkayacs/deixis-4b": {
-          "downloads": 21,
+          "downloads": 25,
           "project": "deixis"
         },
         "mertkayacs/karar-4b": {
-          "downloads": 21,
+          "downloads": 23,
           "project": "jevalt"
         },
         "mertkayacs/tholos-2b": {
-          "downloads": 23,
+          "downloads": 34,
           "project": "tholos"
         },
         "mertkayacs/wahler-4b": {
-          "downloads": 21,
+          "downloads": 23,
           "project": "jevalt"
         }
       },
@@ -458,9 +468,9 @@
     "modelScope": {
       "ok": true,
       "asOf": "2026-12-13",
-      "total": 37,
+      "total": 39,
       "byOwner": {
-        "mertkayaai": 37
+        "mertkayaai": 39
       },
       "items": {
         "mertkayaai/Deem-4B": {
@@ -468,7 +478,7 @@
           "project": "jevalt"
         },
         "mertkayaai/Deem-4B-GGUF": {
-          "downloads": 2,
+          "downloads": 3,
           "project": "jevalt"
         },
         "mertkayaai/Deixis-0.8B": {
@@ -484,7 +494,7 @@
           "project": "deixis"
         },
         "mertkayaai/Deixis-4B-GGUF": {
-          "downloads": 5,
+          "downloads": 6,
           "project": "deixis"
         },
         "mertkayaai/Karar-4B": {
@@ -675,6 +685,10 @@
           "downloads": 0,
           "project": "deixis"
         },
+        "mertkayaai/deixis-4b-games": {
+          "downloads": 0,
+          "project": "deixis"
+        },
         "mertkayaai/karar-4b": {
           "downloads": 0,
           "project": "jevalt"
@@ -692,40 +706,40 @@
       "available": true
     }
   },
-  "totalDownloads": 44456,
+  "totalDownloads": 44512,
   "totalStars": 194,
   "projects": {
     "deixis": {
-      "downloads": 4925,
+      "downloads": 4962,
       "stars": 3,
       "byPlatform": {
-        "huggingFace": 4819,
-        "ollama": 26,
-        "dockerHub": 58,
-        "modelScope": 19,
+        "huggingFace": 4830,
+        "ollama": 44,
+        "dockerHub": 65,
+        "modelScope": 20,
         "kaggle": 3,
         "lmStudio": 0
       }
     },
     "tholos": {
-      "downloads": 5201,
+      "downloads": 5213,
       "stars": 2,
       "byPlatform": {
         "huggingFace": 5150,
-        "ollama": 26,
-        "dockerHub": 23,
+        "ollama": 27,
+        "dockerHub": 34,
         "modelScope": 2,
         "lmStudio": 0
       }
     },
     "jevalt": {
-      "downloads": 13009,
+      "downloads": 13016,
       "stars": 15,
       "byPlatform": {
         "huggingFace": 12883,
         "ollama": 46,
-        "dockerHub": 64,
-        "modelScope": 16,
+        "dockerHub": 70,
+        "modelScope": 17,
         "lmStudio": 0
       }
     },
@@ -777,16 +791,16 @@
   },
   "summary": {
     "asOf": "2026-12-13",
-    "downloads": 44456,
+    "downloads": 44512,
     "stars": 194,
     "platforms": 7,
     "byPlatform": {
-      "huggingFace": 27225,
+      "huggingFace": 27236,
       "npm": 16938,
       "github": 194,
-      "ollama": 98,
-      "dockerHub": 145,
-      "modelScope": 37,
+      "ollama": 117,
+      "dockerHub": 169,
+      "modelScope": 39,
       "kaggle": 13
     }
   }

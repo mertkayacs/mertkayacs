@@ -768,7 +768,7 @@
               "logo": "rea.png",
               "state": "Credited",
               "kind": "Bug fixes",
-              "about": "rea gives AI agents tools for reverse engineering software, downloaded 1.38M times a month from npm.",
+              "about": "rea gives AI agents tools for reverse engineering software, downloaded 1.38M times a month from npm. Fixed number, timestamp and locale parsing, and gave resource-limit refusals clear types.",
               "evidence": [
                 {
                   "text": "6.8.0",
@@ -777,6 +777,10 @@
                 {
                   "text": "#6194 credit",
                   "href": "https://github.com/morluto/rea/pull/6194#issuecomment-6428452161"
+                },
+                {
+                  "text": "#19336",
+                  "href": "https://github.com/morluto/rea/pull/19336"
                 },
                 {
                   "text": "#4915",
@@ -976,7 +980,7 @@
               "logo": "hyperframes.png",
               "state": "Merged",
               "kind": "Bug fixes",
-              "about": "HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 6.1M times a month from npm.",
+              "about": "HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 6.1M times a month from npm. Pointed users to the doctor command when the browser download fails, separated the loading, error and empty states of the global asset sidebar, and retried ffmpeg and ffprobe when the binary is briefly locked.",
               "evidence": [
                 {
                   "text": "#9383",
@@ -994,8 +998,12 @@
               "logo": "unsloth.png",
               "state": "Merged",
               "kind": "Bug fixes",
-              "about": "Unsloth is a local app and library for training and running open LLMs, with 84K GitHub stars. Made dataset formatting check every row, escaped custom system messages in Ollama templates, and made Studio replay current Gemini CLI edits on import.",
+              "about": "Unsloth is a local app and library for training and running open LLMs, with 84K GitHub stars. Made dataset formatting check every row, escaped custom system messages in Ollama templates, and made Studio import current Gemini CLI edits and Pi shell runs.",
               "evidence": [
+                {
+                  "text": "#23206",
+                  "href": "https://github.com/unslothai/unsloth/pull/23206"
+                },
                 {
                   "text": "#23200",
                   "href": "https://github.com/unslothai/unsloth/pull/23200"
