@@ -60,7 +60,7 @@ for (const link of ownLinks) {
   assert.match(link, /\?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=[\w-]+$/, `Link to an own site without UTM tags: ${link}`);
 }
 
-// Models: four two-card rows between the header and Projects; every card has all five platform links.
+// Models: four two-card rows between the header and Projects; every card has all known platform links.
 const modelGrid = readme.match(/## Models\n\n<table>\n([\s\S]+?)\n<\/table>\n\n## Projects\n/);
 assert.ok(modelGrid, "The model grid is missing or is not immediately before Projects.");
 assert.equal(modelGrid[1].match(/<tr>/g)?.length, 4, "The model grid needs four rows.");
@@ -70,28 +70,32 @@ const models = [
   ["Deixis-4B", "Deixis-4B", "deixis-4b"],
   ["Deixis-0.8B-Games", "Deixis-0.8B-Games", "deixis-0.8b-games"],
   ["Deixis-4B-Games", "Deixis-4B-Games", "deixis-4b-games"],
-  ["Tholos-2B", "Tholos-2B", "tholos-2b"],
-  ["Deem-4B", "Deem-4B", "deem-4b"],
-  ["Karar-4B", "Karar-4B", "karar-4b"],
-  ["Wähler-4B", "Wahler-4B", "wahler-4b"],
+  ["Tholos-2B", "Tholos-2B", "tholos-2b", "https://www.kaggle.com/models/mertilovski/tholos-2b"],
+  ["Deem-4B", "Deem-4B", "deem-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
+  ["Karar-4B", "Karar-4B", "karar-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
+  ["Wähler-4B", "Wahler-4B", "wahler-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
 ];
 assert.equal(modelCards.length, models.length, "The model grid needs eight cards.");
 modelCards.forEach((card, index) => {
-  const [name, repo, slug] = models[index];
+  const [name, repo, slug, kaggle] = models[index];
   assert.ok(card.includes(`<p><a href="https://huggingface.co/eschatialabs/${repo}"><b>${name}</b></a>:`), `${name}: linked model name missing.`);
   const sentence = card.match(/<\/a>: ([^<]+)<\/p>/)?.[1];
   assert.ok(sentence && sentence.endsWith(".") && !/\.\s/.test(sentence), `${name}: the card needs exactly one sentence.`);
-  for (const link of [
+  const links = [
     `https://huggingface.co/eschatialabs/${repo}`,
     `https://ollama.com/mertkayacs/${slug}`,
     `https://lmstudio.ai/mertkayaai/${slug}`,
     `https://hub.docker.com/r/mertkayacs/${slug}`,
     `https://www.modelscope.ai/models/mertkayaai/${repo}`,
-  ]) {
+  ];
+  if (kaggle) links.push(kaggle);
+  for (const link of links) {
     assert.ok(card.includes(`href="${link}"`), `${name}: platform link missing: ${link}`);
   }
-  assert.equal(card.match(/style=flat-square/g)?.length, 5, `${name}: five flat-square badges required.`);
-  assert.equal(card.match(/-1E2A38\?style=flat-square/g)?.length, 5, `${name}: every platform badge must use navy.`);
+  const badgeCount = kaggle ? 6 : 5;
+  assert.equal(card.match(/style=flat-square/g)?.length, badgeCount, `${name}: ${badgeCount} flat-square badges required.`);
+  assert.equal(card.match(/-1E2A38\?style=flat-square/g)?.length, badgeCount, `${name}: every platform badge must use navy.`);
+  if (kaggle) assert.ok(card.includes("badge/Kaggle-1E2A38?style=flat-square&logo=kaggle"), `${name}: Kaggle badge style changed.`);
 });
 for (const index of [0, 1, 2, 3]) {
   assert.ok(modelCards[index].includes("mertkayacs/master/docs/brand/svg/deixis-logo.svg"), `${models[index][0]}: Deixis logo missing.`);
@@ -105,11 +109,24 @@ for (const index of [5, 6, 7]) {
 const grid = readme.match(/## Projects\n\n<table>\n([\s\S]+?)\n<\/table>\n\n<p align="center"><sub>Download counts from \d{1,2} [A-Z][a-z]+ \d{4}: [^<]+<\/sub><\/p>\n/);
 assert.ok(grid, "The project grid or its dated download note is missing.");
 assert.equal(grid[1].match(/<tr>/g)?.length, 4, "The project grid needs the featured row and three regular rows.");
-assert.match(
-  grid[1],
-  /^  <tr>\n    <td colspan="2" valign="top">\n      <a href="https:\/\/deixisai\.com"><img alt="Deixis" src="https:\/\/raw\.githubusercontent\.com\/mertkayacs\/mertkayacs\/master\/docs\/brand\/svg\/deixis-logo\.svg" width="64"><\/a>\n      <p><a href="https:\/\/deixisai\.com"><b>Deixis<\/b><\/a>: Deixis-0\.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages\.<\/p>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/Deixis"><img alt="Deixis GitHub stars" src="https:\/\/img\.shields\.io\/github\/stars\/EschatiaLabs\/Deixis\?style=flat-square&logo=github&color=8A6D3B"><\/a>\n      <a href="https:\/\/huggingface\.co\/collections\/eschatialabs\/deixis-6b179a00cb06ec3bde1181fc"><img alt="Deixis models on Hugging Face" src="https:\/\/img\.shields\.io\/badge\/Hugging%20Face-Deixis-1E2A38\?style=flat-square&logo=huggingface&logoColor=white"><\/a>\n      <a href="https:\/\/huggingface\.co\/eschatialabs\/Deixis-0\.8B-GGUF"><img alt="Deixis GGUF builds for llama\.cpp" src="https:\/\/img\.shields\.io\/badge\/GGUF-llama\.cpp-1E2A38\?style=flat-square"><\/a>\n    <\/td>\n  <\/tr>/,
-  "The featured Deixis card changed.",
-);
+const featuredCard = grid[1].match(/^  <tr>\n    <td colspan="2" valign="top">\n([\s\S]+?)\n    <\/td>\n  <\/tr>/)?.[1];
+assert.ok(featuredCard, "The featured Deixis card is missing.");
+assert.ok(featuredCard.includes('<a href="https://deixisai.com"><img alt="Deixis" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg" width="64"></a>'), "The featured Deixis logo changed.");
+assert.ok(featuredCard.includes('<p><a href="https://deixisai.com"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>'), "The featured Deixis text changed.");
+for (const link of [
+  "https://github.com/EschatiaLabs/Deixis",
+  "https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc",
+  "https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF",
+  "https://ollama.com/mertkayacs/deixis-4b",
+  "https://lmstudio.ai/mertkayaai/deixis-4b",
+  "https://hub.docker.com/r/mertkayacs/deixis-4b",
+  "https://www.modelscope.ai/models/mertkayaai/Deixis-4B",
+  "https://deixisai.com",
+]) {
+  assert.ok(featuredCard.includes(`href="${link}"`), `Deixis platform link missing: ${link}`);
+}
+assert.equal(featuredCard.match(/style=flat-square/g)?.length, 8, "The featured Deixis card needs eight flat-square badges.");
+assert.equal(featuredCard.match(/-1E2A38\?style=flat-square/g)?.length, 7, "Every featured Deixis platform badge must use navy.");
 const cards = [...grid[1].matchAll(/    <td width="50%" valign="top">\n([\s\S]+?)\n    <\/td>/g)].map((match) => match[1]);
 const projects = [
   ["reevesagents", "master", "reevesagents"],
@@ -120,6 +137,14 @@ const projects = [
   ["jevoss", "main", "jevoss"],
 ];
 assert.equal(cards.length, projects.length, "The project grid needs six cards.");
+const projectLinks = [
+  ["https://www.npmjs.com/package/reevesagents"],
+  ["https://huggingface.co/collections/mertkayacs/jevalt-decision-models", "https://www.kaggle.com/models/mertilovski/jevalt", "https://emberwick.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-site-badge"],
+  ["https://huggingface.co/eschatialabs/xdfdet", "https://www.kaggle.com/models/mertilovski/xdfdet"],
+  ["https://huggingface.co/eschatialabs/Tholos-2B", "https://www.kaggle.com/models/mertilovski/tholos-2b"],
+  ["https://www.npmjs.com/package/ultramod"],
+  [],
+];
 cards.forEach((card, index) => {
   const [repo, branch, slug] = projects[index];
   const logo = `https://raw.githubusercontent.com/mertkayacs/${repo}/${branch}/docs/brand/svg/${slug}-logo-on-`;
@@ -128,6 +153,9 @@ cards.forEach((card, index) => {
   const sentence = card.match(/\n      <p>(.+)<\/p>\n/)?.[1].replace(/<[^>]+>/g, "");
   assert.ok(sentence && sentence.endsWith(".") && !/\.\s/.test(sentence), `${repo}: the card needs exactly one sentence.`);
   assert.ok(card.includes(`https://img.shields.io/github/stars/mertkayacs/${repo}?style=flat-square`), `${repo}: stars badge missing.`);
+  for (const link of projectLinks[index]) {
+    assert.ok(card.includes(`href="${link}"`), `${repo}: project link missing: ${link}`);
+  }
 });
 assert.match(cards[1], /Emberwick/, "The JevAlt card must say that Emberwick runs on it.");
 

@@ -174,6 +174,7 @@ function modelCard(model, r) {
     { label: "Docker Hub", logo: "docker", link: `https://hub.docker.com/r/mertkayacs/${model.slug}` },
     { label: "ModelScope", lobeIcon: "modelscope", link: `https://www.modelscope.ai/models/mertkayaai/${model.repo}` },
   ];
+  if (model.kaggle) platforms.push({ label: "Kaggle", logo: "kaggle", link: model.kaggle });
   const badges = platforms.map((platform) =>
     `      ${linkedImage(platform.link, `${model.name} on ${platform.label}`, staticBadge(platform, r.colors.accent))}`,
   );
@@ -199,8 +200,8 @@ function projectCard(p, r, campaign) {
   const repoUrl = `https://github.com/${OWNER}/${p.repo}`;
   const raw = (variant) => `https://raw.githubusercontent.com/${OWNER}/${p.repo}/${p.branch}/docs/brand/svg/${p.slug}-logo-on-${variant}.svg`;
   const badges = [`      ${linkedImage(repoUrl, `${p.name} GitHub stars`, starsBadge(`${OWNER}/${p.repo}`, r.colors.stars))}`];
-  if (p.downloads) {
-    badges.push(`      ${linkedImage(p.downloads.link, p.downloads.alt, staticBadge(p.downloads, r.colors.accent))}`);
+  for (const badge of p.badges ?? []) {
+    badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent))}`);
   }
   return `    <td width="50%" valign="top">
       <a href="${repoUrl}">${picture(raw("dark"), raw("light"), p.name, p.logoWidth)}</a>
@@ -209,10 +210,10 @@ ${badges.join("\n")}
     </td>`;
 }
 
-function featuredProjectCard(p, r) {
+function featuredProjectCard(p, r, campaign) {
   const badges = p.badges.map((badge) => {
     const src = badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, r.colors.accent);
-    return `      ${linkedImage(badge.link, badge.alt, src)}`;
+    return `      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, src)}`;
   });
   return `  <tr>
     <td colspan="2" valign="top">
@@ -224,7 +225,7 @@ ${badges.join("\n")}
 }
 
 function projectGrid(r, campaign) {
-  const rows = [featuredProjectCard(r.projects.featured, r)];
+  const rows = [featuredProjectCard(r.projects.featured, r, campaign)];
   for (let i = 0; i < r.projects.items.length; i += 2) {
     const cards = r.projects.items.slice(i, i + 2).map((p) => projectCard(p, r, campaign));
     rows.push(`  <tr>\n${cards.join("\n")}\n  </tr>`);

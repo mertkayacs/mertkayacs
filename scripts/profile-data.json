@@ -176,6 +176,7 @@
         "name": "Tholos-2B",
         "repo": "Tholos-2B",
         "slug": "tholos-2b",
+        "kaggle": "https://www.kaggle.com/models/mertilovski/tholos-2b",
         "logo": {
           "dark": "https://raw.githubusercontent.com/mertkayacs/tholos/main/docs/brand/svg/tholos-logo-on-dark.svg",
           "light": "https://raw.githubusercontent.com/mertkayacs/tholos/main/docs/brand/svg/tholos-logo-on-light.svg"
@@ -187,6 +188,7 @@
         "name": "Deem-4B",
         "repo": "Deem-4B",
         "slug": "deem-4b",
+        "kaggle": "https://www.kaggle.com/models/mertilovski/jevalt",
         "logo": {
           "dark": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-dark.svg",
           "light": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-light.svg"
@@ -198,6 +200,7 @@
         "name": "Karar-4B",
         "repo": "Karar-4B",
         "slug": "karar-4b",
+        "kaggle": "https://www.kaggle.com/models/mertilovski/jevalt",
         "logo": {
           "dark": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-dark.svg",
           "light": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-light.svg"
@@ -209,6 +212,7 @@
         "name": "Wähler-4B",
         "repo": "Wahler-4B",
         "slug": "wahler-4b",
+        "kaggle": "https://www.kaggle.com/models/mertilovski/jevalt",
         "logo": {
           "dark": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-dark.svg",
           "light": "https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-light.svg"
@@ -242,6 +246,36 @@
             "message": "llama.cpp",
             "alt": "Deixis GGUF builds for llama.cpp",
             "link": "https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF"
+          },
+          {
+            "label": "Ollama",
+            "logo": "ollama",
+            "alt": "Deixis-4B on Ollama",
+            "link": "https://ollama.com/mertkayacs/deixis-4b"
+          },
+          {
+            "label": "LM Studio",
+            "lobeIcon": "lmstudio",
+            "alt": "Deixis-4B on LM Studio",
+            "link": "https://lmstudio.ai/mertkayaai/deixis-4b"
+          },
+          {
+            "label": "Docker Hub",
+            "logo": "docker",
+            "alt": "Deixis-4B on Docker Hub",
+            "link": "https://hub.docker.com/r/mertkayacs/deixis-4b"
+          },
+          {
+            "label": "ModelScope",
+            "lobeIcon": "modelscope",
+            "alt": "Deixis-4B on ModelScope",
+            "link": "https://www.modelscope.ai/models/mertkayaai/Deixis-4B"
+          },
+          {
+            "label": "Website",
+            "alt": "Deixis website",
+            "link": "https://deixisai.com",
+            "slot": "deixis-site-badge"
           }
         ]
       },
@@ -255,13 +289,15 @@
           "text": [
             "Runs Claude Code, Codex and 20+ other coding assistants side by side in one terminal, with one of them coordinating the rest."
           ],
-          "downloads": {
-            "label": "npm",
-            "message": "12,831",
-            "logo": "npm",
-            "alt": "12,831 npm downloads",
-            "link": "https://www.npmjs.com/package/reevesagents"
-          }
+          "badges": [
+            {
+              "label": "npm",
+              "message": "12,831",
+              "logo": "npm",
+              "alt": "12,831 npm downloads",
+              "link": "https://www.npmjs.com/package/reevesagents"
+            }
+          ]
         },
         {
           "name": "JevAlt",
@@ -278,13 +314,27 @@
             },
             ", a medieval village you play in the browser."
           ],
-          "downloads": {
-            "label": "Hugging Face",
-            "message": "7,452",
-            "logo": "huggingface",
-            "alt": "7,452 Hugging Face model downloads",
-            "link": "https://huggingface.co/collections/mertkayacs/jevalt-decision-models"
-          }
+          "badges": [
+            {
+              "label": "Hugging Face",
+              "message": "7,452",
+              "logo": "huggingface",
+              "alt": "7,452 Hugging Face model downloads",
+              "link": "https://huggingface.co/collections/mertkayacs/jevalt-decision-models"
+            },
+            {
+              "label": "Kaggle",
+              "logo": "kaggle",
+              "alt": "JevAlt models on Kaggle",
+              "link": "https://www.kaggle.com/models/mertilovski/jevalt"
+            },
+            {
+              "label": "Website",
+              "alt": "Play Emberwick",
+              "link": "https://emberwick.mertkayacs.com/",
+              "slot": "jevalt-site-badge"
+            }
+          ]
         },
         {
           "name": "xdfdet",
@@ -295,13 +345,21 @@
           "text": [
             "Explainable deepfake detection: eight EfficientNet-B4 models with Grad-CAM evidence, the code behind the MSc thesis and the IEEE UBMK 2026 paper."
           ],
-          "downloads": {
-            "label": "Hugging Face",
-            "message": "3,064",
-            "logo": "huggingface",
-            "alt": "3,064 Hugging Face downloads",
-            "link": "https://huggingface.co/eschatialabs/xdfdet"
-          }
+          "badges": [
+            {
+              "label": "Hugging Face",
+              "message": "3,064",
+              "logo": "huggingface",
+              "alt": "3,064 Hugging Face downloads",
+              "link": "https://huggingface.co/eschatialabs/xdfdet"
+            },
+            {
+              "label": "Kaggle",
+              "logo": "kaggle",
+              "alt": "xdfdet models on Kaggle",
+              "link": "https://www.kaggle.com/models/mertilovski/xdfdet"
+            }
+          ]
         },
         {
           "name": "Tholos",
@@ -312,13 +370,21 @@
           "text": [
             "Small local assistants that share tables, notes and a task board, every action behind a rule."
           ],
-          "downloads": {
-            "label": "Hugging Face",
-            "message": "3,857",
-            "logo": "huggingface",
-            "alt": "Tholos-2B: 3,857 Hugging Face downloads",
-            "link": "https://huggingface.co/eschatialabs/Tholos-2B"
-          }
+          "badges": [
+            {
+              "label": "Hugging Face",
+              "message": "3,857",
+              "logo": "huggingface",
+              "alt": "Tholos-2B: 3,857 Hugging Face downloads",
+              "link": "https://huggingface.co/eschatialabs/Tholos-2B"
+            },
+            {
+              "label": "Kaggle",
+              "logo": "kaggle",
+              "alt": "Tholos-2B on Kaggle",
+              "link": "https://www.kaggle.com/models/mertilovski/tholos-2b"
+            }
+          ]
         },
         {
           "name": "Ultra Mod",
@@ -329,13 +395,15 @@
           "text": [
             "The all-in-one mod pack for Claude Code, with ten mods in one plugin."
           ],
-          "downloads": {
-            "label": "npm",
-            "message": "2,607",
-            "logo": "npm",
-            "alt": "2,607 npm downloads",
-            "link": "https://www.npmjs.com/package/ultramod"
-          }
+          "badges": [
+            {
+              "label": "npm",
+              "message": "2,607",
+              "logo": "npm",
+              "alt": "2,607 npm downloads",
+              "link": "https://www.npmjs.com/package/ultramod"
+            }
+          ]
         },
         {
           "name": "JevOss",
