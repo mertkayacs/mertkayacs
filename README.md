@@ -134,6 +134,7 @@
       <a href="https://deixisai.com"><img alt="Deixis" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg" width="64"></a>
       <p><a href="https://deixisai.com"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>
       <a href="https://github.com/EschatiaLabs/Deixis"><img alt="Deixis GitHub stars" src="https://img.shields.io/github/stars/EschatiaLabs/Deixis?style=flat-square&logo=github&color=8A6D3B"></a>
+      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="4,925 downloads across all platforms" src="https://img.shields.io/badge/downloads-4%2C925%20across%20all%20platforms-1E2A38?style=flat-square"></a>
       <a href="https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc"><img alt="Deixis models on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-Deixis-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
       <a href="https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF"><img alt="Deixis GGUF builds for llama.cpp" src="https://img.shields.io/badge/GGUF-llama.cpp-1E2A38?style=flat-square"></a>
       <a href="https://ollama.com/mertkayacs/deixis-4b"><img alt="Deixis-4B on Ollama" src="https://img.shields.io/badge/Ollama-1E2A38?style=flat-square&logo=ollama&logoColor=white"></a>

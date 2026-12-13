@@ -228,6 +228,7 @@
         "link": "https://deixisai.com",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
         "logoWidth": 64,
+        "downloadsProject": "deixis",
         "text": "Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or \"not found\", in six languages.",
         "badges": [
           {

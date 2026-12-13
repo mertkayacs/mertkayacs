@@ -126,8 +126,13 @@ for (const link of [
 ]) {
   assert.ok(featuredCard.includes(`href="${link}"`), `Deixis platform link missing: ${link}`);
 }
-assert.equal(featuredCard.match(/style=flat-square/g)?.length, 8, "The featured Deixis card needs eight flat-square badges.");
-assert.equal(featuredCard.match(/-1E2A38\?style=flat-square/g)?.length, 7, "Every featured Deixis platform badge must use navy.");
+assert.match(
+  featuredCard,
+  /<a href="https:\/\/github\.com\/EschatiaLabs\/Deixis"><img alt="Deixis GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/reach-totals"><img alt="[\d,]+ downloads across all platforms"/,
+  "The featured Deixis all-platform downloads badge must follow its stars badge.",
+);
+assert.equal(featuredCard.match(/style=flat-square/g)?.length, 9, "The featured Deixis card needs nine flat-square badges.");
+assert.equal(featuredCard.match(/-1E2A38\?style=flat-square/g)?.length, 8, "Every featured Deixis platform and downloads badge must use navy.");
 const cards = [...grid[1].matchAll(/    <td width="50%" valign="top">\n([\s\S]+?)\n    <\/td>/g)].map((match) => match[1]);
 const projects = [
   ["reevesagents", "master", "reevesagents"],

@@ -253,16 +253,20 @@ function modelGrid(r) {
 
 // One card: the project's logo from its own repo (light and dark), one sentence, stars and a
 // sourced download figure where there is one.
+function projectDownloadsBadge(p, r, reachTotals) {
+  const downloads = reachTotals?.projects?.[p.downloadsProject]?.downloads;
+  if (!Number.isFinite(downloads) || downloads <= 0) return null;
+  const formatted = downloads.toLocaleString("en-US");
+  const badge = { label: "downloads", message: `${formatted} across all platforms` };
+  return `      ${linkedImage(REACH_TOTALS_REPO, `${formatted} downloads across all platforms`, staticBadge(badge, r.colors.accent))}`;
+}
+
 function projectCard(p, r, campaign, reachTotals) {
   const repoUrl = `https://github.com/${OWNER}/${p.repo}`;
   const raw = (variant) => `https://raw.githubusercontent.com/${OWNER}/${p.repo}/${p.branch}/docs/brand/svg/${p.slug}-logo-on-${variant}.svg`;
   const badges = [`      ${linkedImage(repoUrl, `${p.name} GitHub stars`, starsBadge(`${OWNER}/${p.repo}`, r.colors.stars))}`];
-  const downloads = reachTotals?.projects?.[p.downloadsProject]?.downloads;
-  if (Number.isFinite(downloads) && downloads > 0) {
-    const formatted = downloads.toLocaleString("en-US");
-    const badge = { label: "downloads", message: `${formatted} across all platforms` };
-    badges.push(`      ${linkedImage(REACH_TOTALS_REPO, `${formatted} downloads across all platforms`, staticBadge(badge, r.colors.accent))}`);
-  }
+  const downloadsBadge = projectDownloadsBadge(p, r, reachTotals);
+  if (downloadsBadge) badges.push(downloadsBadge);
   for (const badge of p.badges ?? []) {
     badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent))}`);
   }
@@ -273,11 +277,16 @@ ${badges.join("\n")}
     </td>`;
 }
 
-function featuredProjectCard(p, r, campaign) {
-  const badges = p.badges.map((badge) => {
+function featuredProjectCard(p, r, campaign, reachTotals) {
+  const badges = [];
+  for (const badge of p.badges) {
     const src = badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, r.colors.accent);
-    return `      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, src)}`;
-  });
+    badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, src)}`);
+    if (badge.stars) {
+      const downloadsBadge = projectDownloadsBadge(p, r, reachTotals);
+      if (downloadsBadge) badges.push(downloadsBadge);
+    }
+  }
   return `  <tr>
     <td colspan="2" valign="top">
       <a href="${p.link}"><img alt="${escapeAttr(p.name)}" src="${p.logo}" width="${p.logoWidth}"></a>
@@ -310,7 +319,7 @@ function formatReachTotals(reachTotals) {
 }
 
 function projectGrid(r, campaign, reachTotals) {
-  const rows = [featuredProjectCard(r.projects.featured, r, campaign)];
+  const rows = [featuredProjectCard(r.projects.featured, r, campaign, reachTotals)];
   for (let i = 0; i < r.projects.items.length; i += 2) {
     const cards = r.projects.items.slice(i, i + 2).map((p) => projectCard(p, r, campaign, reachTotals));
     rows.push(`  <tr>\n${cards.join("\n")}\n  </tr>`);
