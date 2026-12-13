@@ -56,9 +56,10 @@
         "link": "https://github.com/mertkayacs?tab=repositories"
       }
     ],
-    "ctas": [
+    "links": [
       {
         "label": "Website",
+        "alt": "Mert Kaya's website",
         "link": "https://mertkayacs.com/",
         "slot": "website-badge",
         "icon": "globe",
@@ -66,75 +67,75 @@
       },
       {
         "label": "Eschatia Labs",
+        "alt": "Eschatia Labs website",
         "link": "https://eschatialabs.com/",
         "slot": "lab-badge",
         "icon": "flask-conical",
         "primary": true
       },
       {
-        "label": "Hugging Face",
-        "link": "https://huggingface.co/eschatialabs",
-        "icon": "box"
-      },
-      {
-        "label": "LinkedIn",
-        "link": "https://www.linkedin.com/in/mertkayacs",
-        "icon": "briefcase-business"
-      },
-      {
-        "label": "X",
-        "link": "https://x.com/mertkayaai",
-        "icon": "at-sign"
-      },
-      {
-        "label": "Kaggle",
-        "link": "https://www.kaggle.com/mertilovski",
-        "icon": "database"
-      }
-    ],
-    "profiles": [
-      {
         "label": "Google Scholar",
+        "alt": "Mert Kaya on Google Scholar",
         "link": "https://scholar.google.com/citations?user=mVC2KhUAAAAJ",
         "logo": "googlescholar"
       },
       {
+        "label": "GitHub",
+        "alt": "Mert Kaya on GitHub",
+        "link": "https://github.com/mertkayacs",
+        "logo": "github"
+      },
+      {
         "label": "Hugging Face",
+        "alt": "Mert Kaya on Hugging Face",
         "link": "https://huggingface.co/mertkayacs",
         "logo": "huggingface"
       },
       {
+        "label": "Eschatia Labs Hugging Face",
+        "alt": "Eschatia Labs on Hugging Face",
+        "link": "https://huggingface.co/eschatialabs",
+        "logo": "huggingface"
+      },
+      {
         "label": "Ollama",
+        "alt": "Mert Kaya on Ollama",
         "link": "https://ollama.com/mertkayacs",
         "logo": "ollama"
       },
       {
         "label": "LM Studio",
+        "alt": "Mert Kaya on LM Studio",
         "link": "https://lmstudio.ai/mertkayaai",
         "lobeIcon": "lmstudio"
       },
       {
         "label": "Docker Hub",
+        "alt": "Mert Kaya on Docker Hub",
         "link": "https://hub.docker.com/u/mertkayacs",
         "logo": "docker"
       },
       {
         "label": "ModelScope",
+        "alt": "Mert Kaya on ModelScope",
         "link": "https://www.modelscope.ai/profile/mertkayaai",
         "lobeIcon": "modelscope"
       },
       {
-        "label": "GitHub",
-        "link": "https://github.com/mertkayacs",
-        "logo": "github"
+        "label": "Kaggle",
+        "alt": "Mert Kaya on Kaggle",
+        "link": "https://www.kaggle.com/mertilovski",
+        "kaggleIcon": true
       },
       {
         "label": "LinkedIn",
+        "alt": "Mert Kaya on LinkedIn",
         "link": "https://www.linkedin.com/in/mertkayacs",
         "logo": "linkedin"
       },
       {
         "label": "X",
+        "alt": "Mert Kaya on X",
         "link": "https://x.com/mertkayaai",
         "logo": "x"
       }
@@ -282,6 +283,7 @@
       "items": [
         {
           "name": "ReevesAgents",
+          "downloadsProject": "reevesagents",
           "repo": "reevesagents",
           "branch": "master",
           "slug": "reevesagents",
@@ -292,15 +294,15 @@
           "badges": [
             {
               "label": "npm",
-              "message": "12,831",
               "logo": "npm",
-              "alt": "12,831 npm downloads",
+              "alt": "ReevesAgents on npm",
               "link": "https://www.npmjs.com/package/reevesagents"
             }
           ]
         },
         {
           "name": "JevAlt",
+          "downloadsProject": "jevalt",
           "repo": "jevalt",
           "branch": "main",
           "slug": "jevalt",
@@ -317,16 +319,39 @@
           "badges": [
             {
               "label": "Hugging Face",
-              "message": "7,452",
               "logo": "huggingface",
-              "alt": "7,452 Hugging Face model downloads",
+              "alt": "JevAlt models on Hugging Face",
               "link": "https://huggingface.co/collections/mertkayacs/jevalt-decision-models"
             },
             {
               "label": "Kaggle",
-              "logo": "kaggle",
+              "kaggleIcon": true,
               "alt": "JevAlt models on Kaggle",
               "link": "https://www.kaggle.com/models/mertilovski/jevalt"
+            },
+            {
+              "label": "Ollama",
+              "logo": "ollama",
+              "alt": "Deem-4B on Ollama",
+              "link": "https://ollama.com/mertkayacs/deem-4b"
+            },
+            {
+              "label": "LM Studio",
+              "lobeIcon": "lmstudio",
+              "alt": "Deem-4B on LM Studio",
+              "link": "https://lmstudio.ai/mertkayaai/deem-4b"
+            },
+            {
+              "label": "Docker Hub",
+              "logo": "docker",
+              "alt": "Deem-4B on Docker Hub",
+              "link": "https://hub.docker.com/r/mertkayacs/deem-4b"
+            },
+            {
+              "label": "ModelScope",
+              "lobeIcon": "modelscope",
+              "alt": "Deem-4B on ModelScope",
+              "link": "https://www.modelscope.ai/models/mertkayaai/Deem-4B"
             },
             {
               "label": "Website",
@@ -338,6 +363,7 @@
         },
         {
           "name": "xdfdet",
+          "downloadsProject": "xdfdet",
           "repo": "xdfdet",
           "branch": "main",
           "slug": "xdfdet",
@@ -348,14 +374,13 @@
           "badges": [
             {
               "label": "Hugging Face",
-              "message": "3,064",
               "logo": "huggingface",
-              "alt": "3,064 Hugging Face downloads",
+              "alt": "xdfdet on Hugging Face",
               "link": "https://huggingface.co/eschatialabs/xdfdet"
             },
             {
               "label": "Kaggle",
-              "logo": "kaggle",
+              "kaggleIcon": true,
               "alt": "xdfdet models on Kaggle",
               "link": "https://www.kaggle.com/models/mertilovski/xdfdet"
             }
@@ -363,6 +388,7 @@
         },
         {
           "name": "Tholos",
+          "downloadsProject": "tholos",
           "repo": "tholos",
           "branch": "main",
           "slug": "tholos",
@@ -373,21 +399,45 @@
           "badges": [
             {
               "label": "Hugging Face",
-              "message": "3,857",
               "logo": "huggingface",
-              "alt": "Tholos-2B: 3,857 Hugging Face downloads",
+              "alt": "Tholos-2B on Hugging Face",
               "link": "https://huggingface.co/eschatialabs/Tholos-2B"
             },
             {
               "label": "Kaggle",
-              "logo": "kaggle",
+              "kaggleIcon": true,
               "alt": "Tholos-2B on Kaggle",
               "link": "https://www.kaggle.com/models/mertilovski/tholos-2b"
+            },
+            {
+              "label": "Ollama",
+              "logo": "ollama",
+              "alt": "Tholos-2B on Ollama",
+              "link": "https://ollama.com/mertkayacs/tholos-2b"
+            },
+            {
+              "label": "LM Studio",
+              "lobeIcon": "lmstudio",
+              "alt": "Tholos-2B on LM Studio",
+              "link": "https://lmstudio.ai/mertkayaai/tholos-2b"
+            },
+            {
+              "label": "Docker Hub",
+              "logo": "docker",
+              "alt": "Tholos-2B on Docker Hub",
+              "link": "https://hub.docker.com/r/mertkayacs/tholos-2b"
+            },
+            {
+              "label": "ModelScope",
+              "lobeIcon": "modelscope",
+              "alt": "Tholos-2B on ModelScope",
+              "link": "https://www.modelscope.ai/models/mertkayaai/Tholos-2B"
             }
           ]
         },
         {
           "name": "Ultra Mod",
+          "downloadsProject": "ultramod",
           "repo": "ultramod",
           "branch": "main",
           "slug": "ultramod",
@@ -398,9 +448,8 @@
           "badges": [
             {
               "label": "npm",
-              "message": "2,607",
               "logo": "npm",
-              "alt": "2,607 npm downloads",
+              "alt": "Ultra Mod on npm",
               "link": "https://www.npmjs.com/package/ultramod"
             }
           ]
@@ -415,8 +464,7 @@
             "Measures how often a decision model is right, whether its probabilities match that accuracy and which inputs change its answers."
           ]
         }
-      ],
-      "note": "Download counts from 6 December 2026: 19,430 on Hugging Face (14,373 for models, 5,057 for datasets) and 15,438 on npm."
+      ]
     },
     "contribute": "Issues and pull requests are welcome in all of these projects. To find a place to start, search for [good first issues](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue&type=issues) or [help wanted](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22help+wanted%22+state%3Aopen+is%3Aissue&type=issues) across my repositories. Each repository has a CONTRIBUTING.md with the setup and the checks a pull request has to pass. Also from me: [postkitty](https://github.com/mertkayacs/postkitty), a Hermes Agent plugin that prepares one draft, photo or video for eight platforms.",
     "career": [

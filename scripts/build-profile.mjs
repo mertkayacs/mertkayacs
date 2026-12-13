@@ -1,6 +1,6 @@
 // build-profile.mjs: renders the profile README from scripts/profile-data.json in the
 // header format of the project READMEs (logo, tagline, subtitle, a flat-square badge row,
-// a for-the-badge button row and a compact profile row), then a two-column project grid,
+// a for-the-badge link row), then a two-column project grid,
 // closed details for
 // career, education and stack, the open-source groups, the activity cards and the views
 // badge. The stack row strips come from scripts/build-skill-tiles.mjs; this script only
@@ -14,11 +14,62 @@ import { pxWidth } from "./skill-geometry.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OWNER = "mertkayacs";
+const REACH_TOTALS_URL = process.env.REACH_TOTALS_URL
+  ?? "https://raw.githubusercontent.com/EschatiaLabs/reach-totals/main/totals.json";
+const REACH_TOTALS_REPO = "https://github.com/EschatiaLabs/reach-totals";
+const reachTotalsPath = join(root, "scripts/reach-totals.json");
 // Links to these sites (and their subdomains) carry the README UTM tags.
 const OWN_SITES = ["mertkayacs.com", "eschatialabs.com"];
 
 export function loadData() {
   return JSON.parse(readFileSync(join(root, "scripts/profile-data.json"), "utf8"));
+}
+
+function isPositiveCount(value) {
+  return Number.isFinite(value) && value > 0;
+}
+
+function validReachTotals(value) {
+  const summary = value?.summary;
+  const split = summary?.byPlatform;
+  return /^\d{4}-\d{2}-\d{2}$/.test(summary?.asOf)
+    && Number.isFinite(summary.downloads)
+    && summary.downloads > 0
+    && Number.isFinite(summary.stars)
+    && summary.stars > 0
+    && ["huggingFace", "npm", "ollama", "dockerHub", "modelScope", "kaggle"]
+      .every((platform) => isPositiveCount(split?.[platform]));
+}
+
+function loadReachTotalsSnapshot() {
+  try {
+    const snapshot = JSON.parse(readFileSync(reachTotalsPath, "utf8"));
+    return validReachTotals(snapshot) ? snapshot : null;
+  } catch {
+    return null;
+  }
+}
+
+async function resolveReachTotals() {
+  const snapshot = loadReachTotalsSnapshot();
+  try {
+    const response = await fetch(REACH_TOTALS_URL, { signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const fetched = await response.json();
+    if (!validReachTotals(fetched)) {
+      console.log("reach totals: using committed snapshot because the fetched feed is invalid");
+      return snapshot;
+    }
+    if (snapshot && fetched.summary.downloads < snapshot.summary.downloads) {
+      console.log("reach totals: using committed snapshot because fetched downloads are lower");
+      return snapshot;
+    }
+    writeFileSync(reachTotalsPath, `${JSON.stringify(fetched, null, 2)}\n`);
+    return fetched;
+  } catch {
+    console.log("reach totals: using committed snapshot because the feed fetch failed");
+    return snapshot;
+  }
 }
 
 function escapeAttr(value) {
@@ -85,9 +136,23 @@ function lobeLogo(name) {
   return quote(`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`);
 }
 
+// The square Kaggle K stays legible at Shields' 14 pixel logo size.
+function kaggleLogo() {
+  const path = "M12.03 12.22 23.279 0h-6.426L5.562 12.21V0H.721v24h4.841V12.22L17.23 24h6.43L12.03 12.22z";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="#ffffff" d="${path}"/></svg>`;
+  return quote(`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`);
+}
+
+function badgeLogo(badge) {
+  if (badge.kaggleIcon) return kaggleLogo();
+  if (badge.icon) return lucideLogo(badge.icon);
+  if (badge.lobeIcon) return lobeLogo(badge.lobeIcon);
+  return badge.logo;
+}
+
 function staticBadge(badge, color) {
   const text = badge.message ? `${shieldText(badge.label)}-${shieldText(badge.message)}` : shieldText(badge.label);
-  const logoName = badge.lobeIcon ? lobeLogo(badge.lobeIcon) : badge.logo;
+  const logoName = badgeLogo(badge);
   const logo = logoName ? `&logo=${logoName}&logoColor=white` : "";
   return `https://img.shields.io/badge/${text}-${hex(color)}?style=flat-square${logo}`;
 }
@@ -125,15 +190,11 @@ function header(r, campaign) {
     const src = badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, badge.color ?? r.colors.accent);
     return `  ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, src)}`;
   });
-  const ctas = r.ctas.map((cta) => {
-    const color = hex(cta.primary ? r.colors.accent : r.colors.ink);
-    const src = `https://img.shields.io/badge/${shieldText(cta.label)}-${color}?style=for-the-badge&logo=${lucideLogo(cta.icon)}&logoColor=white`;
-    return `  ${linkedImage(withUtm(cta.link, campaign, cta.slot ?? "readme-link"), cta.label, src)}`;
-  });
-  const profiles = r.profiles.map((profile) => {
-    const logo = profile.lobeIcon ? lobeLogo(profile.lobeIcon) : profile.logo;
-    const src = `https://img.shields.io/badge/${shieldText(profile.label)}-${hex(r.colors.ink)}?style=for-the-badge&logo=${logo}&logoColor=white`;
-    return `  ${linkedImage(profile.link, profile.label, src)}`;
+  const links = r.links.map((link) => {
+    const color = hex(link.primary ? r.colors.accent : r.colors.ink);
+    const logo = badgeLogo(link);
+    const src = `https://img.shields.io/badge/${shieldText(link.label)}-${color}?style=for-the-badge&logo=${logo}&logoColor=white`;
+    return `  ${linkedImage(withUtm(link.link, campaign, link.slot ?? "readme-link"), link.alt, src)}`;
   });
   return `<p align="center">
   <picture>
@@ -154,11 +215,7 @@ ${badges.join("\n")}
 </p>
 
 <p align="center">
-${ctas.join("\n")}
-</p>
-
-<p align="center">
-${profiles.join("\n")}
+${links.join("\n")}
 </p>`;
 }
 
@@ -174,7 +231,7 @@ function modelCard(model, r) {
     { label: "Docker Hub", logo: "docker", link: `https://hub.docker.com/r/mertkayacs/${model.slug}` },
     { label: "ModelScope", lobeIcon: "modelscope", link: `https://www.modelscope.ai/models/mertkayaai/${model.repo}` },
   ];
-  if (model.kaggle) platforms.push({ label: "Kaggle", logo: "kaggle", link: model.kaggle });
+  if (model.kaggle) platforms.push({ label: "Kaggle", kaggleIcon: true, link: model.kaggle });
   const badges = platforms.map((platform) =>
     `      ${linkedImage(platform.link, `${model.name} on ${platform.label}`, staticBadge(platform, r.colors.accent))}`,
   );
@@ -196,10 +253,16 @@ function modelGrid(r) {
 
 // One card: the project's logo from its own repo (light and dark), one sentence, stars and a
 // sourced download figure where there is one.
-function projectCard(p, r, campaign) {
+function projectCard(p, r, campaign, reachTotals) {
   const repoUrl = `https://github.com/${OWNER}/${p.repo}`;
   const raw = (variant) => `https://raw.githubusercontent.com/${OWNER}/${p.repo}/${p.branch}/docs/brand/svg/${p.slug}-logo-on-${variant}.svg`;
   const badges = [`      ${linkedImage(repoUrl, `${p.name} GitHub stars`, starsBadge(`${OWNER}/${p.repo}`, r.colors.stars))}`];
+  const downloads = reachTotals?.projects?.[p.downloadsProject]?.downloads;
+  if (Number.isFinite(downloads) && downloads > 0) {
+    const formatted = downloads.toLocaleString("en-US");
+    const badge = { label: "downloads", message: `${formatted} across all platforms` };
+    badges.push(`      ${linkedImage(REACH_TOTALS_REPO, `${formatted} downloads across all platforms`, staticBadge(badge, r.colors.accent))}`);
+  }
   for (const badge of p.badges ?? []) {
     badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent))}`);
   }
@@ -224,15 +287,36 @@ ${badges.join("\n")}
   </tr>`;
 }
 
-function projectGrid(r, campaign) {
+function formatReachTotals(reachTotals) {
+  if (!validReachTotals(reachTotals)) return "";
+  const number = new Intl.NumberFormat("en-US");
+  const date = new Date(`${reachTotals.summary.asOf}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const split = reachTotals.summary.byPlatform;
+  const platforms = [
+    `Hugging Face (${number.format(split.huggingFace)})`,
+    `npm (${number.format(split.npm)})`,
+    `Ollama (${number.format(split.ollama)})`,
+    `Docker Hub (${number.format(split.dockerHub)})`,
+    `ModelScope (${number.format(split.modelScope)})`,
+    `Kaggle (${number.format(split.kaggle)})`,
+  ];
+  const text = `${number.format(reachTotals.summary.downloads)} downloads and ${number.format(reachTotals.summary.stars)} GitHub stars across ${platforms.slice(0, -1).join(", ")} and ${platforms.at(-1)}, counting Mert Kaya's and Eschatia Labs' accounts. Updated ${date}.`;
+  return `<p align="center"><sub><a href="${REACH_TOTALS_REPO}">${escapeText(text)}</a></sub></p>`;
+}
+
+function projectGrid(r, campaign, reachTotals) {
   const rows = [featuredProjectCard(r.projects.featured, r, campaign)];
   for (let i = 0; i < r.projects.items.length; i += 2) {
-    const cards = r.projects.items.slice(i, i + 2).map((p) => projectCard(p, r, campaign));
+    const cards = r.projects.items.slice(i, i + 2).map((p) => projectCard(p, r, campaign, reachTotals));
     rows.push(`  <tr>\n${cards.join("\n")}\n  </tr>`);
   }
-  return `<table>\n${rows.join("\n")}\n</table>
-
-<p align="center"><sub>${escapeText(r.projects.note)}</sub></p>`;
+  const totals = formatReachTotals(reachTotals);
+  return `<table>\n${rows.join("\n")}\n</table>${totals ? `\n\n${totals}` : ""}`;
 }
 
 function details(summary, body) {
@@ -269,7 +353,7 @@ function viewsBadge(r, campaign) {
   return `[![views](https://hits.sh/github.com/${OWNER}.svg?${query})](${withUtm(r.views.link, campaign, "views-badge")})`;
 }
 
-export function renderReadme(data) {
+export function renderReadme(data, reachTotals = loadReachTotalsSnapshot()) {
   const r = data.readme;
   const campaign = `${r.repo}-repo`;
   const career = r.career.map((c) => `- ${c.text}`).join("\n");
@@ -288,7 +372,7 @@ ${modelGrid(r)}
 
 ## Projects
 
-${projectGrid(r, campaign)}
+${projectGrid(r, campaign, reachTotals)}
 
 ## Contribute
 
@@ -317,6 +401,7 @@ ${viewsBadge(r, campaign)}
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  writeFileSync(join(root, "README.md"), renderReadme(loadData()));
+  const reachTotals = await resolveReachTotals();
+  writeFileSync(join(root, "README.md"), renderReadme(loadData(), reachTotals));
   console.log("wrote README.md");
 }
