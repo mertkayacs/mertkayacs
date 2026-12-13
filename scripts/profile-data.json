@@ -997,6 +997,10 @@
               "about": "Unsloth is a local app and library for training and running open LLMs, with 84K GitHub stars.",
               "evidence": [
                 {
+                  "text": "#23200",
+                  "href": "https://github.com/unslothai/unsloth/pull/23200"
+                },
+                {
                   "text": "#20466",
                   "href": "https://github.com/unslothai/unsloth/pull/20466"
                 },
@@ -1013,6 +1017,14 @@
               "state": "Merged",
               "kind": "Bug fix",
               "about": "God's Eye View puts live public data on an explorable globe, with 68K GitHub stars."
+            },
+            {
+              "name": "DeepTutor",
+              "href": "https://github.com/HKUDS/DeepTutor/pull/3509",
+              "logo": "deeptutor.png",
+              "state": "Merged",
+              "kind": "Bug fixes",
+              "about": "DeepTutor, from the Data Intelligence Lab at the University of Hong Kong, is an AI tutor for lifelong personalized learning, with 67K GitHub stars."
             },
             {
               "name": "CleanYourTV",
@@ -1171,14 +1183,6 @@
                   "href": "https://github.com/esimov/caire/pull/119"
                 }
               ]
-            },
-            {
-              "name": "DeepTutor",
-              "href": "https://github.com/HKUDS/DeepTutor/pull/3215",
-              "logo": "deeptutor.png",
-              "state": "In progress",
-              "kind": "Bug fix",
-              "about": "DeepTutor, from the Data Intelligence Lab at the University of Hong Kong, is an AI tutor for lifelong personalized learning, with 66K GitHub stars."
             },
             {
               "name": "PageIndex",
