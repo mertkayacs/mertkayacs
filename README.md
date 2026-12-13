@@ -29,6 +29,15 @@
   <a href="https://www.kaggle.com/mertilovski"><img alt="Kaggle" src="https://img.shields.io/badge/Kaggle-2B2F33?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48ZWxsaXBzZSBjeD0iMTIiIGN5PSI1IiByeD0iOSIgcnk9IjMiLz48cGF0aCBkPSJNMyA1VjE5QTkgMyAwIDAgMCAyMSAxOVY1Ii8%2BPHBhdGggZD0iTTMgMTJBOSAzIDAgMCAwIDIxIDEyIi8%2BPC9nPjwvc3ZnPg%3D%3D&logoColor=white"></a>
 </p>
 
+<p align="center">
+  <a href="https://scholar.google.com/citations?user=mVC2KhUAAAAJ"><img alt="Google Scholar" src="https://img.shields.io/badge/Google%20Scholar-2B2F33?style=flat-square&logo=googlescholar&logoColor=white"></a>
+  <a href="https://huggingface.co/mertkayacs"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-2B2F33?style=flat-square&logo=huggingface&logoColor=white"></a>
+  <a href="https://ollama.com/mertkayacs"><img alt="Ollama" src="https://img.shields.io/badge/Ollama-2B2F33?style=flat-square&logo=ollama&logoColor=white"></a>
+  <a href="https://github.com/mertkayacs"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-2B2F33?style=flat-square&logo=github&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/mertkayacs"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-2B2F33?style=flat-square&logo=linkedin&logoColor=white"></a>
+  <a href="https://x.com/mertkayaai"><img alt="X" src="https://img.shields.io/badge/X-2B2F33?style=flat-square&logo=x&logoColor=white"></a>
+</p>
+
 ## Projects
 
 <table>

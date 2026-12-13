@@ -86,6 +86,38 @@
         "icon": "database"
       }
     ],
+    "profiles": [
+      {
+        "label": "Google Scholar",
+        "link": "https://scholar.google.com/citations?user=mVC2KhUAAAAJ",
+        "logo": "googlescholar"
+      },
+      {
+        "label": "Hugging Face",
+        "link": "https://huggingface.co/mertkayacs",
+        "logo": "huggingface"
+      },
+      {
+        "label": "Ollama",
+        "link": "https://ollama.com/mertkayacs",
+        "logo": "ollama"
+      },
+      {
+        "label": "GitHub",
+        "link": "https://github.com/mertkayacs",
+        "logo": "github"
+      },
+      {
+        "label": "LinkedIn",
+        "link": "https://www.linkedin.com/in/mertkayacs",
+        "logo": "linkedin"
+      },
+      {
+        "label": "X",
+        "link": "https://x.com/mertkayaai",
+        "logo": "x"
+      }
+    ],
     "projects": {
       "featured": {
         "name": "Deixis",

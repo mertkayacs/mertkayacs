@@ -8,12 +8,12 @@ const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
 // README.md is generated. A hand edit fails here: change scripts/profile-data.json and run npm run build.
 assert.equal(readme, renderReadme(loadData()), "README.md is not the output of scripts/build-profile.mjs. Edit scripts/profile-data.json, then run npm run build.");
 
-// Header, in the order of the project READMEs: logo, tagline, subtitle, badge row, button row.
+// Header, in the order of the project READMEs: logo, tagline, subtitle, badge row, button row, profile row.
 const header = readme.match(
-  /^<p align="center">\n  <picture>\n    <source media="\(prefers-color-scheme: dark\)" srcset="docs\/brand\/svg\/mertkaya-logo-on-dark\.svg">\n    <img src="docs\/brand\/svg\/mertkaya-logo-on-light\.svg" alt="Mert Kaya" width="260">\n  <\/picture>\n<\/p>\n\n<h1 align="center">([^<]+)<\/h1>\n\n<p align="center">\n  ([^<]+)<br>\n  <b>([^<]+)<\/b>\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n## Projects\n/,
+  /^<p align="center">\n  <picture>\n    <source media="\(prefers-color-scheme: dark\)" srcset="docs\/brand\/svg\/mertkaya-logo-on-dark\.svg">\n    <img src="docs\/brand\/svg\/mertkaya-logo-on-light\.svg" alt="Mert Kaya" width="260">\n  <\/picture>\n<\/p>\n\n<h1 align="center">([^<]+)<\/h1>\n\n<p align="center">\n  ([^<]+)<br>\n  <b>([^<]+)<\/b>\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n## Projects\n/,
 );
-assert.ok(header, "Header blocks are missing or out of order: logo, tagline, subtitle, badge row, button row, then Projects.");
-const [, tagline, role, lab, badgeRow, buttonRow] = header;
+assert.ok(header, "Header blocks are missing or out of order: logo, tagline, subtitle, badge row, button row, profile row, then Projects.");
+const [, tagline, role, lab, badgeRow, buttonRow, profileRow] = header;
 assert.ok([1, 2].includes(tagline.match(/[.!?](?= |$)/g)?.length), "The tagline must be one or two short sentences.");
 assert.match(role, /Enocta/, "The subtitle must name the role at Enocta.");
 assert.equal(lab, "Founder of Eschatia Labs, an independent, non-profit open-source AI research lab.", "The subtitle must describe Eschatia Labs in its fixed words.");
@@ -28,6 +28,20 @@ assert.ok(buttons.length >= 5 && buttons.length <= 7, "The button row needs 5 to
 for (const button of buttons) {
   assert.match(button, /^  <a href="https:\/\/[^"]+"><img alt="[^"]+" src="https:\/\/img\.shields\.io\/badge\/[^"]*\?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2C[^"]+&logoColor=white"><\/a>$/, `Button is not a linked for-the-badge button with a Lucide icon: ${button}`);
 }
+
+const profiles = [...profileRow.matchAll(/^  <a href="([^"]+)"><img alt="([^"]+)" src="https:\/\/img\.shields\.io\/badge\/[^"]*\?style=flat-square&logo=([^&]+)&logoColor=white"><\/a>$/gm)];
+assert.deepEqual(
+  profiles.map((profile) => profile.slice(1)),
+  [
+    ["https://scholar.google.com/citations?user=mVC2KhUAAAAJ", "Google Scholar", "googlescholar"],
+    ["https://huggingface.co/mertkayacs", "Hugging Face", "huggingface"],
+    ["https://ollama.com/mertkayacs", "Ollama", "ollama"],
+    ["https://github.com/mertkayacs", "GitHub", "github"],
+    ["https://www.linkedin.com/in/mertkayacs", "LinkedIn", "linkedin"],
+    ["https://x.com/mertkayaai", "X", "x"],
+  ],
+  "The compact profile row must contain the six personal links in order.",
+);
 
 // Every link to Mert's own sites carries the README UTM tags.
 const ownLinks = [...readme.matchAll(/(?:href="|\]\()(https:\/\/(?:[\w-]+\.)*(?:mertkayacs|eschatialabs)\.com[^")\s]*)/g)].map((match) => match[1]);
@@ -171,4 +185,4 @@ assert.ok(!/[–—]/.test(readme), "Em or en dash found.");
 assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u.test(readme), "Emoji found.");
 assert.ok(!/avatars\.githubusercontent\.com|gravatar\.com/i.test(readme), "A profile photo is linked.");
 
-console.log("README contract: generated from profile-data.json; header, 6 project cards, closed details, paper line, activity cards and views badge in place; 41 contribution lines (15, 21, 5); order, states, labels, about sentences, logos, links and evidence match.");
+console.log("README contract: generated from profile-data.json; header profile row, 6 project cards, closed details, paper line, activity cards and views badge in place; 41 contribution lines (15, 21, 5); order, states, labels, about sentences, logos, links and evidence match.");

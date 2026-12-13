@@ -1,6 +1,7 @@
 // build-profile.mjs: renders the profile README from scripts/profile-data.json in the
-// header format of the project READMEs (logo, tagline, subtitle, a flat-square badge row
-// and a for-the-badge button row), then a two-column project grid, closed details for
+// header format of the project READMEs (logo, tagline, subtitle, a flat-square badge row,
+// a for-the-badge button row and a compact profile row), then a two-column project grid,
+// closed details for
 // career, education and stack, the open-source groups, the activity cards and the views
 // badge. The stack row strips come from scripts/build-skill-tiles.mjs; this script only
 // points at them. Button icons come from lucide-static, pinned in package.json at the
@@ -117,6 +118,9 @@ function header(r, campaign) {
     const src = `https://img.shields.io/badge/${shieldText(cta.label)}-${color}?style=for-the-badge&logo=${lucideLogo(cta.icon)}&logoColor=white`;
     return `  ${linkedImage(withUtm(cta.link, campaign, cta.slot ?? "readme-link"), cta.label, src)}`;
   });
+  const profiles = r.profiles.map((profile) => (
+    `  ${linkedImage(profile.link, profile.label, staticBadge(profile, r.colors.ink))}`
+  ));
   return `<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="${r.logo.dark}">
@@ -137,6 +141,10 @@ ${badges.join("\n")}
 
 <p align="center">
 ${ctas.join("\n")}
+</p>
+
+<p align="center">
+${profiles.join("\n")}
 </p>`;
 }
 
