@@ -18,7 +18,8 @@
   <a href="https://orcid.org/0009-0006-7018-3027"><img alt="ORCID 0009-0006-7018-3027" src="https://img.shields.io/badge/ORCID-0009--0006--7018--3027-1E2A38?style=flat-square&logo=orcid&logoColor=white"></a>
   <a href="https://openbmb.cn/en/ambassador"><img alt="OpenBMB MiniCPM Global Ambassador" src="https://img.shields.io/badge/OpenBMB-MiniCPM%20Global%20Ambassador-1E2A38?style=flat-square"></a>
   <a href="https://www.npmjs.com/~mkcsai"><img alt="npm packages by mkcsai" src="https://img.shields.io/badge/npm-mkcsai-1E2A38?style=flat-square&logo=npm&logoColor=white"></a>
-  <a href="https://github.com/mertkayacs?tab=repositories"><img alt="GitHub stars across all repositories" src="https://img.shields.io/github/stars/mertkayacs?style=flat-square&logo=github&color=8A6D3B"></a>
+  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="GitHub stars across the mertkayacs and EschatiaLabs repositories" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalStars&label=stars%2C%20mertkayacs%20%2B%20EschatiaLabs&style=flat-square&logo=github&color=8A6D3B"></a>
+  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="Downloads across Hugging Face, npm, Ollama, Docker Hub, ModelScope and Kaggle" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalDownloads&label=downloads%2C%20all%20platforms&style=flat-square&color=8A6D3B"></a>
 </p>
 
 <p align="center">
