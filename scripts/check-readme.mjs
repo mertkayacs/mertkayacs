@@ -16,7 +16,7 @@ assert.ok(header, "Header blocks are missing or out of order: logo, tagline, sub
 const [, tagline, role, lab, badgeRow, linkRow] = header;
 assert.ok([1, 2].includes(tagline.match(/[.!?](?= |$)/g)?.length), "The tagline must be one or two short sentences.");
 assert.match(role, /Enocta/, "The subtitle must name the role at Enocta.");
-assert.equal(lab, "Founder of Eschatia Labs, an independent, non-profit open-source AI research lab.", "The subtitle must describe Eschatia Labs in its fixed words.");
+assert.equal(lab, "Founder of Eschatia Labs, an independent, non-profit open-source AI research lab based in Türkiye.", "The subtitle must describe Eschatia Labs in its fixed words.");
 
 const badges = badgeRow.split("\n");
 assert.ok(badges.length >= 4 && badges.length <= 6, "The badge row needs 4 to 6 badges.");
