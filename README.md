@@ -9,7 +9,7 @@
 
 <p align="center">
   Senior AI Engineer at Enocta.<br>
-  <b>Founder of Eschatia Labs, an independent, non-profit open-source AI research lab based in Türkiye.</b>
+  <b>Founder of Eschatia Labs, an independent, non-profit, international open-source AI research lab based in Türkiye.</b>
 </p>
 
 <p align="center">
