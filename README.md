@@ -39,13 +39,7 @@
   <a href="https://x.com/mertkayaai"><img alt="Mert Kaya on X" src="https://img.shields.io/badge/X-2B2F33?style=for-the-badge&logo=x&logoColor=white"></a>
 </p>
 
-## Sponsors
-
-Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Mert%20Kaya%20open%20source)**
-
-We need your support to share this work with the world. We also accept GPU sponsorships.
-
-<a href="mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Mert%20Kaya%20open%20source"><img src="https://raw.githubusercontent.com/EschatiaLabs/.github/main/assets/sponsor/your-logo-en.svg" alt="Your logo here" width="240" height="80"></a>
+> Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Mert%20Kaya%20open%20source)**. We also accept GPU sponsorships.
 
 ## Now
 
