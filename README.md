@@ -132,6 +132,7 @@
 <table>
   <tr>
     <td colspan="2" valign="top">
+      <a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-card"><img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="64"></a>
       <p><a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-card"><b>localdive</b></a>: The open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.</p>
       <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive GitHub stars" src="https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat-square&logo=github&color=8A6D3B"></a>
       <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive on GitHub" src="https://img.shields.io/badge/GitHub-1E2A38?style=flat-square&logo=github&logoColor=white"></a>

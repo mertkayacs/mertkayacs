@@ -230,6 +230,8 @@
     "projects": {
       "featured": {
         "name": "localdive",
+        "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg",
+        "logoWidth": 64,
         "link": "https://localdive.mertkayacs.com/",
         "text": "The open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.",
         "badges": [

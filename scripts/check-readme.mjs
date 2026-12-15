@@ -119,7 +119,7 @@ assert.ok(grid, "The project grid or its linked reach totals line is missing.");
 assert.match(grid[2], /^\d[\d,]* downloads and \d[\d,]* GitHub stars across Hugging Face \([\d,]+\), npm \([\d,]+\), Ollama \([\d,]+\), Docker Hub \([\d,]+\), ModelScope \([\d,]+\) and Kaggle \([\d,]+\), counting Mert Kaya's and Eschatia Labs' accounts\. Updated \d{1,2} [A-Z][a-z]+ \d{4}\.$/, "The reach totals line is incomplete.");
 const featuredCard = grid[1].match(/^  <tr>\n    <td colspan="2" valign="top">\n([\s\S]+?)\n    <\/td>\n  <\/tr>/)?.[1];
 assert.ok(featuredCard, "The featured localdive card is missing.");
-assert.ok(!featuredCard.includes('<img alt="localdive"'), "The featured localdive card carries a logo before its brand kit exists.");
+assert.ok(featuredCard.includes('<img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="64">'), "The featured localdive logo is missing.");
 assert.ok(featuredCard.includes('<p><a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-card"><b>localdive</b></a>: The open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.</p>'), "The featured localdive text changed.");
 for (const link of [
   "https://github.com/EschatiaLabs/localdive",
