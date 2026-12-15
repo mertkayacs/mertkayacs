@@ -1,0 +1,52 @@
+# Keeps the totals line in README.md equal to the shared feed. Runs daily after the feed's own
+# refresh (03:30 UTC in EschatiaLabs/reach-totals) and commits only when something changed.
+name: Profile totals
+
+on:
+  schedule:
+    - cron: "50 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  totals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # When the download fails, the committed snapshot stays and the run ends without a commit.
+      - name: Download the feed
+        id: feed
+        env:
+          FEED: https://raw.githubusercontent.com/EschatiaLabs/reach-totals/main/totals.json
+        run: |
+          if curl -fsSL --retry 3 -o "$RUNNER_TEMP/totals.json" "$FEED" \
+            && jq -e '[.totalDownloads, .totalStars, .summary.models.downloads, .summary.programs.downloads, .summary.datasets.downloads] | all(type == "number")' "$RUNNER_TEMP/totals.json" > /dev/null; then
+            cp "$RUNNER_TEMP/totals.json" scripts/reach-totals.json
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "Using the published feed"
+          else
+            echo "::warning::Feed download failed. Keeping the committed snapshot, no commit."
+          fi
+
+      - name: Build and check the README
+        if: steps.feed.outputs.ok == 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/build-profile.mjs
+          node scripts/check-readme.mjs
+
+      - name: Commit changed totals
+        if: steps.feed.outputs.ok == 'true'
+        run: |
+          if git diff --quiet -- README.md scripts/reach-totals.json; then
+            echo "README.md and the snapshot already match the feed"
+            exit 0
+          fi
+          git config user.name "Mert Kaya"
+          git config user.email "47145541+mertkayacs@users.noreply.github.com"
+          git add README.md scripts/reach-totals.json
+          git commit -m "chore(profile): refresh totals"
+          git push
