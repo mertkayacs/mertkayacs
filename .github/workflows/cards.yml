@@ -58,6 +58,19 @@ jobs:
           cp profile-summary-card-output/github_dark/3-stats.svg dist/stats-dark.svg
           cp profile-summary-card-output/github_dark/2-most-commit-language.svg dist/languages-dark.svg
 
+      # The stats card counts only this account's repositories. Show the stars of both owners
+      # (mertkayacs and EschatiaLabs) from the shared feed, the figure the README badge reads.
+      - name: Total stars from the shared feed
+        shell: bash
+        run: |
+          stars=$(curl -fsSL https://raw.githubusercontent.com/EschatiaLabs/reach-totals/main/totals.json | jq -er '.totalStars | select(type == "number" and . > 0)')
+          value=$(node -e 'console.log(new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(Number(process.argv[1])).toLowerCase())' "$stars")
+          for file in dist/stats-light.svg dist/stats-dark.svg; do
+            sed -i -E "s#(<text x=\"130\" y=\"14\" [^>]*>)[^<]*(</text>)#\1${value}\2#" "$file"
+            grep -Eq "<text x=\"130\" y=\"14\" [^>]*>${value}</text>" "$file"
+          done
+          echo "Total stars on the stats cards: ${value}"
+
       - name: Publish to the cards branch
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
