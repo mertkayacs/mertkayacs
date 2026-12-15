@@ -275,10 +275,10 @@
     "github": {
       "ok": true,
       "asOf": "2026-12-15",
-      "total": 450,
+      "total": 449,
       "byOwner": {
         "mertkayacs": 74,
-        "EschatiaLabs": 376
+        "EschatiaLabs": 375
       },
       "items": {
         "mertkayacs/.github": {
@@ -426,7 +426,7 @@
           "project": "other"
         },
         "EschatiaLabs/localdive": {
-          "stars": 133,
+          "stars": 132,
           "project": "localdive"
         },
         "EschatiaLabs/scoop-bucket": {
@@ -866,7 +866,7 @@
     }
   },
   "totalDownloads": 76620,
-  "totalStars": 450,
+  "totalStars": 449,
   "projects": {
     "deixis": {
       "downloads": 21421,
@@ -941,7 +941,7 @@
     },
     "localdive": {
       "downloads": 12,
-      "stars": 133,
+      "stars": 132,
       "models": 0,
       "datasets": 0,
       "programs": 12,
@@ -1004,13 +1004,13 @@
   "summary": {
     "asOf": "2026-12-15",
     "downloads": 76620,
-    "stars": 450,
+    "stars": 449,
     "platforms": 9,
     "byPlatform": {
       "huggingFace": 43716,
       "huggingFaceCommunity": 14405,
       "npm": 17568,
-      "github": 450,
+      "github": 449,
       "githubReleases": 152,
       "ollama": 349,
       "dockerHub": 322,

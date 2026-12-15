@@ -235,7 +235,7 @@
   </tr>
 </table>
 
-<p align="center"><sub><a href="https://github.com/EschatiaLabs/reach-totals">76,620 downloads and 450 GitHub stars, counting Mert Kaya's and Eschatia Labs' accounts: 52,599 for models (Hugging Face, community quantizations, Ollama, Docker Hub and ModelScope), 17,720 for programs (npm and GitHub releases) and 6,301 for datasets (Hugging Face and Kaggle). Updated 15 December 2026.</a></sub></p>
+<p align="center"><sub><a href="https://github.com/EschatiaLabs/reach-totals">76,620 downloads and 449 GitHub stars, counting Mert Kaya's and Eschatia Labs' accounts: 52,599 for models (Hugging Face, community quantizations, Ollama, Docker Hub and ModelScope), 17,720 for programs (npm and GitHub releases) and 6,301 for datasets (Hugging Face and Kaggle). Updated 15 December 2026.</a></sub></p>
 
 ## Contribute
 
