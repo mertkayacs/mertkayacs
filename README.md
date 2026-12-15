@@ -132,10 +132,18 @@
 <table>
   <tr>
     <td colspan="2" valign="top">
+      <p><a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-card"><b>localdive</b></a>: The open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.</p>
+      <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive GitHub stars" src="https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat-square&logo=github&color=8A6D3B"></a>
+      <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive on GitHub" src="https://img.shields.io/badge/GitHub-1E2A38?style=flat-square&logo=github&logoColor=white"></a>
+      <a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-site-badge"><img alt="localdive website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="https://deixisai.com"><img alt="Deixis" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg" width="64"></a>
       <p><a href="https://deixisai.com"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>
       <a href="https://github.com/EschatiaLabs/Deixis"><img alt="Deixis GitHub stars" src="https://img.shields.io/github/stars/EschatiaLabs/Deixis?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="4,962 downloads across all platforms" src="https://img.shields.io/badge/downloads-4%2C962%20across%20all%20platforms-1E2A38?style=flat-square"></a>
+      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="14,752 downloads across all platforms" src="https://img.shields.io/badge/downloads-14%2C752%20across%20all%20platforms-1E2A38?style=flat-square"></a>
       <a href="https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc"><img alt="Deixis models on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-Deixis-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
       <a href="https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF"><img alt="Deixis GGUF builds for llama.cpp" src="https://img.shields.io/badge/GGUF-llama.cpp-1E2A38?style=flat-square"></a>
       <a href="https://ollama.com/mertkayacs/deixis-4b"><img alt="Deixis-4B on Ollama" src="https://img.shields.io/badge/Ollama-1E2A38?style=flat-square&logo=ollama&logoColor=white"></a>
@@ -144,20 +152,20 @@
       <a href="https://www.modelscope.ai/models/mertkayaai/Deixis-4B"><img alt="Deixis-4B on ModelScope" src="https://img.shields.io/badge/ModelScope-1E2A38?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPHBhdGggZD0iTTIuNjY3IDUuM0g4djIuNjY3SDUuMzMzdjIuNjY2SDIuNjY3VjguNDY3SC41djIuMTY2aDIuMTY3VjEzLjNIMFY3Ljk2N2gyLjY2N1Y1LjN6TTIuNjY3IDEzLjNoMi42NjZ2Mi42NjdIOHYyLjY2NkgyLjY2N1YxMy4zek04IDEwLjYzM2gyLjY2N1YxMy4zSDh2LTIuNjY3ek0xMy4zMzMgMTMuM3YyLjY2N2gtMi42NjZWMTMuM2gyLjY2NnpNMTMuMzMzIDEzLjN2LTIuNjY3SDE2VjEzLjNoLTIuNjY3eiI%2BPC9wYXRoPjxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIxLjMzMyAxMy4zdi0yLjY2N2gtMi42NjZWNy45NjdIMTZWNS4zaDUuMzMzdjIuNjY3SDI0VjEzLjNoLTIuNjY3em0wLTIuNjY3SDIzLjVWOC40NjdoLTIuMTY3djIuMTY2eiI%2BPC9wYXRoPjxwYXRoIGQ9Ik0yMS4zMzMgMTMuM3Y1LjMzM0gxNnYtMi42NjZoMi42NjdWMTMuM2gyLjY2NnoiPjwvcGF0aD48L3N2Zz4%3D&logoColor=white"></a>
       <a href="https://deixisai.com"><img alt="Deixis website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/reevesagents"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/reevesagents/master/docs/brand/svg/reevesagents-logo-on-dark.svg"><img alt="ReevesAgents" src="https://raw.githubusercontent.com/mertkayacs/reevesagents/master/docs/brand/svg/reevesagents-logo-on-light.svg" width="236"></picture></a>
       <p>Runs Claude Code, Codex and 20+ other coding assistants side by side in one terminal, with one of them coordinating the rest.</p>
       <a href="https://github.com/mertkayacs/reevesagents"><img alt="ReevesAgents GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/reevesagents?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="14,257 downloads across all platforms" src="https://img.shields.io/badge/downloads-14%2C257%20across%20all%20platforms-1E2A38?style=flat-square"></a>
+      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="14,294 downloads across all platforms" src="https://img.shields.io/badge/downloads-14%2C294%20across%20all%20platforms-1E2A38?style=flat-square"></a>
       <a href="https://www.npmjs.com/package/reevesagents"><img alt="ReevesAgents on npm" src="https://img.shields.io/badge/npm-1E2A38?style=flat-square&logo=npm&logoColor=white"></a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/jevalt"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-dark.svg"><img alt="JevAlt" src="https://raw.githubusercontent.com/mertkayacs/jevalt/main/docs/brand/svg/jevalt-logo-on-light.svg" width="137"></picture></a>
       <p>The three 4B decision models for English, Turkish and German behind <a href="https://emberwick.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-card">Emberwick</a>, a medieval village you play in the browser.</p>
       <a href="https://github.com/mertkayacs/jevalt"><img alt="JevAlt GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/jevalt?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="13,016 downloads across all platforms" src="https://img.shields.io/badge/downloads-13%2C016%20across%20all%20platforms-1E2A38?style=flat-square"></a>
+      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="15,623 downloads across all platforms" src="https://img.shields.io/badge/downloads-15%2C623%20across%20all%20platforms-1E2A38?style=flat-square"></a>
       <a href="https://huggingface.co/collections/mertkayacs/jevalt-decision-models"><img alt="JevAlt models on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
       <a href="https://www.kaggle.com/models/mertilovski/jevalt"><img alt="JevAlt models on Kaggle" src="https://img.shields.io/badge/Kaggle-1E2A38?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMTIuMDMgMTIuMjIgMjMuMjc5IDBoLTYuNDI2TDUuNTYyIDEyLjIxVjBILjcyMXYyNGg0Ljg0MVYxMi4yMkwxNy4yMyAyNGg2LjQzTDEyLjAzIDEyLjIyeiIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
       <a href="https://ollama.com/mertkayacs/deem-4b"><img alt="Deem-4B on Ollama" src="https://img.shields.io/badge/Ollama-1E2A38?style=flat-square&logo=ollama&logoColor=white"></a>
@@ -166,21 +174,21 @@
       <a href="https://www.modelscope.ai/models/mertkayaai/Deem-4B"><img alt="Deem-4B on ModelScope" src="https://img.shields.io/badge/ModelScope-1E2A38?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPHBhdGggZD0iTTIuNjY3IDUuM0g4djIuNjY3SDUuMzMzdjIuNjY2SDIuNjY3VjguNDY3SC41djIuMTY2aDIuMTY3VjEzLjNIMFY3Ljk2N2gyLjY2N1Y1LjN6TTIuNjY3IDEzLjNoMi42NjZ2Mi42NjdIOHYyLjY2NkgyLjY2N1YxMy4zek04IDEwLjYzM2gyLjY2N1YxMy4zSDh2LTIuNjY3ek0xMy4zMzMgMTMuM3YyLjY2N2gtMi42NjZWMTMuM2gyLjY2NnpNMTMuMzMzIDEzLjN2LTIuNjY3SDE2VjEzLjNoLTIuNjY3eiI%2BPC9wYXRoPjxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIxLjMzMyAxMy4zdi0yLjY2N2gtMi42NjZWNy45NjdIMTZWNS4zaDUuMzMzdjIuNjY3SDI0VjEzLjNoLTIuNjY3em0wLTIuNjY3SDIzLjVWOC40NjdoLTIuMTY3djIuMTY2eiI%2BPC9wYXRoPjxwYXRoIGQ9Ik0yMS4zMzMgMTMuM3Y1LjMzM0gxNnYtMi42NjZoMi42NjdWMTMuM2gyLjY2NnoiPjwvcGF0aD48L3N2Zz4%3D&logoColor=white"></a>
       <a href="https://emberwick.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-site-badge"><img alt="Play Emberwick" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/xdfdet"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/xdfdet/main/docs/brand/svg/xdfdet-logo-on-dark.svg"><img alt="xdfdet" src="https://raw.githubusercontent.com/mertkayacs/xdfdet/main/docs/brand/svg/xdfdet-logo-on-light.svg" width="143"></picture></a>
       <p>Explainable deepfake detection: eight EfficientNet-B4 models with Grad-CAM evidence, the code behind the MSc thesis and the IEEE UBMK 2026 paper.</p>
       <a href="https://github.com/mertkayacs/xdfdet"><img alt="xdfdet GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/xdfdet?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="3,182 downloads across all platforms" src="https://img.shields.io/badge/downloads-3%2C182%20across%20all%20platforms-1E2A38?style=flat-square"></a>
+      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="3,235 downloads across all platforms" src="https://img.shields.io/badge/downloads-3%2C235%20across%20all%20platforms-1E2A38?style=flat-square"></a>
       <a href="https://huggingface.co/eschatialabs/xdfdet"><img alt="xdfdet on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
       <a href="https://www.kaggle.com/models/mertilovski/xdfdet"><img alt="xdfdet models on Kaggle" src="https://img.shields.io/badge/Kaggle-1E2A38?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMTIuMDMgMTIuMjIgMjMuMjc5IDBoLTYuNDI2TDUuNTYyIDEyLjIxVjBILjcyMXYyNGg0Ljg0MVYxMi4yMkwxNy4yMyAyNGg2LjQzTDEyLjAzIDEyLjIyeiIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/tholos"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/tholos/main/docs/brand/svg/tholos-logo-on-dark.svg"><img alt="Tholos" src="https://raw.githubusercontent.com/mertkayacs/tholos/main/docs/brand/svg/tholos-logo-on-light.svg" width="151"></picture></a>
       <p>Small local assistants that share tables, notes and a task board, every action behind a rule.</p>
       <a href="https://github.com/mertkayacs/tholos"><img alt="Tholos GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/tholos?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="5,213 downloads across all platforms" src="https://img.shields.io/badge/downloads-5%2C213%20across%20all%20platforms-1E2A38?style=flat-square"></a>
+      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="5,832 downloads across all platforms" src="https://img.shields.io/badge/downloads-5%2C832%20across%20all%20platforms-1E2A38?style=flat-square"></a>
       <a href="https://huggingface.co/eschatialabs/Tholos-2B"><img alt="Tholos-2B on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-1E2A38?style=flat-square&logo=huggingface&logoColor=white"></a>
       <a href="https://www.kaggle.com/models/mertilovski/tholos-2b"><img alt="Tholos-2B on Kaggle" src="https://img.shields.io/badge/Kaggle-1E2A38?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMTIuMDMgMTIuMjIgMjMuMjc5IDBoLTYuNDI2TDUuNTYyIDEyLjIxVjBILjcyMXYyNGg0Ljg0MVYxMi4yMkwxNy4yMyAyNGg2LjQzTDEyLjAzIDEyLjIyeiIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
       <a href="https://ollama.com/mertkayacs/tholos-2b"><img alt="Tholos-2B on Ollama" src="https://img.shields.io/badge/Ollama-1E2A38?style=flat-square&logo=ollama&logoColor=white"></a>
@@ -188,15 +196,15 @@
       <a href="https://hub.docker.com/r/mertkayacs/tholos-2b"><img alt="Tholos-2B on Docker Hub" src="https://img.shields.io/badge/Docker%20Hub-1E2A38?style=flat-square&logo=docker&logoColor=white"></a>
       <a href="https://www.modelscope.ai/models/mertkayaai/Tholos-2B"><img alt="Tholos-2B on ModelScope" src="https://img.shields.io/badge/ModelScope-1E2A38?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPHBhdGggZD0iTTIuNjY3IDUuM0g4djIuNjY3SDUuMzMzdjIuNjY2SDIuNjY3VjguNDY3SC41djIuMTY2aDIuMTY3VjEzLjNIMFY3Ljk2N2gyLjY2N1Y1LjN6TTIuNjY3IDEzLjNoMi42NjZ2Mi42NjdIOHYyLjY2NkgyLjY2N1YxMy4zek04IDEwLjYzM2gyLjY2N1YxMy4zSDh2LTIuNjY3ek0xMy4zMzMgMTMuM3YyLjY2N2gtMi42NjZWMTMuM2gyLjY2NnpNMTMuMzMzIDEzLjN2LTIuNjY3SDE2VjEzLjNoLTIuNjY3eiI%2BPC9wYXRoPjxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIxLjMzMyAxMy4zdi0yLjY2N2gtMi42NjZWNy45NjdIMTZWNS4zaDUuMzMzdjIuNjY3SDI0VjEzLjNoLTIuNjY3em0wLTIuNjY3SDIzLjVWOC40NjdoLTIuMTY3djIuMTY2eiI%2BPC9wYXRoPjxwYXRoIGQ9Ik0yMS4zMzMgMTMuM3Y1LjMzM0gxNnYtMi42NjZoMi42NjdWMTMuM2gyLjY2NnoiPjwvcGF0aD48L3N2Zz4%3D&logoColor=white"></a>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/ultramod"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/ultramod/main/docs/brand/svg/ultramod-logo-on-dark.svg"><img alt="Ultra Mod" src="https://raw.githubusercontent.com/mertkayacs/ultramod/main/docs/brand/svg/ultramod-logo-on-light.svg" width="196"></picture></a>
       <p>The all-in-one mod pack for Claude Code, with ten mods in one plugin.</p>
       <a href="https://github.com/mertkayacs/ultramod"><img alt="Ultra Mod GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/ultramod?style=flat-square&logo=github&color=8A6D3B"></a>
-      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="2,681 downloads across all platforms" src="https://img.shields.io/badge/downloads-2%2C681%20across%20all%20platforms-1E2A38?style=flat-square"></a>
+      <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="2,699 downloads across all platforms" src="https://img.shields.io/badge/downloads-2%2C699%20across%20all%20platforms-1E2A38?style=flat-square"></a>
       <a href="https://www.npmjs.com/package/ultramod"><img alt="Ultra Mod on npm" src="https://img.shields.io/badge/npm-1E2A38?style=flat-square&logo=npm&logoColor=white"></a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mertkayacs/jevoss"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/jevoss/main/docs/brand/svg/jevoss-logo-on-dark.svg"><img alt="JevOss" src="https://raw.githubusercontent.com/mertkayacs/jevoss/main/docs/brand/svg/jevoss-logo-on-light.svg" width="147"></picture></a>
       <p>Measures how often a decision model is right, whether its probabilities match that accuracy and which inputs change its answers.</p>
@@ -205,7 +213,7 @@
   </tr>
 </table>
 
-<p align="center"><sub><a href="https://github.com/EschatiaLabs/reach-totals">44,512 downloads and 194 GitHub stars across Hugging Face (27,236), npm (16,938), Ollama (117), Docker Hub (169), ModelScope (39) and Kaggle (13), counting Mert Kaya's and Eschatia Labs' accounts. Updated 13 December 2026.</a></sub></p>
+<p align="center"><sub><a href="https://github.com/EschatiaLabs/reach-totals">57,699 downloads and 196 GitHub stars across Hugging Face (40,116), npm (16,993), Ollama (190), Docker Hub (292), ModelScope (95) and Kaggle (13), counting Mert Kaya's and Eschatia Labs' accounts. Updated 14 December 2026.</a></sub></p>
 
 ## Contribute
 

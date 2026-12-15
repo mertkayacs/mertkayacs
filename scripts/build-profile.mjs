@@ -187,7 +187,7 @@ function picture(darkSrc, lightSrc, alt, width) {
 
 function header(r, campaign) {
   const badges = r.badges.map((badge) => {
-    const src = badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, badge.color ?? r.colors.accent);
+    const src = badge.src ?? (badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, badge.color ?? r.colors.accent));
     return `  ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, src)}`;
   });
   const links = r.links.map((link) => {
@@ -262,17 +262,25 @@ function projectDownloadsBadge(p, r, reachTotals) {
 }
 
 function projectCard(p, r, campaign, reachTotals) {
-  const repoUrl = `https://github.com/${OWNER}/${p.repo}`;
-  const raw = (variant) => `https://raw.githubusercontent.com/${OWNER}/${p.repo}/${p.branch}/docs/brand/svg/${p.slug}-logo-on-${variant}.svg`;
-  const badges = [`      ${linkedImage(repoUrl, `${p.name} GitHub stars`, starsBadge(`${OWNER}/${p.repo}`, r.colors.stars))}`];
+  const owner = p.owner ?? OWNER;
+  const repoUrl = `https://github.com/${owner}/${p.repo}`;
+  const raw = (variant) => `https://raw.githubusercontent.com/${owner}/${p.repo}/${p.branch}/docs/brand/svg/${p.slug}-logo-on-${variant}.svg`;
+  const logo = typeof p.logo === "string"
+    ? `<img alt="${escapeAttr(p.name)}" src="${p.logo}" width="${p.logoWidth}">`
+    : picture(raw("dark"), raw("light"), p.name, p.logoWidth);
+  const badges = [`      ${linkedImage(repoUrl, `${p.name} GitHub stars`, starsBadge(`${owner}/${p.repo}`, r.colors.stars))}`];
   const downloadsBadge = projectDownloadsBadge(p, r, reachTotals);
   if (downloadsBadge) badges.push(downloadsBadge);
   for (const badge of p.badges ?? []) {
     badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent))}`);
   }
+  const href = withUtm(p.link ?? repoUrl, campaign, p.linkSlot ?? "readme-link");
+  const text = p.link
+    ? `<a href="${href}"><b>${escapeText(p.name)}</b></a>: ${inlineHtml(p.text, campaign)}`
+    : inlineHtml(p.text, campaign);
   return `    <td width="50%" valign="top">
-      <a href="${repoUrl}">${picture(raw("dark"), raw("light"), p.name, p.logoWidth)}</a>
-      <p>${inlineHtml(p.text, campaign)}</p>
+      <a href="${href}">${logo}</a>
+      <p>${text}</p>
 ${badges.join("\n")}
     </td>`;
 }
@@ -287,10 +295,11 @@ function featuredProjectCard(p, r, campaign, reachTotals) {
       if (downloadsBadge) badges.push(downloadsBadge);
     }
   }
+  const href = withUtm(p.link, campaign, p.slot ?? "readme-link");
+  const logo = p.logo ? `      <a href="${href}"><img alt="${escapeAttr(p.name)}" src="${p.logo}" width="${p.logoWidth}"></a>\n` : "";
   return `  <tr>
     <td colspan="2" valign="top">
-      <a href="${p.link}"><img alt="${escapeAttr(p.name)}" src="${p.logo}" width="${p.logoWidth}"></a>
-      <p><a href="${p.link}"><b>${escapeText(p.name)}</b></a>: ${escapeText(p.text)}</p>
+${logo}      <p><a href="${href}"><b>${escapeText(p.name)}</b></a>: ${escapeText(p.text)}</p>
 ${badges.join("\n")}
     </td>
   </tr>`;

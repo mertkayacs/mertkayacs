@@ -51,9 +51,14 @@
         "link": "https://www.npmjs.com/~mkcsai"
       },
       {
-        "stars": "mertkayacs",
-        "alt": "GitHub stars across all repositories",
-        "link": "https://github.com/mertkayacs?tab=repositories"
+        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalStars&label=stars%2C%20mertkayacs%20%2B%20EschatiaLabs&style=flat-square&logo=github&color=8A6D3B",
+        "alt": "GitHub stars across the mertkayacs and EschatiaLabs repositories",
+        "link": "https://github.com/EschatiaLabs/reach-totals"
+      },
+      {
+        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalDownloads&label=downloads%2C%20all%20platforms&style=flat-square&color=8A6D3B",
+        "alt": "Downloads across Hugging Face, npm, Ollama, Docker Hub, ModelScope and Kaggle",
+        "link": "https://github.com/EschatiaLabs/reach-totals"
       }
     ],
     "links": [
@@ -224,64 +229,91 @@
     ],
     "projects": {
       "featured": {
-        "name": "Deixis",
-        "link": "https://deixisai.com",
-        "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
-        "logoWidth": 64,
-        "downloadsProject": "deixis",
-        "text": "Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or \"not found\", in six languages.",
+        "name": "localdive",
+        "link": "https://localdive.mertkayacs.com/",
+        "text": "The open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.",
         "badges": [
           {
-            "stars": "EschatiaLabs/Deixis",
-            "alt": "Deixis GitHub stars",
-            "link": "https://github.com/EschatiaLabs/Deixis"
+            "stars": "EschatiaLabs/localdive",
+            "alt": "localdive GitHub stars",
+            "link": "https://github.com/EschatiaLabs/localdive"
           },
           {
-            "label": "Hugging Face",
-            "message": "Deixis",
-            "logo": "huggingface",
-            "alt": "Deixis models on Hugging Face",
-            "link": "https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc"
-          },
-          {
-            "label": "GGUF",
-            "message": "llama.cpp",
-            "alt": "Deixis GGUF builds for llama.cpp",
-            "link": "https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF"
-          },
-          {
-            "label": "Ollama",
-            "logo": "ollama",
-            "alt": "Deixis-4B on Ollama",
-            "link": "https://ollama.com/mertkayacs/deixis-4b"
-          },
-          {
-            "label": "LM Studio",
-            "lobeIcon": "lmstudio",
-            "alt": "Deixis-4B on LM Studio",
-            "link": "https://lmstudio.ai/mertkayaai/deixis-4b"
-          },
-          {
-            "label": "Docker Hub",
-            "logo": "docker",
-            "alt": "Deixis-4B on Docker Hub",
-            "link": "https://hub.docker.com/r/mertkayacs/deixis-4b"
-          },
-          {
-            "label": "ModelScope",
-            "lobeIcon": "modelscope",
-            "alt": "Deixis-4B on ModelScope",
-            "link": "https://www.modelscope.ai/models/mertkayaai/Deixis-4B"
+            "label": "GitHub",
+            "logo": "github",
+            "alt": "localdive on GitHub",
+            "link": "https://github.com/EschatiaLabs/localdive",
+            "slot": "localdive-github-badge"
           },
           {
             "label": "Website",
-            "alt": "Deixis website",
-            "link": "https://deixisai.com",
-            "slot": "deixis-site-badge"
+            "alt": "localdive website",
+            "link": "https://localdive.mertkayacs.com/",
+            "slot": "localdive-site-badge"
           }
-        ]
+        ],
+        "slot": "localdive-card"
       },
       "items": [
+        {
+          "name": "Deixis",
+          "owner": "EschatiaLabs",
+          "repo": "Deixis",
+          "branch": "main",
+          "slug": "deixis",
+          "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
+          "logoWidth": 64,
+          "link": "https://deixisai.com",
+          "downloadsProject": "deixis",
+          "text": [
+            "Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or \"not found\", in six languages."
+          ],
+          "badges": [
+            {
+              "label": "Hugging Face",
+              "message": "Deixis",
+              "logo": "huggingface",
+              "alt": "Deixis models on Hugging Face",
+              "link": "https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc"
+            },
+            {
+              "label": "GGUF",
+              "message": "llama.cpp",
+              "alt": "Deixis GGUF builds for llama.cpp",
+              "link": "https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF"
+            },
+            {
+              "label": "Ollama",
+              "logo": "ollama",
+              "alt": "Deixis-4B on Ollama",
+              "link": "https://ollama.com/mertkayacs/deixis-4b"
+            },
+            {
+              "label": "LM Studio",
+              "lobeIcon": "lmstudio",
+              "alt": "Deixis-4B on LM Studio",
+              "link": "https://lmstudio.ai/mertkayaai/deixis-4b"
+            },
+            {
+              "label": "Docker Hub",
+              "logo": "docker",
+              "alt": "Deixis-4B on Docker Hub",
+              "link": "https://hub.docker.com/r/mertkayacs/deixis-4b"
+            },
+            {
+              "label": "ModelScope",
+              "lobeIcon": "modelscope",
+              "alt": "Deixis-4B on ModelScope",
+              "link": "https://www.modelscope.ai/models/mertkayaai/Deixis-4B"
+            },
+            {
+              "label": "Website",
+              "alt": "Deixis website",
+              "link": "https://deixisai.com",
+              "slot": "deixis-site-badge"
+            }
+          ]
+        },
         {
           "name": "ReevesAgents",
           "downloadsProject": "reevesagents",
