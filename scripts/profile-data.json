@@ -178,6 +178,7 @@
     "models": [
       {
         "name": "Deixis-0.8B",
+        "github": "EschatiaLabs/Deixis",
         "repo": "Deixis-0.8B",
         "slug": "deixis-0.8b",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
@@ -186,6 +187,7 @@
       },
       {
         "name": "Deixis-4B",
+        "github": "EschatiaLabs/Deixis",
         "repo": "Deixis-4B",
         "slug": "deixis-4b",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
@@ -194,6 +196,7 @@
       },
       {
         "name": "Deixis-0.8B-Games",
+        "github": "EschatiaLabs/Deixis",
         "repo": "Deixis-0.8B-Games",
         "slug": "deixis-0.8b-games",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
@@ -202,6 +205,7 @@
       },
       {
         "name": "Deixis-4B-Games",
+        "github": "EschatiaLabs/Deixis",
         "repo": "Deixis-4B-Games",
         "slug": "deixis-4b-games",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg",
@@ -210,6 +214,7 @@
       },
       {
         "name": "Tholos-2B",
+        "github": "mertkayacs/tholos",
         "repo": "Tholos-2B",
         "slug": "tholos-2b",
         "kaggle": "https://www.kaggle.com/models/mertilovski/tholos-2b",
@@ -222,6 +227,7 @@
       },
       {
         "name": "Deem-4B",
+        "github": "mertkayacs/jevalt",
         "repo": "Deem-4B",
         "slug": "deem-4b",
         "kaggle": "https://www.kaggle.com/models/mertilovski/jevalt",
@@ -234,6 +240,7 @@
       },
       {
         "name": "Karar-4B",
+        "github": "mertkayacs/jevalt",
         "repo": "Karar-4B",
         "slug": "karar-4b",
         "kaggle": "https://www.kaggle.com/models/mertilovski/jevalt",
@@ -246,6 +253,7 @@
       },
       {
         "name": "Wähler-4B",
+        "github": "mertkayacs/jevalt",
         "repo": "Wahler-4B",
         "slug": "wahler-4b",
         "kaggle": "https://www.kaggle.com/models/mertilovski/jevalt",
@@ -260,6 +268,8 @@
     "projects": {
       "featured": {
         "name": "localdive",
+        "owner": "EschatiaLabs",
+        "repo": "localdive",
         "downloadsProject": "localdive",
         "downloadsLink": "https://github.com/EschatiaLabs/localdive/releases",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg",
@@ -273,11 +283,15 @@
             "link": "https://github.com/EschatiaLabs/localdive"
           },
           {
-            "label": "GitHub",
-            "logo": "github",
-            "alt": "localdive on GitHub",
-            "link": "https://github.com/EschatiaLabs/localdive",
-            "slot": "localdive-github-badge"
+            "label": "Homebrew",
+            "logo": "homebrew",
+            "alt": "Install localdive with Homebrew",
+            "link": "https://github.com/EschatiaLabs/homebrew-tap"
+          },
+          {
+            "label": "Scoop",
+            "alt": "Install localdive with Scoop",
+            "link": "https://github.com/EschatiaLabs/scoop-bucket"
           },
           {
             "label": "Website",
@@ -367,6 +381,18 @@
               "logo": "npm",
               "alt": "ReevesAgents on npm",
               "link": "https://www.npmjs.com/package/reevesagents"
+            },
+            {
+              "label": "Homebrew",
+              "logo": "homebrew",
+              "alt": "Install ReevesAgents with Homebrew",
+              "link": "https://github.com/mertkayacs/homebrew-reevesagents"
+            },
+            {
+              "label": "Website",
+              "alt": "ReevesAgents website",
+              "link": "https://reevesagents.mertkayacs.com/",
+              "slot": "reevesagents-site-badge"
             }
           ]
         },
@@ -425,9 +451,15 @@
               "link": "https://www.modelscope.ai/models/mertkayaai/Deem-4B"
             },
             {
-              "label": "Website",
+              "label": "Emberwick",
               "alt": "Play Emberwick",
               "link": "https://emberwick.mertkayacs.com/",
+              "slot": "jevalt-emberwick-badge"
+            },
+            {
+              "label": "Website",
+              "alt": "JevAlt website",
+              "link": "https://jevalt.mertkayacs.com/",
               "slot": "jevalt-site-badge"
             }
           ]
@@ -455,6 +487,12 @@
               "kaggleIcon": true,
               "alt": "xdfdet models on Kaggle",
               "link": "https://www.kaggle.com/models/mertilovski/xdfdet"
+            },
+            {
+              "label": "Website",
+              "alt": "xdfdet website",
+              "link": "https://xdfdet.mertkayacs.com/",
+              "slot": "xdfdet-site-badge"
             }
           ]
         },
@@ -505,6 +543,12 @@
               "lobeIcon": "modelscope",
               "alt": "Tholos-2B on ModelScope",
               "link": "https://www.modelscope.ai/models/mertkayaai/Tholos-2B"
+            },
+            {
+              "label": "Website",
+              "alt": "Tholos website",
+              "link": "https://tholos.mertkayacs.com/",
+              "slot": "tholos-site-badge"
             }
           ]
         },
@@ -525,6 +569,12 @@
               "logo": "npm",
               "alt": "Ultra Mod on npm",
               "link": "https://www.npmjs.com/package/ultramod"
+            },
+            {
+              "label": "Website",
+              "alt": "Ultra Mod website",
+              "link": "https://ultramod.mertkayacs.com/",
+              "slot": "ultramod-site-badge"
             }
           ]
         },
@@ -536,6 +586,14 @@
           "logoWidth": 147,
           "text": [
             "Measures how often a decision model is right, whether its probabilities match that accuracy and which inputs change its answers."
+          ],
+          "badges": [
+            {
+              "label": "Website",
+              "alt": "JevOss website",
+              "link": "https://jevoss.mertkayacs.com/",
+              "slot": "jevoss-site-badge"
+            }
           ]
         }
       ]
@@ -594,7 +652,7 @@
         "suffix": " downloads",
         "query": "$.summary.byPlatform.npm",
         "logo": "npm",
-        "alt": "Downloads on npm",
+        "alt": "Downloads on npm, including Homebrew installs of ReevesAgents",
         "link": "https://www.npmjs.com/~mkcsai"
       },
       {
@@ -604,6 +662,19 @@
         "logo": "github",
         "alt": "Downloads of GitHub release assets, which Homebrew and Scoop install",
         "link": "https://github.com/EschatiaLabs/localdive/releases"
+      },
+      {
+        "label": "Homebrew",
+        "message": "counted in npm and GitHub releases",
+        "logo": "homebrew",
+        "alt": "Homebrew installs, counted in the npm and GitHub release downloads",
+        "link": "https://github.com/EschatiaLabs/homebrew-tap"
+      },
+      {
+        "label": "Scoop",
+        "message": "counted in GitHub releases",
+        "alt": "Scoop installs, counted in the GitHub release downloads",
+        "link": "https://github.com/EschatiaLabs/scoop-bucket"
       },
       {
         "label": "GitHub",

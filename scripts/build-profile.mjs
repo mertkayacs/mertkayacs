@@ -248,6 +248,7 @@ ${badges.join("\n")}
 
 function modelCard(model, r) {
   const modelUrl = `https://huggingface.co/eschatialabs/${model.repo}`;
+  const repoUrl = `https://github.com/${model.github}`;
   const logo = typeof model.logo === "string"
     ? `<img alt="${escapeAttr(model.name)}" src="${model.logo}" width="${model.logoWidth}">`
     : picture(model.logo.dark, model.logo.light, model.name, model.logoWidth);
@@ -263,8 +264,8 @@ function modelCard(model, r) {
     `      ${linkedImage(platform.link, `${model.name} on ${platform.label}`, staticBadge(platform, r.colors.accent))}`,
   );
   return `    <td width="50%" valign="top">
-      <a href="${modelUrl}">${logo}</a>
-      <p><a href="${modelUrl}"><b>${escapeText(model.name)}</b></a>: ${escapeText(model.text)}</p>
+      <a href="${repoUrl}">${logo}</a>
+      <p><a href="${repoUrl}"><b>${escapeText(model.name)}</b></a>: ${escapeText(model.text)}</p>
 ${badges.join("\n")}
     </td>`;
 }
@@ -302,18 +303,16 @@ function projectCard(p, r, campaign, totals) {
   for (const badge of p.badges ?? []) {
     badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent))}`);
   }
-  const href = withUtm(p.link ?? repoUrl, campaign, p.linkSlot ?? "readme-link");
-  const text = p.link
-    ? `<a href="${href}"><b>${escapeText(p.name)}</b></a>: ${inlineHtml(p.text, campaign)}`
-    : inlineHtml(p.text, campaign);
   return `    <td width="50%" valign="top">
-      <a href="${href}">${logo}</a>
-      <p>${text}</p>
+      <a href="${repoUrl}">${logo}</a>
+      <p><a href="${repoUrl}"><b>${escapeText(p.name)}</b></a>: ${inlineHtml(p.text, campaign)}</p>
 ${badges.join("\n")}
     </td>`;
 }
 
 function featuredProjectCard(p, r, campaign, totals) {
+  const owner = p.owner ?? OWNER;
+  const repoUrl = `https://github.com/${owner}/${p.repo}`;
   const badges = [];
   for (const badge of p.badges) {
     const src = badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, r.colors.accent);
@@ -323,11 +322,10 @@ function featuredProjectCard(p, r, campaign, totals) {
       if (downloadsBadge) badges.push(downloadsBadge);
     }
   }
-  const href = withUtm(p.link, campaign, p.slot ?? "readme-link");
-  const logo = p.logo ? `      <a href="${href}"><img alt="${escapeAttr(p.name)}" src="${p.logo}" width="${p.logoWidth}"></a>\n` : "";
+  const logo = p.logo ? `      <a href="${repoUrl}"><img alt="${escapeAttr(p.name)}" src="${p.logo}" width="${p.logoWidth}"></a>\n` : "";
   return `  <tr>
     <td colspan="2" valign="top">
-${logo}      <p><a href="${href}"><b>${escapeText(p.name)}</b></a>: ${escapeText(p.text)}</p>
+${logo}      <p><a href="${repoUrl}"><b>${escapeText(p.name)}</b></a>: ${escapeText(p.text)}</p>
 ${badges.join("\n")}
     </td>
   </tr>`;
@@ -338,12 +336,15 @@ ${badges.join("\n")}
 function platformRow(r, totals) {
   const badges = r.platforms
     .filter((platform) => {
+      if (platform.message) return true;
       const count = platform.query.slice(2).split(".").reduce((value, key) => value?.[key], totals);
       return Number.isFinite(count) && count > 0;
     })
     .map((platform) => {
       const logo = badgeLogo(platform);
-      const src = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(TOTALS_FEED)}&query=${encodeURIComponent(platform.query)}&label=${encodeURIComponent(platform.label)}&suffix=${encodeURIComponent(platform.suffix)}&style=flat-square&color=${hex(r.colors.accent)}${logo ? `&logo=${logo}&logoColor=white` : ""}`;
+      const src = platform.message
+        ? staticBadge(platform, r.colors.accent)
+        : `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(TOTALS_FEED)}&query=${encodeURIComponent(platform.query)}&label=${encodeURIComponent(platform.label)}&suffix=${encodeURIComponent(platform.suffix)}&style=flat-square&color=${hex(r.colors.accent)}${logo ? `&logo=${logo}&logoColor=white` : ""}`;
       return `  ${linkedImage(platform.link, platform.alt, src)}`;
     });
   return badges.length ? `<p align="center">\n${badges.join("\n")}\n</p>` : "";

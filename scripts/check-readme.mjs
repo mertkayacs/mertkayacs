@@ -83,19 +83,22 @@ assert.ok(modelGrid, "The model grid is missing or is not immediately before Pro
 assert.equal(modelGrid[1].match(/<tr>/g)?.length, 4, "The model grid needs four rows.");
 const modelCards = [...modelGrid[1].matchAll(/    <td width="50%" valign="top">\n([\s\S]+?)\n    <\/td>/g)].map((match) => match[1]);
 const models = [
-  ["Deixis-0.8B", "Deixis-0.8B", "deixis-0.8b"],
-  ["Deixis-4B", "Deixis-4B", "deixis-4b"],
-  ["Deixis-0.8B-Games", "Deixis-0.8B-Games", "deixis-0.8b-games"],
-  ["Deixis-4B-Games", "Deixis-4B-Games", "deixis-4b-games"],
-  ["Tholos-2B", "Tholos-2B", "tholos-2b", "https://www.kaggle.com/models/mertilovski/tholos-2b"],
-  ["Deem-4B", "Deem-4B", "deem-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
-  ["Karar-4B", "Karar-4B", "karar-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
-  ["Wähler-4B", "Wahler-4B", "wahler-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
+  ["Deixis-0.8B", "EschatiaLabs/Deixis", "Deixis-0.8B", "deixis-0.8b"],
+  ["Deixis-4B", "EschatiaLabs/Deixis", "Deixis-4B", "deixis-4b"],
+  ["Deixis-0.8B-Games", "EschatiaLabs/Deixis", "Deixis-0.8B-Games", "deixis-0.8b-games"],
+  ["Deixis-4B-Games", "EschatiaLabs/Deixis", "Deixis-4B-Games", "deixis-4b-games"],
+  ["Tholos-2B", "mertkayacs/tholos", "Tholos-2B", "tholos-2b", "https://www.kaggle.com/models/mertilovski/tholos-2b"],
+  ["Deem-4B", "mertkayacs/jevalt", "Deem-4B", "deem-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
+  ["Karar-4B", "mertkayacs/jevalt", "Karar-4B", "karar-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
+  ["Wähler-4B", "mertkayacs/jevalt", "Wahler-4B", "wahler-4b", "https://www.kaggle.com/models/mertilovski/jevalt"],
 ];
 assert.equal(modelCards.length, models.length, "The model grid needs eight cards.");
 modelCards.forEach((card, index) => {
-  const [name, repo, slug, kaggle] = models[index];
-  assert.ok(card.includes(`<p><a href="https://huggingface.co/eschatialabs/${repo}"><b>${name}</b></a>:`), `${name}: linked model name missing.`);
+  const [name, github, repo, slug, kaggle] = models[index];
+  const repoUrl = `https://github.com/${github}`;
+  assert.equal(card.match(/^      <a href="([^"]+)">/m)?.[1], repoUrl, `${name}: logo must link to the repository.`);
+  assert.equal(card.match(/<p><a href="([^"]+)"><b>[^<]+<\/b><\/a>:/)?.[1], repoUrl, `${name}: name must link to the repository.`);
+  assert.ok(card.includes(`<p><a href="${repoUrl}"><b>${name}</b></a>:`), `${name}: linked model name missing.`);
   const sentence = card.match(/<\/a>: ([^<]+)<\/p>/)?.[1];
   assert.ok(sentence && sentence.endsWith(".") && !/\.\s/.test(sentence), `${name}: the card needs exactly one sentence.`);
   const links = [
@@ -125,56 +128,71 @@ for (const index of [5, 6, 7]) {
 // Projects: the featured localdive card, then two cards per row; each regular card shows the project's logo kit from its own repo.
 const grid = readme.match(/## Projects\n\n<table>\n([\s\S]+?)\n<\/table>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n## Contribute\n/);
 assert.ok(grid, "The project grid or the platform row under it is missing.");
-// Under the grid: one live badge per platform with downloads or stars, each linked to our page there.
-const platformBadges = grid[2].split("\n").map((line) => line.match(/^  <a href="(https:\/\/[^"]+)"><img alt="[^"]+" src="https:\/\/img\.shields\.io\/badge\/dynamic\/json\?url=https%3A%2F%2Fraw\.githubusercontent\.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals\.json&query=[^&"]+&label=([^&"]+)&suffix=%20(?:downloads|stars)&style=flat-square&color=1E2A38&logo=[^&"]+&logoColor=white"><\/a>$/));
-assert.ok(platformBadges.every(Boolean), "Every platform badge must be a linked, live flat-square badge with a logo that reads the data branch feed.");
-const platformOrder = ["Hugging Face", "community quantizations", "Ollama", "Docker Hub", "ModelScope", "Kaggle", "npm", "GitHub releases", "GitHub"];
-const platformLabels = platformBadges.map((match) => decodeURIComponent(match[2]));
+// Under the grid: one live badge per counted platform, plus static Homebrew and Scoop accounting badges.
+const platformLines = grid[2].split("\n");
+const dynamicPlatformBadges = platformLines
+  .filter((line) => line.includes("/dynamic/json?"))
+  .map((line) => line.match(/^  <a href="(https:\/\/[^"]+)"><img alt="[^"]+" src="https:\/\/img\.shields\.io\/badge\/dynamic\/json\?url=https%3A%2F%2Fraw\.githubusercontent\.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals\.json&query=[^&"]+&label=([^&"]+)&suffix=%20(?:downloads|stars)&style=flat-square&color=1E2A38&logo=[^&"]+&logoColor=white"><\/a>$/));
+assert.ok(dynamicPlatformBadges.every(Boolean), "Every counted platform badge must be linked, live, flat-square, and read the data branch feed.");
+const platformOrder = ["Hugging Face", "community quantizations", "Ollama", "Docker Hub", "ModelScope", "Kaggle", "npm", "GitHub releases", "Homebrew", "Scoop", "GitHub"];
+const platformLabels = platformLines.map((line) => {
+  const dynamicLabel = line.match(/&label=([^&"]+)/)?.[1];
+  return dynamicLabel ? decodeURIComponent(dynamicLabel) : decodeURIComponent(line.match(/\/badge\/([^-]+)-/)?.[1] ?? "");
+});
 assert.deepEqual(platformLabels, platformOrder.filter((label) => platformLabels.includes(label)), "The platform badges are out of order or unknown.");
 assert.ok(platformLabels.includes("Hugging Face") && platformLabels.includes("npm") && platformLabels.includes("GitHub"), "The platform row needs at least Hugging Face, npm and GitHub stars.");
+assert.ok(platformLines.some((line) => line.includes('alt="Downloads on npm, including Homebrew installs of ReevesAgents"')), "The npm badge must explain that ReevesAgents Homebrew installs are counted.");
+assert.ok(platformLines.includes('  <a href="https://github.com/EschatiaLabs/homebrew-tap"><img alt="Homebrew installs, counted in the npm and GitHub release downloads" src="https://img.shields.io/badge/Homebrew-counted%20in%20npm%20and%20GitHub%20releases-1E2A38?style=flat-square&logo=homebrew&logoColor=white"></a>'), "The static Homebrew accounting badge is missing or changed.");
+assert.ok(platformLines.includes('  <a href="https://github.com/EschatiaLabs/scoop-bucket"><img alt="Scoop installs, counted in the GitHub release downloads" src="https://img.shields.io/badge/Scoop-counted%20in%20GitHub%20releases-1E2A38?style=flat-square"></a>'), "The static Scoop accounting badge is missing, changed, or has an unsupported logo.");
 const featuredCard = grid[1].match(/^  <tr>\n    <td colspan="2" valign="top">\n([\s\S]+?)\n    <\/td>\n  <\/tr>/)?.[1];
 assert.ok(featuredCard, "The featured localdive card is missing.");
-assert.ok(featuredCard.includes('<img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="64">'), "The featured localdive logo is missing.");
-assert.ok(featuredCard.includes('<p><a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-card"><b>localdive</b></a>: The open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.</p>'), "The featured localdive text changed.");
+assert.ok(featuredCard.includes('<a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="64"></a>'), "The featured localdive logo must link to the repository.");
+assert.ok(featuredCard.includes('<p><a href="https://github.com/EschatiaLabs/localdive"><b>localdive</b></a>: The open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.</p>'), "The featured localdive name must link to the repository without changing its text.");
 for (const link of [
   "https://github.com/EschatiaLabs/localdive",
+  "https://github.com/EschatiaLabs/homebrew-tap",
+  "https://github.com/EschatiaLabs/scoop-bucket",
   "https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-site-badge",
 ]) {
   assert.ok(featuredCard.includes(`href="${link}"`), `localdive link missing: ${link}`);
 }
 assert.match(
   featuredCard,
-  /<a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/localdive\/releases"><img alt="localdive downloads across all platforms"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive on GitHub"/,
-  "The localdive stars badge must come first, followed by its downloads badge and the GitHub badge.",
+  /<a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/localdive\/releases"><img alt="localdive downloads across all platforms"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/homebrew-tap"><img alt="Install localdive with Homebrew"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/scoop-bucket"><img alt="Install localdive with Scoop"[^\n]+<\/a>\n      <a href="https:\/\/localdive\.mertkayacs\.com\/\?[^"]+"><img alt="localdive website"/,
+  "The localdive stars, downloads, Homebrew, Scoop and Website badges are missing or out of order.",
 );
-assert.equal(featuredCard.match(/style=flat-square/g)?.length, 4, "The featured localdive card needs four flat-square badges.");
-assert.equal(featuredCard.match(/-1E2A38\?style=flat-square/g)?.length, 2, "Every featured localdive platform and site badge must use navy.");
+assert.equal(featuredCard.match(/style=flat-square/g)?.length, 5, "The featured localdive card needs five flat-square badges.");
+assert.equal(featuredCard.match(/-1E2A38\?style=flat-square/g)?.length, 3, "Every featured localdive install and site badge must use navy.");
 assert.ok(featuredCard.includes("&query=%24.projects.localdive.downloads&label=downloads&style=flat-square&color=1E2A38"), "The featured localdive card needs its live downloads badge.");
+assert.ok(featuredCard.includes('<a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-site-badge"><img alt="localdive website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>'), "localdive: Website badge missing.");
 const cards = [...grid[1].matchAll(/    <td width="50%" valign="top">\n([\s\S]+?)\n    <\/td>/g)].map((match) => match[1]);
 const projects = [
-  ["Deixis", "EschatiaLabs", "main", "deixis"],
-  ["reevesagents", "EschatiaLabs", "master", "reevesagents"],
-  ["jevalt", "mertkayacs", "main", "jevalt"],
-  ["xdfdet", "mertkayacs", "main", "xdfdet"],
-  ["tholos", "mertkayacs", "main", "tholos"],
-  ["ultramod", "mertkayacs", "main", "ultramod"],
-  ["jevoss", "mertkayacs", "main", "jevoss"],
+  ["Deixis", "Deixis", "EschatiaLabs", "main", "deixis", "https://deixisai.com"],
+  ["ReevesAgents", "reevesagents", "EschatiaLabs", "master", "reevesagents", "https://reevesagents.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=reevesagents-site-badge"],
+  ["JevAlt", "jevalt", "mertkayacs", "main", "jevalt", "https://jevalt.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-site-badge"],
+  ["xdfdet", "xdfdet", "mertkayacs", "main", "xdfdet", "https://xdfdet.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=xdfdet-site-badge"],
+  ["Tholos", "tholos", "mertkayacs", "main", "tholos", "https://tholos.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=tholos-site-badge"],
+  ["Ultra Mod", "ultramod", "mertkayacs", "main", "ultramod", "https://ultramod.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=ultramod-site-badge"],
+  ["JevOss", "jevoss", "mertkayacs", "main", "jevoss", "https://jevoss.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevoss-site-badge"],
 ];
 assert.equal(cards.length, projects.length, "The project grid needs seven cards.");
 const projectLinks = [
   ["https://github.com/EschatiaLabs/Deixis", "https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc", "https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF", "https://ollama.com/mertkayacs/deixis-4b", "https://lmstudio.ai/mertkayaai/deixis-4b", "https://hub.docker.com/r/mertkayacs/deixis-4b", "https://www.modelscope.ai/models/mertkayaai/Deixis-4B", "https://deixisai.com"],
-  ["https://www.npmjs.com/package/reevesagents"],
-  ["https://huggingface.co/collections/mertkayacs/jevalt-decision-models", "https://www.kaggle.com/models/mertilovski/jevalt", "https://ollama.com/mertkayacs/deem-4b", "https://lmstudio.ai/mertkayaai/deem-4b", "https://hub.docker.com/r/mertkayacs/deem-4b", "https://www.modelscope.ai/models/mertkayaai/Deem-4B", "https://emberwick.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-site-badge"],
-  ["https://huggingface.co/eschatialabs/xdfdet", "https://www.kaggle.com/models/mertilovski/xdfdet"],
-  ["https://huggingface.co/eschatialabs/Tholos-2B", "https://www.kaggle.com/models/mertilovski/tholos-2b", "https://ollama.com/mertkayacs/tholos-2b", "https://lmstudio.ai/mertkayaai/tholos-2b", "https://hub.docker.com/r/mertkayacs/tholos-2b", "https://www.modelscope.ai/models/mertkayaai/Tholos-2B"],
-  ["https://www.npmjs.com/package/ultramod"],
-  [],
+  ["https://www.npmjs.com/package/reevesagents", "https://github.com/mertkayacs/homebrew-reevesagents", "https://reevesagents.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=reevesagents-site-badge"],
+  ["https://huggingface.co/collections/mertkayacs/jevalt-decision-models", "https://www.kaggle.com/models/mertilovski/jevalt", "https://ollama.com/mertkayacs/deem-4b", "https://lmstudio.ai/mertkayaai/deem-4b", "https://hub.docker.com/r/mertkayacs/deem-4b", "https://www.modelscope.ai/models/mertkayaai/Deem-4B", "https://emberwick.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-card", "https://emberwick.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-emberwick-badge", "https://jevalt.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevalt-site-badge"],
+  ["https://huggingface.co/eschatialabs/xdfdet", "https://www.kaggle.com/models/mertilovski/xdfdet", "https://xdfdet.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=xdfdet-site-badge"],
+  ["https://huggingface.co/eschatialabs/Tholos-2B", "https://www.kaggle.com/models/mertilovski/tholos-2b", "https://ollama.com/mertkayacs/tholos-2b", "https://lmstudio.ai/mertkayaai/tholos-2b", "https://hub.docker.com/r/mertkayacs/tholos-2b", "https://www.modelscope.ai/models/mertkayaai/Tholos-2B", "https://tholos.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=tholos-site-badge"],
+  ["https://www.npmjs.com/package/ultramod", "https://ultramod.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=ultramod-site-badge"],
+  ["https://jevoss.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=jevoss-site-badge"],
 ];
 cards.forEach((card, index) => {
-  const [name, owner, branch, slug] = projects[index];
+  const [name, repo, owner, branch, slug, siteLink] = projects[index];
+  const repoUrl = `https://github.com/${owner}/${repo}`;
+  assert.equal(card.match(/^      <a href="([^"]+)">/m)?.[1], repoUrl, `${name}: logo must link to the repository.`);
+  assert.equal(card.match(/<p><a href="([^"]+)"><b>[^<]+<\/b><\/a>:/)?.[1], repoUrl, `${name}: name must link to the repository.`);
   if (name === "Deixis") {
-    assert.ok(card.includes('<a href="https://deixisai.com"><img alt="Deixis" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg" width="64"></a>'), "Deixis: logo missing.");
-    assert.ok(card.includes('<p><a href="https://deixisai.com"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>'), "Deixis: linked title or text changed.");
+    assert.ok(card.includes(`<a href="${repoUrl}"><img alt="Deixis" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg" width="64"></a>`), "Deixis: logo missing.");
+    assert.ok(card.includes(`<p><a href="${repoUrl}"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>`), "Deixis: linked title or text changed.");
     assert.match(
       card,
       /<a href="https:\/\/github\.com\/EschatiaLabs\/Deixis"><img alt="Deixis GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/huggingface\.co\/collections\/eschatialabs\/deixis-6b179a00cb06ec3bde1181fc"><img alt="Deixis downloads across all platforms" src="https:\/\/img\.shields\.io\/badge\/dynamic\/json\?/,
@@ -183,20 +201,20 @@ cards.forEach((card, index) => {
     assert.equal(card.match(/style=flat-square/g)?.length, 9, "The Deixis card needs nine flat-square badges.");
     assert.equal(card.match(/-1E2A38\?style=flat-square/g)?.length, 7, "Every Deixis platform badge must use navy.");
   } else {
-    const logo = `https://raw.githubusercontent.com/${owner}/${name}/${branch}/docs/brand/svg/${slug}-logo-on-`;
+    const logo = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/docs/brand/svg/${slug}-logo-on-`;
     assert.ok(card.includes(`<source media="(prefers-color-scheme: dark)" srcset="${logo}dark.svg">`), `${name}: dark logo missing.`);
     assert.ok(card.includes(` src="${logo}light.svg" width="`), `${name}: light logo missing.`);
-    assert.ok(card.includes(`<a href="https://github.com/${owner}/${name}">`), `${name}: logo must link to the repository.`);
   }
   const sentence = card.match(/\n      <p>(.+)<\/p>\n/)?.[1].replace(/<[^>]+>/g, "");
   assert.ok(sentence && sentence.endsWith(".") && !/\.\s/.test(sentence), `${name}: the card needs exactly one sentence.`);
-  assert.ok(card.includes(`https://img.shields.io/github/stars/${owner}/${name}?style=flat-square`), `${name}: stars badge missing.`);
+  assert.ok(card.includes(`https://img.shields.io/github/stars/${owner}/${repo}?style=flat-square`), `${name}: stars badge missing.`);
   for (const link of projectLinks[index]) {
     assert.ok(card.includes(`href="${link}"`), `${name}: project link missing: ${link}`);
   }
   if (index < 6) {
     assert.ok(card.includes(`&query=%24.projects.${slug}.downloads&label=downloads&style=flat-square&color=1E2A38`), `${name}: live all-platform downloads badge missing.`);
   }
+  assert.ok(card.includes(`<a href="${siteLink}"><img alt="${name} website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>`), `${name}: Website badge missing.`);
 });
 assert.match(cards[2], /Emberwick/, "The JevAlt card must say that Emberwick runs on it.");
 
