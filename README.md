@@ -39,6 +39,14 @@
   <a href="https://x.com/mertkayaai"><img alt="Mert Kaya on X" src="https://img.shields.io/badge/X-2B2F33?style=for-the-badge&logo=x&logoColor=white"></a>
 </p>
 
+## Sponsors
+
+Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Mert%20Kaya%20open%20source)**
+
+We need your support to share this work with the world. We also accept GPU sponsorships.
+
+<a href="mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Mert%20Kaya%20open%20source"><img src="https://raw.githubusercontent.com/EschatiaLabs/.github/main/assets/sponsor/your-logo-en.svg" alt="Your logo here" width="240" height="80"></a>
+
 ## Now
 
 <p align="center">
@@ -400,3 +408,7 @@ The full list is on [mertkayacs.com/open-source](https://mertkayacs.com/open-sou
 </details>
 
 [![views](https://hits.sh/github.com/mertkayacs.svg?view=today-total&style=flat-square&label=views&color=1E2A38&labelColor=2B2F33)](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=views-badge)
+
+---
+
+<sub>Like this project? [Become a sponsor](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Mert%20Kaya%20open%20source) and see your company or product here.</sub>
