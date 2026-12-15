@@ -145,6 +145,30 @@
         "logo": "x"
       }
     ],
+    "now": {
+      "banner": {
+        "src": "https://localdive.mertkayacs.com/og/en-home.png",
+        "alt": "localdive: talk to your computer",
+        "width": 720,
+        "link": "https://github.com/EschatiaLabs/localdive"
+      },
+      "line": "Open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux.",
+      "badges": [
+        {
+          "label": "Source",
+          "logo": "github",
+          "alt": "localdive source on GitHub",
+          "link": "https://github.com/EschatiaLabs/localdive",
+          "slot": "localdive-now-source-badge"
+        },
+        {
+          "label": "Website",
+          "alt": "localdive website",
+          "link": "https://localdive.mertkayacs.com/",
+          "slot": "localdive-now-site-badge"
+        }
+      ]
+    },
     "models": [
       {
         "name": "Deixis-0.8B",

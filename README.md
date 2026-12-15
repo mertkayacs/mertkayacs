@@ -38,6 +38,21 @@
   <a href="https://x.com/mertkayaai"><img alt="Mert Kaya on X" src="https://img.shields.io/badge/X-2B2F33?style=for-the-badge&logo=x&logoColor=white"></a>
 </p>
 
+## Now
+
+<p align="center">
+  <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive: talk to your computer" src="https://localdive.mertkayacs.com/og/en-home.png" width="720"></a>
+</p>
+
+<p align="center">
+  Open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux.
+</p>
+
+<p align="center">
+  <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive source on GitHub" src="https://img.shields.io/badge/Source-1E2A38?style=flat-square&logo=github&logoColor=white"></a>
+  <a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-now-site-badge"><img alt="localdive website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
+</p>
+
 ## Models
 
 <table>

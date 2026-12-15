@@ -219,6 +219,27 @@ ${links.join("\n")}
 </p>`;
 }
 
+// The launch block under the header: banner, one line, source and site badges.
+function nowBlock(r, campaign) {
+  const n = r.now;
+  const badges = n.badges.map((badge) =>
+    `  ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent))}`,
+  );
+  return `## Now
+
+<p align="center">
+  <a href="${n.banner.link}"><img alt="${escapeAttr(n.banner.alt)}" src="${n.banner.src}" width="${n.banner.width}"></a>
+</p>
+
+<p align="center">
+  ${escapeText(n.line)}
+</p>
+
+<p align="center">
+${badges.join("\n")}
+</p>`;
+}
+
 function modelCard(model, r) {
   const modelUrl = `https://huggingface.co/eschatialabs/${model.repo}`;
   const logo = typeof model.logo === "string"
@@ -383,6 +404,8 @@ export function renderReadme(data, reachTotals = loadReachTotalsSnapshot()) {
     .join("\n\n");
 
   return `${header(r, campaign)}
+
+${nowBlock(r, campaign)}
 
 ## Models
 
