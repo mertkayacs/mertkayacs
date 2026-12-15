@@ -58,7 +58,7 @@ jobs:
           cp profile-summary-card-output/github_dark/3-stats.svg dist/stats-dark.svg
           cp profile-summary-card-output/github_dark/2-most-commit-language.svg dist/languages-dark.svg
 
-      # The stats card counts only this account's repositories. Show the stars of both owners
+      # The stats and 3D cards count only this account's repositories. Show the stars of both owners
       # (mertkayacs and EschatiaLabs) from the shared feed, the figure the README badge reads.
       - name: Total stars from the shared feed
         shell: bash
@@ -69,7 +69,13 @@ jobs:
             sed -i -E "s#(<text x=\"130\" y=\"14\" [^>]*>)[^<]*(</text>)#\1${value}\2#" "$file"
             grep -Eq "<text x=\"130\" y=\"14\" [^>]*>${value}</text>" "$file"
           done
-          echo "Total stars on the stats cards: ${value}"
+          # On the 3D card the star count is the text right after the star icon.
+          star='(d="M8 \.25a\.75\.75 0 01\.673\.418[^"]*"[^>]*></path></g><text [^>]*>)'
+          for file in dist/contrib-light.svg dist/contrib-dark.svg; do
+            sed -i -E "s#${star}[^<]*<title>[^<]*</title>#\1${value}<title>${value}</title>#" "$file"
+            grep -Eq "${star}${value}<title>${value}</title>" "$file"
+          done
+          echo "Total stars on the stats and 3D cards: ${value}"
 
       - name: Publish to the cards branch
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
