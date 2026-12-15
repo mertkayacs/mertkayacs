@@ -275,10 +275,10 @@
     "github": {
       "ok": true,
       "asOf": "2026-12-15",
-      "total": 449,
+      "total": 452,
       "byOwner": {
         "mertkayacs": 74,
-        "EschatiaLabs": 375
+        "EschatiaLabs": 378
       },
       "items": {
         "mertkayacs/.github": {
@@ -426,7 +426,7 @@
           "project": "other"
         },
         "EschatiaLabs/localdive": {
-          "stars": 132,
+          "stars": 135,
           "project": "localdive"
         },
         "EschatiaLabs/scoop-bucket": {
@@ -443,10 +443,10 @@
     "githubReleases": {
       "ok": true,
       "asOf": "2026-12-15",
-      "total": 152,
+      "total": 153,
       "byOwner": {
         "mertkayacs": 140,
-        "EschatiaLabs": 12
+        "EschatiaLabs": 13
       },
       "items": {
         "EschatiaLabs/Deixis": {
@@ -455,7 +455,7 @@
           "project": "deixis"
         },
         "EschatiaLabs/localdive": {
-          "downloads": 12,
+          "downloads": 13,
           "releases": 1,
           "project": "localdive"
         },
@@ -510,9 +510,9 @@
     "ollama": {
       "ok": true,
       "asOf": "2026-12-15",
-      "total": 349,
+      "total": 352,
       "byOwner": {
-        "mertkayacs": 349
+        "mertkayacs": 352
       },
       "items": {
         "mertkayacs/deem-4b": {
@@ -522,9 +522,9 @@
           "project": "jevalt"
         },
         "mertkayacs/deixis-0.8b": {
-          "downloads": 78,
+          "downloads": 79,
           "approximate": false,
-          "displayed": "78",
+          "displayed": "79",
           "project": "deixis"
         },
         "mertkayacs/deixis-0.8b-games": {
@@ -552,9 +552,9 @@
           "project": "jevalt"
         },
         "mertkayacs/tholos-2b": {
-          "downloads": 43,
+          "downloads": 45,
           "approximate": false,
-          "displayed": "43",
+          "displayed": "45",
           "project": "tholos"
         },
         "mertkayacs/wahler-4b": {
@@ -865,20 +865,20 @@
       "available": true
     }
   },
-  "totalDownloads": 76620,
-  "totalStars": 449,
+  "totalDownloads": 76624,
+  "totalStars": 452,
   "projects": {
     "deixis": {
-      "downloads": 21421,
+      "downloads": 21422,
       "stars": 4,
-      "models": 21266,
+      "models": 21267,
       "datasets": 155,
       "programs": 0,
       "byPlatform": {
         "huggingFace": 15811,
         "community": 5170,
         "githubReleases": 0,
-        "ollama": 208,
+        "ollama": 209,
         "dockerHub": 170,
         "modelScope": 59,
         "kaggle": 3,
@@ -886,16 +886,16 @@
       }
     },
     "tholos": {
-      "downloads": 8549,
+      "downloads": 8551,
       "stars": 2,
-      "models": 7627,
+      "models": 7629,
       "datasets": 912,
       "programs": 10,
       "byPlatform": {
         "huggingFace": 6057,
         "community": 2388,
         "githubReleases": 10,
-        "ollama": 43,
+        "ollama": 45,
         "dockerHub": 45,
         "modelScope": 6,
         "lmStudio": 0
@@ -940,13 +940,13 @@
       }
     },
     "localdive": {
-      "downloads": 12,
-      "stars": 132,
+      "downloads": 13,
+      "stars": 135,
       "models": 0,
       "datasets": 0,
-      "programs": 12,
+      "programs": 13,
       "byPlatform": {
-        "githubReleases": 12
+        "githubReleases": 13
       }
     },
     "postkitty": {
@@ -1003,28 +1003,28 @@
   },
   "summary": {
     "asOf": "2026-12-15",
-    "downloads": 76620,
-    "stars": 449,
+    "downloads": 76624,
+    "stars": 452,
     "platforms": 9,
     "byPlatform": {
       "huggingFace": 43716,
       "huggingFaceCommunity": 14405,
       "npm": 17568,
-      "github": 449,
-      "githubReleases": 152,
-      "ollama": 349,
+      "github": 452,
+      "githubReleases": 153,
+      "ollama": 352,
       "dockerHub": 322,
       "modelScope": 95,
       "kaggle": 13
     },
     "models": {
-      "downloads": 52599,
-      "own": 38194,
+      "downloads": 52602,
+      "own": 38197,
       "community": 14405,
       "byPlatform": {
         "huggingFace": 37428,
         "community": 14405,
-        "ollama": 349,
+        "ollama": 352,
         "dockerHub": 322,
         "modelScope": 95,
         "kaggle": 0,
@@ -1039,11 +1039,11 @@
       }
     },
     "programs": {
-      "downloads": 17720,
+      "downloads": 17721,
       "byPlatform": {
         "npm": 17568,
         "pypi": 0,
-        "githubReleases": 152
+        "githubReleases": 153
       }
     }
   }

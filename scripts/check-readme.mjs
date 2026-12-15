@@ -34,9 +34,9 @@ for (const badge of badges) {
 assert.deepEqual(
   badges.slice(-3),
   [
-    '  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="GitHub stars across the mertkayacs and EschatiaLabs repositories" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalStars&label=stars%2C%20mertkayacs%20%2B%20EschatiaLabs&style=flat-square&logo=github&color=8A6D3B"></a>',
-    '  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="Model downloads across Hugging Face, community quantizations, Ollama, Docker Hub, ModelScope, Kaggle and LM Studio" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.summary.models.downloads&label=model%20downloads&style=flat-square&color=8A6D3B"></a>',
-    '  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="Program downloads across npm, PyPI and GitHub releases" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.summary.programs.downloads&label=program%20downloads&style=flat-square&color=8A6D3B"></a>',
+    '  <a href="https://github.com/EschatiaLabs"><img alt="GitHub stars across the mertkayacs and EschatiaLabs repositories" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.totalStars&label=stars%2C%20mertkayacs%20%2B%20EschatiaLabs&style=flat-square&logo=github&color=8A6D3B"></a>',
+    '  <a href="https://huggingface.co/eschatialabs"><img alt="Model downloads across Hugging Face, community quantizations, Ollama, Docker Hub, ModelScope, Kaggle and LM Studio" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.summary.models.downloads&label=model%20downloads&style=flat-square&color=8A6D3B"></a>',
+    '  <a href="https://www.npmjs.com/~mkcsai"><img alt="Program downloads across npm, PyPI and GitHub releases" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.summary.programs.downloads&label=program%20downloads&style=flat-square&color=8A6D3B"></a>',
   ],
   "The combined GitHub stars, model downloads and program downloads badges changed.",
 );
@@ -123,9 +123,15 @@ for (const index of [5, 6, 7]) {
 }
 
 // Projects: the featured localdive card, then two cards per row; each regular card shows the project's logo kit from its own repo.
-const grid = readme.match(/## Projects\n\n<table>\n([\s\S]+?)\n<\/table>\n\n<p align="center"><sub><a href="https:\/\/github\.com\/EschatiaLabs\/reach-totals">([^<]+)<\/a><\/sub><\/p>\n/);
-assert.ok(grid, "The project grid or its linked reach totals line is missing.");
-assert.match(grid[2], /^\d[\d,]* downloads and \d[\d,]* GitHub stars, counting Mert Kaya's and Eschatia Labs' accounts: \d[\d,]* for models \([^()]+\), \d[\d,]* for programs \([^()]+\) and \d[\d,]* for datasets( \([^()]+\))?\. Updated \d{1,2} [A-Z][a-z]+ \d{4}\.$/, "The reach totals line is incomplete.");
+const grid = readme.match(/## Projects\n\n<table>\n([\s\S]+?)\n<\/table>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n## Contribute\n/);
+assert.ok(grid, "The project grid or the platform row under it is missing.");
+// Under the grid: one live badge per platform with downloads or stars, each linked to our page there.
+const platformBadges = grid[2].split("\n").map((line) => line.match(/^  <a href="(https:\/\/[^"]+)"><img alt="[^"]+" src="https:\/\/img\.shields\.io\/badge\/dynamic\/json\?url=https%3A%2F%2Fraw\.githubusercontent\.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals\.json&query=[^&"]+&label=([^&"]+)&suffix=%20(?:downloads|stars)&style=flat-square&color=1E2A38&logo=[^&"]+&logoColor=white"><\/a>$/));
+assert.ok(platformBadges.every(Boolean), "Every platform badge must be a linked, live flat-square badge with a logo that reads the data branch feed.");
+const platformOrder = ["Hugging Face", "community quantizations", "Ollama", "Docker Hub", "ModelScope", "Kaggle", "npm", "GitHub releases", "GitHub"];
+const platformLabels = platformBadges.map((match) => decodeURIComponent(match[2]));
+assert.deepEqual(platformLabels, platformOrder.filter((label) => platformLabels.includes(label)), "The platform badges are out of order or unknown.");
+assert.ok(platformLabels.includes("Hugging Face") && platformLabels.includes("npm") && platformLabels.includes("GitHub"), "The platform row needs at least Hugging Face, npm and GitHub stars.");
 const featuredCard = grid[1].match(/^  <tr>\n    <td colspan="2" valign="top">\n([\s\S]+?)\n    <\/td>\n  <\/tr>/)?.[1];
 assert.ok(featuredCard, "The featured localdive card is missing.");
 assert.ok(featuredCard.includes('<img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="64">'), "The featured localdive logo is missing.");
@@ -138,7 +144,7 @@ for (const link of [
 }
 assert.match(
   featuredCard,
-  /<a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/reach-totals"><img alt="localdive downloads across all platforms"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive on GitHub"/,
+  /<a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/localdive\/releases"><img alt="localdive downloads across all platforms"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive on GitHub"/,
   "The localdive stars badge must come first, followed by its downloads badge and the GitHub badge.",
 );
 assert.equal(featuredCard.match(/style=flat-square/g)?.length, 4, "The featured localdive card needs four flat-square badges.");
@@ -171,7 +177,7 @@ cards.forEach((card, index) => {
     assert.ok(card.includes('<p><a href="https://deixisai.com"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>'), "Deixis: linked title or text changed.");
     assert.match(
       card,
-      /<a href="https:\/\/github\.com\/EschatiaLabs\/Deixis"><img alt="Deixis GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/reach-totals"><img alt="Deixis downloads across all platforms" src="https:\/\/img\.shields\.io\/badge\/dynamic\/json\?/,
+      /<a href="https:\/\/github\.com\/EschatiaLabs\/Deixis"><img alt="Deixis GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/huggingface\.co\/collections\/eschatialabs\/deixis-6b179a00cb06ec3bde1181fc"><img alt="Deixis downloads across all platforms" src="https:\/\/img\.shields\.io\/badge\/dynamic\/json\?/,
       "The Deixis all-platform downloads badge must follow its stars badge.",
     );
     assert.equal(card.match(/style=flat-square/g)?.length, 9, "The Deixis card needs nine flat-square badges.");
@@ -295,9 +301,16 @@ assert.match(
   "The hits.sh views badge must be the last line.",
 );
 
+// Every live figure reads the feed on this repository's data branch; the private totals repository is never named.
+assert.ok(!/reach.?totals/i.test(readme), "The README names or links the private totals repository.");
+assert.ok(
+  [...readme.matchAll(/img\.shields\.io\/badge\/dynamic\/json\?url=([^&"]+)/g)].every((match) => match[1] === "https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json"),
+  "A live badge reads a feed other than the data branch.",
+);
+
 // Writing and image rules: no em or en dashes, no emoji, no photos of Mert.
 assert.ok(!/[–—]/.test(readme), "Em or en dash found.");
 assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u.test(readme), "Emoji found.");
 assert.ok(!/avatars\.githubusercontent\.com|gravatar\.com/i.test(readme), "A profile photo is linked.");
 
-console.log("README contract: generated from profile-data.json; header link row, localdive Now block, reach totals, 7 project cards, closed details, paper line, activity cards and views badge in place; 43 contribution lines (15, 22, 6); order, states, labels, about sentences, logos, links and evidence match.");
+console.log("README contract: generated from profile-data.json; header link row, localdive Now block, platform row, 7 project cards, closed details, paper line, activity cards and views badge in place; 43 contribution lines (15, 22, 6); order, states, labels, about sentences, logos, links and evidence match.");

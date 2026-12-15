@@ -14,12 +14,11 @@ import { pxWidth } from "./skill-geometry.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OWNER = "mertkayacs";
-const REACH_TOTALS_URL = process.env.REACH_TOTALS_URL
-  ?? "https://raw.githubusercontent.com/EschatiaLabs/reach-totals/main/totals.json";
-const REACH_TOTALS_REPO = "https://github.com/EschatiaLabs/reach-totals";
-// Live badges always read the published feed, whatever REACH_TOTALS_URL the build used.
-const REACH_TOTALS_FEED = "https://raw.githubusercontent.com/EschatiaLabs/reach-totals/main/totals.json";
-const reachTotalsPath = join(root, "scripts/reach-totals.json");
+// The totals feed, published on this repository's data branch. Live badges always read it,
+// whatever TOTALS_URL the build used.
+const TOTALS_FEED = "https://raw.githubusercontent.com/mertkayacs/mertkayacs/data/totals.json";
+const TOTALS_URL = process.env.TOTALS_URL ?? TOTALS_FEED;
+const totalsPath = join(root, "scripts/totals.json");
 // Links to these sites (and their subdomains) carry the README UTM tags.
 const OWN_SITES = ["mertkayacs.com", "eschatialabs.com"];
 
@@ -31,7 +30,7 @@ function isPositiveCount(value) {
   return Number.isFinite(value) && value > 0;
 }
 
-function validReachTotals(value) {
+function validTotals(value) {
   const summary = value?.summary;
   const split = summary?.byPlatform;
   return /^\d{4}-\d{2}-\d{2}$/.test(summary?.asOf)
@@ -43,33 +42,34 @@ function validReachTotals(value) {
       .every((platform) => isPositiveCount(split?.[platform]));
 }
 
-function loadReachTotalsSnapshot() {
+function loadTotalsSnapshot() {
   try {
-    const snapshot = JSON.parse(readFileSync(reachTotalsPath, "utf8"));
-    return validReachTotals(snapshot) ? snapshot : null;
+    const snapshot = JSON.parse(readFileSync(totalsPath, "utf8"));
+    return validTotals(snapshot) ? snapshot : null;
   } catch {
     return null;
   }
 }
 
-async function resolveReachTotals() {
-  const snapshot = loadReachTotalsSnapshot();
+async function resolveTotals() {
+  const snapshot = loadTotalsSnapshot();
   try {
-    const response = await fetch(REACH_TOTALS_URL, { signal: AbortSignal.timeout(10_000) });
+    const response = await fetch(TOTALS_URL, { signal: AbortSignal.timeout(10_000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const fetched = await response.json();
-    if (!validReachTotals(fetched)) {
-      console.log("reach totals: using committed snapshot because the fetched feed is invalid");
+    if (!validTotals(fetched)) {
+      console.log("totals: using committed snapshot because the fetched feed is invalid");
       return snapshot;
     }
     if (snapshot && fetched.summary.downloads < snapshot.summary.downloads) {
-      console.log("reach totals: using committed snapshot because fetched downloads are lower");
+      console.log("totals: using committed snapshot because fetched downloads are lower");
       return snapshot;
     }
-    writeFileSync(reachTotalsPath, `${JSON.stringify(fetched, null, 2)}\n`);
+    writeFileSync(totalsPath, `${JSON.stringify(fetched, null, 2)}\n`);
+    console.log("totals: using the published feed");
     return fetched;
   } catch {
-    console.log("reach totals: using committed snapshot because the feed fetch failed");
+    console.log("totals: using committed snapshot because the feed fetch failed");
     return snapshot;
   }
 }
@@ -279,16 +279,17 @@ function modelGrid(r) {
 }
 
 // One card: the project's logo from its own repo (light and dark), one sentence, stars and a
-// live download badge read from the feed, where the project has downloads.
-function projectDownloadsBadge(p, r, reachTotals) {
-  const downloads = reachTotals?.projects?.[p.downloadsProject]?.downloads;
+// live download badge read from the feed and linked to the project's main download page,
+// where the project has downloads.
+function projectDownloadsBadge(p, r, totals) {
+  const downloads = totals?.projects?.[p.downloadsProject]?.downloads;
   if (!Number.isFinite(downloads) || downloads <= 0) return null;
   const query = encodeURIComponent(`$.projects.${p.downloadsProject}.downloads`);
-  const src = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(REACH_TOTALS_FEED)}&query=${query}&label=downloads&style=flat-square&color=${hex(r.colors.accent)}`;
-  return `      ${linkedImage(REACH_TOTALS_REPO, `${p.name} downloads across all platforms`, src)}`;
+  const src = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(TOTALS_FEED)}&query=${query}&label=downloads&style=flat-square&color=${hex(r.colors.accent)}`;
+  return `      ${linkedImage(p.downloadsLink, `${p.name} downloads across all platforms`, src)}`;
 }
 
-function projectCard(p, r, campaign, reachTotals) {
+function projectCard(p, r, campaign, totals) {
   const owner = p.owner ?? OWNER;
   const repoUrl = `https://github.com/${owner}/${p.repo}`;
   const raw = (variant) => `https://raw.githubusercontent.com/${owner}/${p.repo}/${p.branch}/docs/brand/svg/${p.slug}-logo-on-${variant}.svg`;
@@ -296,7 +297,7 @@ function projectCard(p, r, campaign, reachTotals) {
     ? `<img alt="${escapeAttr(p.name)}" src="${p.logo}" width="${p.logoWidth}">`
     : picture(raw("dark"), raw("light"), p.name, p.logoWidth);
   const badges = [`      ${linkedImage(repoUrl, `${p.name} GitHub stars`, starsBadge(`${owner}/${p.repo}`, r.colors.stars))}`];
-  const downloadsBadge = projectDownloadsBadge(p, r, reachTotals);
+  const downloadsBadge = projectDownloadsBadge(p, r, totals);
   if (downloadsBadge) badges.push(downloadsBadge);
   for (const badge of p.badges ?? []) {
     badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent))}`);
@@ -312,13 +313,13 @@ ${badges.join("\n")}
     </td>`;
 }
 
-function featuredProjectCard(p, r, campaign, reachTotals) {
+function featuredProjectCard(p, r, campaign, totals) {
   const badges = [];
   for (const badge of p.badges) {
     const src = badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, r.colors.accent);
     badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, src)}`);
     if (badge.stars) {
-      const downloadsBadge = projectDownloadsBadge(p, r, reachTotals);
+      const downloadsBadge = projectDownloadsBadge(p, r, totals);
       if (downloadsBadge) badges.push(downloadsBadge);
     }
   }
@@ -332,49 +333,30 @@ ${badges.join("\n")}
   </tr>`;
 }
 
-const SOURCE_NAMES = {
-  huggingFace: "Hugging Face",
-  community: "community quantizations",
-  ollama: "Ollama",
-  dockerHub: "Docker Hub",
-  modelScope: "ModelScope",
-  kaggle: "Kaggle",
-  lmStudio: "LM Studio",
-  npm: "npm",
-  pypi: "PyPI",
-  githubReleases: "GitHub releases",
-};
-
-// "N for models (Hugging Face, ... and LM Studio)": names only the sources that counted a download.
-function downloadsPart(number, part, noun) {
-  const names = Object.entries(part.byPlatform ?? {}).filter(([, count]) => count > 0).map(([key]) => SOURCE_NAMES[key] ?? key);
-  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? "");
-  return `${number.format(part.downloads)} for ${noun}${list ? ` (${list})` : ""}`;
+// The downloads and stars behind the header totals: one live badge per platform that has counted
+// any, each linked to our page on that platform. Which badges show is decided from the snapshot.
+function platformRow(r, totals) {
+  const badges = r.platforms
+    .filter((platform) => {
+      const count = platform.query.slice(2).split(".").reduce((value, key) => value?.[key], totals);
+      return Number.isFinite(count) && count > 0;
+    })
+    .map((platform) => {
+      const logo = badgeLogo(platform);
+      const src = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(TOTALS_FEED)}&query=${encodeURIComponent(platform.query)}&label=${encodeURIComponent(platform.label)}&suffix=${encodeURIComponent(platform.suffix)}&style=flat-square&color=${hex(r.colors.accent)}${logo ? `&logo=${logo}&logoColor=white` : ""}`;
+      return `  ${linkedImage(platform.link, platform.alt, src)}`;
+    });
+  return badges.length ? `<p align="center">\n${badges.join("\n")}\n</p>` : "";
 }
 
-function formatReachTotals(reachTotals) {
-  if (!validReachTotals(reachTotals)) return "";
-  const number = new Intl.NumberFormat("en-US");
-  const date = new Date(`${reachTotals.summary.asOf}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-  const { models, programs, datasets } = reachTotals.summary;
-  if (![models, programs, datasets].every((part) => Number.isFinite(part?.downloads))) return "";
-  const text = `${number.format(reachTotals.summary.downloads)} downloads and ${number.format(reachTotals.summary.stars)} GitHub stars, counting Mert Kaya's and Eschatia Labs' accounts: ${downloadsPart(number, models, "models")}, ${downloadsPart(number, programs, "programs")} and ${downloadsPart(number, datasets, "datasets")}. Updated ${date}.`;
-  return `<p align="center"><sub><a href="${REACH_TOTALS_REPO}">${escapeText(text)}</a></sub></p>`;
-}
-
-function projectGrid(r, campaign, reachTotals) {
-  const rows = [featuredProjectCard(r.projects.featured, r, campaign, reachTotals)];
+function projectGrid(r, campaign, totals) {
+  const rows = [featuredProjectCard(r.projects.featured, r, campaign, totals)];
   for (let i = 0; i < r.projects.items.length; i += 2) {
-    const cards = r.projects.items.slice(i, i + 2).map((p) => projectCard(p, r, campaign, reachTotals));
+    const cards = r.projects.items.slice(i, i + 2).map((p) => projectCard(p, r, campaign, totals));
     rows.push(`  <tr>\n${cards.join("\n")}\n  </tr>`);
   }
-  const totals = formatReachTotals(reachTotals);
-  return `<table>\n${rows.join("\n")}\n</table>${totals ? `\n\n${totals}` : ""}`;
+  const platforms = platformRow(r, totals);
+  return `<table>\n${rows.join("\n")}\n</table>${platforms ? `\n\n${platforms}` : ""}`;
 }
 
 function details(summary, body) {
@@ -411,7 +393,7 @@ function viewsBadge(r, campaign) {
   return `[![views](https://hits.sh/github.com/${OWNER}.svg?${query})](${withUtm(r.views.link, campaign, "views-badge")})`;
 }
 
-export function renderReadme(data, reachTotals = loadReachTotalsSnapshot()) {
+export function renderReadme(data, totals = loadTotalsSnapshot()) {
   const r = data.readme;
   const campaign = `${r.repo}-repo`;
   const career = r.career.map((c) => `- ${c.text}`).join("\n");
@@ -432,7 +414,7 @@ ${modelGrid(r)}
 
 ## Projects
 
-${projectGrid(r, campaign, reachTotals)}
+${projectGrid(r, campaign, totals)}
 
 ## Contribute
 
@@ -461,7 +443,7 @@ ${viewsBadge(r, campaign)}
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const reachTotals = await resolveReachTotals();
-  writeFileSync(join(root, "README.md"), renderReadme(loadData(), reachTotals));
+  const totals = await resolveTotals();
+  writeFileSync(join(root, "README.md"), renderReadme(loadData(), totals));
   console.log("wrote README.md");
 }

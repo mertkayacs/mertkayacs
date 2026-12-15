@@ -51,19 +51,19 @@
         "link": "https://www.npmjs.com/~mkcsai"
       },
       {
-        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalStars&label=stars%2C%20mertkayacs%20%2B%20EschatiaLabs&style=flat-square&logo=github&color=8A6D3B",
+        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.totalStars&label=stars%2C%20mertkayacs%20%2B%20EschatiaLabs&style=flat-square&logo=github&color=8A6D3B",
         "alt": "GitHub stars across the mertkayacs and EschatiaLabs repositories",
-        "link": "https://github.com/EschatiaLabs/reach-totals"
+        "link": "https://github.com/EschatiaLabs"
       },
       {
-        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.summary.models.downloads&label=model%20downloads&style=flat-square&color=8A6D3B",
+        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.summary.models.downloads&label=model%20downloads&style=flat-square&color=8A6D3B",
         "alt": "Model downloads across Hugging Face, community quantizations, Ollama, Docker Hub, ModelScope, Kaggle and LM Studio",
-        "link": "https://github.com/EschatiaLabs/reach-totals"
+        "link": "https://huggingface.co/eschatialabs"
       },
       {
-        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.summary.programs.downloads&label=program%20downloads&style=flat-square&color=8A6D3B",
+        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.summary.programs.downloads&label=program%20downloads&style=flat-square&color=8A6D3B",
         "alt": "Program downloads across npm, PyPI and GitHub releases",
-        "link": "https://github.com/EschatiaLabs/reach-totals"
+        "link": "https://www.npmjs.com/~mkcsai"
       }
     ],
     "links": [
@@ -261,6 +261,7 @@
       "featured": {
         "name": "localdive",
         "downloadsProject": "localdive",
+        "downloadsLink": "https://github.com/EschatiaLabs/localdive/releases",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg",
         "logoWidth": 64,
         "link": "https://localdive.mertkayacs.com/",
@@ -298,6 +299,7 @@
           "logoWidth": 64,
           "link": "https://deixisai.com",
           "downloadsProject": "deixis",
+          "downloadsLink": "https://huggingface.co/collections/eschatialabs/deixis-6b179a00cb06ec3bde1181fc",
           "text": [
             "Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or \"not found\", in six languages."
           ],
@@ -350,6 +352,7 @@
         {
           "name": "ReevesAgents",
           "downloadsProject": "reevesagents",
+          "downloadsLink": "https://www.npmjs.com/package/reevesagents",
           "owner": "EschatiaLabs",
           "repo": "reevesagents",
           "branch": "master",
@@ -370,6 +373,7 @@
         {
           "name": "JevAlt",
           "downloadsProject": "jevalt",
+          "downloadsLink": "https://huggingface.co/collections/mertkayacs/jevalt-decision-models",
           "repo": "jevalt",
           "branch": "main",
           "slug": "jevalt",
@@ -431,6 +435,7 @@
         {
           "name": "xdfdet",
           "downloadsProject": "xdfdet",
+          "downloadsLink": "https://huggingface.co/eschatialabs/xdfdet",
           "repo": "xdfdet",
           "branch": "main",
           "slug": "xdfdet",
@@ -456,6 +461,7 @@
         {
           "name": "Tholos",
           "downloadsProject": "tholos",
+          "downloadsLink": "https://huggingface.co/eschatialabs/Tholos-2B",
           "repo": "tholos",
           "branch": "main",
           "slug": "tholos",
@@ -505,6 +511,7 @@
         {
           "name": "Ultra Mod",
           "downloadsProject": "ultramod",
+          "downloadsLink": "https://www.npmjs.com/package/ultramod",
           "repo": "ultramod",
           "branch": "main",
           "slug": "ultramod",
@@ -533,6 +540,80 @@
         }
       ]
     },
+    "platforms": [
+      {
+        "label": "Hugging Face",
+        "suffix": " downloads",
+        "query": "$.summary.byPlatform.huggingFace",
+        "logo": "huggingface",
+        "alt": "Downloads on Hugging Face",
+        "link": "https://huggingface.co/eschatialabs"
+      },
+      {
+        "label": "community quantizations",
+        "suffix": " downloads",
+        "query": "$.summary.byPlatform.huggingFaceCommunity",
+        "logo": "huggingface",
+        "alt": "Downloads of community quantizations of our models on Hugging Face",
+        "link": "https://huggingface.co/models?other=base_model:quantized:eschatialabs/Deixis-4B"
+      },
+      {
+        "label": "Ollama",
+        "suffix": " downloads",
+        "query": "$.summary.byPlatform.ollama",
+        "logo": "ollama",
+        "alt": "Downloads on Ollama",
+        "link": "https://ollama.com/mertkayacs"
+      },
+      {
+        "label": "Docker Hub",
+        "suffix": " downloads",
+        "query": "$.summary.byPlatform.dockerHub",
+        "logo": "docker",
+        "alt": "Downloads on Docker Hub",
+        "link": "https://hub.docker.com/u/mertkayacs"
+      },
+      {
+        "label": "ModelScope",
+        "suffix": " downloads",
+        "query": "$.summary.byPlatform.modelScope",
+        "lobeIcon": "modelscope",
+        "alt": "Downloads on ModelScope",
+        "link": "https://www.modelscope.ai/profile/mertkayaai"
+      },
+      {
+        "label": "Kaggle",
+        "suffix": " downloads",
+        "query": "$.summary.byPlatform.kaggle",
+        "kaggleIcon": true,
+        "alt": "Downloads on Kaggle",
+        "link": "https://www.kaggle.com/mertilovski"
+      },
+      {
+        "label": "npm",
+        "suffix": " downloads",
+        "query": "$.summary.byPlatform.npm",
+        "logo": "npm",
+        "alt": "Downloads on npm",
+        "link": "https://www.npmjs.com/~mkcsai"
+      },
+      {
+        "label": "GitHub releases",
+        "suffix": " downloads",
+        "query": "$.summary.byPlatform.githubReleases",
+        "logo": "github",
+        "alt": "Downloads of GitHub release assets, which Homebrew and Scoop install",
+        "link": "https://github.com/EschatiaLabs/localdive/releases"
+      },
+      {
+        "label": "GitHub",
+        "suffix": " stars",
+        "query": "$.totalStars",
+        "logo": "github",
+        "alt": "GitHub stars across the mertkayacs and EschatiaLabs repositories",
+        "link": "https://github.com/mertkayacs?tab=repositories"
+      }
+    ],
     "contribute": "Issues and pull requests are welcome in all of these projects. To find a place to start, search for [good first issues](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue&type=issues) or [help wanted](https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22help+wanted%22+state%3Aopen+is%3Aissue&type=issues) across my repositories. Each repository has a CONTRIBUTING.md with the setup and the checks a pull request has to pass. Also from me: [postkitty](https://github.com/mertkayacs/postkitty), a Hermes Agent plugin that prepares one draft, photo or video for eight platforms.",
     "career": [
       {
