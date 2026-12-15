@@ -63,7 +63,7 @@ jobs:
       - name: Total stars from the shared feed
         shell: bash
         run: |
-          stars=$(curl -fsSL https://raw.githubusercontent.com/EschatiaLabs/reach-totals/main/totals.json | jq -er '.totalStars | select(type == "number" and . > 0)')
+          stars=$(curl -fsSL https://raw.githubusercontent.com/mertkayacs/mertkayacs/data/totals.json | jq -er '.totalStars | select(type == "number" and . > 0)')
           value=$(node -e 'console.log(new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(Number(process.argv[1])).toLowerCase())' "$stars")
           for file in dist/stats-light.svg dist/stats-dark.svg; do
             sed -i -E "s#(<text x=\"130\" y=\"14\" [^>]*>)[^<]*(</text>)#\1${value}\2#" "$file"
