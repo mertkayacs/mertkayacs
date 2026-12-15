@@ -18,11 +18,11 @@ assert.ok([1, 2].includes(tagline.match(/[.!?](?= |$)/g)?.length), "The tagline 
 assert.match(role, /Enocta/, "The subtitle must name the role at Enocta.");
 assert.equal(lab, "Founder of Eschatia Labs, an independent, non-profit, international open-source AI research lab based in Türkiye.", "The subtitle must describe Eschatia Labs in its fixed words.");
 
-// Now: the localdive launch block under the header, banner first, then the Skydive line and its two links.
+// Now: the localdive launch block under the header, banner first, then the product lines and its two links.
 const now = readme.match(
-  /## Now\n\n<p align="center">\n  <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="[^"]+" src="[^"]+" width="\d+"><\/a>\n<\/p>\n\n<p align="center">\n  Open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux\.\n<\/p>\n\n<p align="center">\n  <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive source on GitHub" src="https:\/\/img\.shields\.io\/badge\/Source-1E2A38\?style=flat-square&logo=github&logoColor=white"><\/a>\n  <a href="https:\/\/localdive\.mertkayacs\.com\/\?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-now-site-badge"><img alt="localdive website" src="https:\/\/img\.shields\.io\/badge\/Website-1E2A38\?style=flat-square"><\/a>\n<\/p>\n\n## Models\n/,
+  /## Now\n\n<p align="center">\n  <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="[^"]+" src="[^"]+" width="\d+"><\/a>\n<\/p>\n\n<p align="center">\n  Open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux\.\n<\/p>\n\n<p align="center">\n  Start it once\. It stays running in the background and keeps listening, like Skydive\. Mute it any time\. A tray or menu bar icon opens the bar, and localdive can start at login\.\n<\/p>\n\n<p align="center">\n  <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive source on GitHub" src="https:\/\/img\.shields\.io\/badge\/Source-1E2A38\?style=flat-square&logo=github&logoColor=white"><\/a>\n  <a href="https:\/\/localdive\.mertkayacs\.com\/\?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-now-site-badge"><img alt="localdive website" src="https:\/\/img\.shields\.io\/badge\/Website-1E2A38\?style=flat-square"><\/a>\n<\/p>\n\n## Models\n/,
 );
-assert.ok(now, "The Now block (localdive banner, the Skydive line, source and site links) is missing or changed.");
+assert.ok(now, "The Now block (localdive banner, product lines, source and site links) is missing or changed.");
 assert.equal(now?.[0].match(/style=flat-square/g)?.length, 2, "The Now block needs two flat-square badges.");
 
 

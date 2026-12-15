@@ -41,11 +41,15 @@
 ## Now
 
 <p align="center">
-  <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive: talk to your computer" src="https://localdive.mertkayacs.com/og/en-home.png" width="720"></a>
+  <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive: talk to your computer" src="https://raw.githubusercontent.com/EschatiaLabs/localdive/main/docs/brand/png/localdive-banner.png" width="720"></a>
 </p>
 
 <p align="center">
   Open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux.
+</p>
+
+<p align="center">
+  Start it once. It stays running in the background and keeps listening, like Skydive. Mute it any time. A tray or menu bar icon opens the bar, and localdive can start at login.
 </p>
 
 <p align="center">

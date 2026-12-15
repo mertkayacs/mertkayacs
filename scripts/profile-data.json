@@ -147,12 +147,13 @@
     ],
     "now": {
       "banner": {
-        "src": "https://localdive.mertkayacs.com/og/en-home.png",
+        "src": "https://raw.githubusercontent.com/EschatiaLabs/localdive/main/docs/brand/png/localdive-banner.png",
         "alt": "localdive: talk to your computer",
         "width": 720,
         "link": "https://github.com/EschatiaLabs/localdive"
       },
       "line": "Open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux.",
+      "running": "Start it once. It stays running in the background and keeps listening, like Skydive. Mute it any time. A tray or menu bar icon opens the bar, and localdive can start at login.",
       "badges": [
         {
           "label": "Source",

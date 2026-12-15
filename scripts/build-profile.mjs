@@ -219,7 +219,7 @@ ${links.join("\n")}
 </p>`;
 }
 
-// The launch block under the header: banner, one line, source and site badges.
+// The launch block under the header: banner, product lines, source and site badges.
 function nowBlock(r, campaign) {
   const n = r.now;
   const badges = n.badges.map((badge) =>
@@ -233,6 +233,10 @@ function nowBlock(r, campaign) {
 
 <p align="center">
   ${escapeText(n.line)}
+</p>
+
+<p align="center">
+  ${escapeText(n.running)}
 </p>
 
 <p align="center">
