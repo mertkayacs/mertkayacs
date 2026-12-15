@@ -17,6 +17,8 @@ const OWNER = "mertkayacs";
 const REACH_TOTALS_URL = process.env.REACH_TOTALS_URL
   ?? "https://raw.githubusercontent.com/EschatiaLabs/reach-totals/main/totals.json";
 const REACH_TOTALS_REPO = "https://github.com/EschatiaLabs/reach-totals";
+// Live badges always read the published feed, whatever REACH_TOTALS_URL the build used.
+const REACH_TOTALS_FEED = "https://raw.githubusercontent.com/EschatiaLabs/reach-totals/main/totals.json";
 const reachTotalsPath = join(root, "scripts/reach-totals.json");
 // Links to these sites (and their subdomains) carry the README UTM tags.
 const OWN_SITES = ["mertkayacs.com", "eschatialabs.com"];
@@ -277,13 +279,13 @@ function modelGrid(r) {
 }
 
 // One card: the project's logo from its own repo (light and dark), one sentence, stars and a
-// sourced download figure where there is one.
+// live download badge read from the feed, where the project has downloads.
 function projectDownloadsBadge(p, r, reachTotals) {
   const downloads = reachTotals?.projects?.[p.downloadsProject]?.downloads;
   if (!Number.isFinite(downloads) || downloads <= 0) return null;
-  const formatted = downloads.toLocaleString("en-US");
-  const badge = { label: "downloads", message: `${formatted} across all platforms` };
-  return `      ${linkedImage(REACH_TOTALS_REPO, `${formatted} downloads across all platforms`, staticBadge(badge, r.colors.accent))}`;
+  const query = encodeURIComponent(`$.projects.${p.downloadsProject}.downloads`);
+  const src = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(REACH_TOTALS_FEED)}&query=${query}&label=downloads&style=flat-square&color=${hex(r.colors.accent)}`;
+  return `      ${linkedImage(REACH_TOTALS_REPO, `${p.name} downloads across all platforms`, src)}`;
 }
 
 function projectCard(p, r, campaign, reachTotals) {
@@ -330,6 +332,26 @@ ${badges.join("\n")}
   </tr>`;
 }
 
+const SOURCE_NAMES = {
+  huggingFace: "Hugging Face",
+  community: "community quantizations",
+  ollama: "Ollama",
+  dockerHub: "Docker Hub",
+  modelScope: "ModelScope",
+  kaggle: "Kaggle",
+  lmStudio: "LM Studio",
+  npm: "npm",
+  pypi: "PyPI",
+  githubReleases: "GitHub releases",
+};
+
+// "N for models (Hugging Face, ... and LM Studio)": names only the sources that counted a download.
+function downloadsPart(number, part, noun) {
+  const names = Object.entries(part.byPlatform ?? {}).filter(([, count]) => count > 0).map(([key]) => SOURCE_NAMES[key] ?? key);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? "");
+  return `${number.format(part.downloads)} for ${noun}${list ? ` (${list})` : ""}`;
+}
+
 function formatReachTotals(reachTotals) {
   if (!validReachTotals(reachTotals)) return "";
   const number = new Intl.NumberFormat("en-US");
@@ -339,16 +361,9 @@ function formatReachTotals(reachTotals) {
     year: "numeric",
     timeZone: "UTC",
   });
-  const split = reachTotals.summary.byPlatform;
-  const platforms = [
-    `Hugging Face (${number.format(split.huggingFace)})`,
-    `npm (${number.format(split.npm)})`,
-    `Ollama (${number.format(split.ollama)})`,
-    `Docker Hub (${number.format(split.dockerHub)})`,
-    `ModelScope (${number.format(split.modelScope)})`,
-    `Kaggle (${number.format(split.kaggle)})`,
-  ];
-  const text = `${number.format(reachTotals.summary.downloads)} downloads and ${number.format(reachTotals.summary.stars)} GitHub stars across ${platforms.slice(0, -1).join(", ")} and ${platforms.at(-1)}, counting Mert Kaya's and Eschatia Labs' accounts. Updated ${date}.`;
+  const { models, programs, datasets } = reachTotals.summary;
+  if (![models, programs, datasets].every((part) => Number.isFinite(part?.downloads))) return "";
+  const text = `${number.format(reachTotals.summary.downloads)} downloads and ${number.format(reachTotals.summary.stars)} GitHub stars, counting Mert Kaya's and Eschatia Labs' accounts: ${downloadsPart(number, models, "models")}, ${downloadsPart(number, programs, "programs")} and ${downloadsPart(number, datasets, "datasets")}. Updated ${date}.`;
   return `<p align="center"><sub><a href="${REACH_TOTALS_REPO}">${escapeText(text)}</a></sub></p>`;
 }
 

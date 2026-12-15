@@ -56,8 +56,13 @@
         "link": "https://github.com/EschatiaLabs/reach-totals"
       },
       {
-        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalDownloads&label=downloads%2C%20all%20platforms&style=flat-square&color=8A6D3B",
-        "alt": "Downloads across Hugging Face, npm, Ollama, Docker Hub, ModelScope and Kaggle",
+        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.summary.models.downloads&label=model%20downloads&style=flat-square&color=8A6D3B",
+        "alt": "Model downloads across Hugging Face, community quantizations, Ollama, Docker Hub, ModelScope, Kaggle and LM Studio",
+        "link": "https://github.com/EschatiaLabs/reach-totals"
+      },
+      {
+        "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.summary.programs.downloads&label=program%20downloads&style=flat-square&color=8A6D3B",
+        "alt": "Program downloads across npm, PyPI and GitHub releases",
         "link": "https://github.com/EschatiaLabs/reach-totals"
       }
     ],
@@ -255,6 +260,7 @@
     "projects": {
       "featured": {
         "name": "localdive",
+        "downloadsProject": "localdive",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg",
         "logoWidth": 64,
         "link": "https://localdive.mertkayacs.com/",
@@ -344,6 +350,7 @@
         {
           "name": "ReevesAgents",
           "downloadsProject": "reevesagents",
+          "owner": "EschatiaLabs",
           "repo": "reevesagents",
           "branch": "master",
           "slug": "reevesagents",

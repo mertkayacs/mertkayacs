@@ -27,17 +27,18 @@ assert.equal(now?.[0].match(/style=flat-square/g)?.length, 2, "The Now block nee
 
 
 const badges = badgeRow.split("\n");
-assert.ok(badges.length >= 4 && badges.length <= 7, "The badge row needs 4 to 7 badges.");
+assert.ok(badges.length >= 4 && badges.length <= 8, "The badge row needs 4 to 8 badges.");
 for (const badge of badges) {
   assert.match(badge, /^  <a href="https:\/\/[^"]+"><img alt="[^"]+" src="https:\/\/img\.shields\.io\/[^"]*style=flat-square[^"]*"><\/a>$/, `Badge is not a linked flat-square Shields badge: ${badge}`);
 }
 assert.deepEqual(
-  badges.slice(-2),
+  badges.slice(-3),
   [
     '  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="GitHub stars across the mertkayacs and EschatiaLabs repositories" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalStars&label=stars%2C%20mertkayacs%20%2B%20EschatiaLabs&style=flat-square&logo=github&color=8A6D3B"></a>',
-    '  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="Downloads across Hugging Face, npm, Ollama, Docker Hub, ModelScope and Kaggle" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.totalDownloads&label=downloads%2C%20all%20platforms&style=flat-square&color=8A6D3B"></a>',
+    '  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="Model downloads across Hugging Face, community quantizations, Ollama, Docker Hub, ModelScope, Kaggle and LM Studio" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.summary.models.downloads&label=model%20downloads&style=flat-square&color=8A6D3B"></a>',
+    '  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="Program downloads across npm, PyPI and GitHub releases" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.summary.programs.downloads&label=program%20downloads&style=flat-square&color=8A6D3B"></a>',
   ],
-  "The combined GitHub stars and all-platform downloads badges changed.",
+  "The combined GitHub stars, model downloads and program downloads badges changed.",
 );
 const links = [...linkRow.matchAll(/^  <a href="([^"]+)"><img alt="([^"]+)" src="https:\/\/img\.shields\.io\/badge\/[^"]*\?style=for-the-badge&logo=([^&]+)&logoColor=white"><\/a>$/gm)];
 assert.deepEqual(
@@ -124,7 +125,7 @@ for (const index of [5, 6, 7]) {
 // Projects: the featured localdive card, then two cards per row; each regular card shows the project's logo kit from its own repo.
 const grid = readme.match(/## Projects\n\n<table>\n([\s\S]+?)\n<\/table>\n\n<p align="center"><sub><a href="https:\/\/github\.com\/EschatiaLabs\/reach-totals">([^<]+)<\/a><\/sub><\/p>\n/);
 assert.ok(grid, "The project grid or its linked reach totals line is missing.");
-assert.match(grid[2], /^\d[\d,]* downloads and \d[\d,]* GitHub stars across Hugging Face \([\d,]+\), npm \([\d,]+\), Ollama \([\d,]+\), Docker Hub \([\d,]+\), ModelScope \([\d,]+\) and Kaggle \([\d,]+\), counting Mert Kaya's and Eschatia Labs' accounts\. Updated \d{1,2} [A-Z][a-z]+ \d{4}\.$/, "The reach totals line is incomplete.");
+assert.match(grid[2], /^\d[\d,]* downloads and \d[\d,]* GitHub stars, counting Mert Kaya's and Eschatia Labs' accounts: \d[\d,]* for models \([^()]+\), \d[\d,]* for programs \([^()]+\) and \d[\d,]* for datasets( \([^()]+\))?\. Updated \d{1,2} [A-Z][a-z]+ \d{4}\.$/, "The reach totals line is incomplete.");
 const featuredCard = grid[1].match(/^  <tr>\n    <td colspan="2" valign="top">\n([\s\S]+?)\n    <\/td>\n  <\/tr>/)?.[1];
 assert.ok(featuredCard, "The featured localdive card is missing.");
 assert.ok(featuredCard.includes('<img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="64">'), "The featured localdive logo is missing.");
@@ -137,16 +138,16 @@ for (const link of [
 }
 assert.match(
   featuredCard,
-  /<a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive on GitHub"/,
-  "The localdive stars badge must come first, followed by the GitHub badge.",
+  /<a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/reach-totals"><img alt="localdive downloads across all platforms"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive on GitHub"/,
+  "The localdive stars badge must come first, followed by its downloads badge and the GitHub badge.",
 );
-assert.equal(featuredCard.match(/style=flat-square/g)?.length, 3, "The featured localdive card needs three flat-square badges.");
+assert.equal(featuredCard.match(/style=flat-square/g)?.length, 4, "The featured localdive card needs four flat-square badges.");
 assert.equal(featuredCard.match(/-1E2A38\?style=flat-square/g)?.length, 2, "Every featured localdive platform and site badge must use navy.");
-assert.ok(!featuredCard.includes("reach-totals"), "The featured localdive card has no downloads badge yet.");
+assert.ok(featuredCard.includes("&query=%24.projects.localdive.downloads&label=downloads&style=flat-square&color=1E2A38"), "The featured localdive card needs its live downloads badge.");
 const cards = [...grid[1].matchAll(/    <td width="50%" valign="top">\n([\s\S]+?)\n    <\/td>/g)].map((match) => match[1]);
 const projects = [
   ["Deixis", "EschatiaLabs", "main", "deixis"],
-  ["reevesagents", "mertkayacs", "master", "reevesagents"],
+  ["reevesagents", "EschatiaLabs", "master", "reevesagents"],
   ["jevalt", "mertkayacs", "main", "jevalt"],
   ["xdfdet", "mertkayacs", "main", "xdfdet"],
   ["tholos", "mertkayacs", "main", "tholos"],
@@ -165,16 +166,16 @@ const projectLinks = [
 ];
 cards.forEach((card, index) => {
   const [name, owner, branch, slug] = projects[index];
-  if (owner === "EschatiaLabs") {
+  if (name === "Deixis") {
     assert.ok(card.includes('<a href="https://deixisai.com"><img alt="Deixis" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/deixis-logo.svg" width="64"></a>'), "Deixis: logo missing.");
     assert.ok(card.includes('<p><a href="https://deixisai.com"><b>Deixis</b></a>: Deixis-0.8B and Deixis-4B read a screenshot and answer with a click, a box, a drag or "not found", in six languages.</p>'), "Deixis: linked title or text changed.");
     assert.match(
       card,
-      /<a href="https:\/\/github\.com\/EschatiaLabs\/Deixis"><img alt="Deixis GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/reach-totals"><img alt="[\d,]+ downloads across all platforms"/,
+      /<a href="https:\/\/github\.com\/EschatiaLabs\/Deixis"><img alt="Deixis GitHub stars"[^\n]+<\/a>\n      <a href="https:\/\/github\.com\/EschatiaLabs\/reach-totals"><img alt="Deixis downloads across all platforms" src="https:\/\/img\.shields\.io\/badge\/dynamic\/json\?/,
       "The Deixis all-platform downloads badge must follow its stars badge.",
     );
     assert.equal(card.match(/style=flat-square/g)?.length, 9, "The Deixis card needs nine flat-square badges.");
-    assert.equal(card.match(/-1E2A38\?style=flat-square/g)?.length, 8, "Every Deixis platform and downloads badge must use navy.");
+    assert.equal(card.match(/-1E2A38\?style=flat-square/g)?.length, 7, "Every Deixis platform badge must use navy.");
   } else {
     const logo = `https://raw.githubusercontent.com/${owner}/${name}/${branch}/docs/brand/svg/${slug}-logo-on-`;
     assert.ok(card.includes(`<source media="(prefers-color-scheme: dark)" srcset="${logo}dark.svg">`), `${name}: dark logo missing.`);
@@ -188,7 +189,7 @@ cards.forEach((card, index) => {
     assert.ok(card.includes(`href="${link}"`), `${name}: project link missing: ${link}`);
   }
   if (index < 6) {
-    assert.match(card, /href="https:\/\/github\.com\/EschatiaLabs\/reach-totals"><img alt="[\d,]+ downloads across all platforms"/, `${name}: all-platform downloads badge missing.`);
+    assert.ok(card.includes(`&query=%24.projects.${slug}.downloads&label=downloads&style=flat-square&color=1E2A38`), `${name}: live all-platform downloads badge missing.`);
   }
 });
 assert.match(cards[2], /Emberwick/, "The JevAlt card must say that Emberwick runs on it.");
