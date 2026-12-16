@@ -263,10 +263,18 @@ function modelCard(model, r) {
   const badges = platforms.map((platform) =>
     `      ${linkedImage(platform.link, `${model.name} on ${platform.label}`, staticBadge(platform, r.colors.accent))}`,
   );
+  return {
+    logo: `<a href="${repoUrl}">${logo}</a>`,
+    body: `<p><a href="${repoUrl}"><b>${escapeText(model.name)}</b></a>: ${escapeText(model.text)}</p>
+${badges.join("\n")}`,
+  };
+}
+
+function modelCardHtml(model, r) {
+  const card = modelCard(model, r);
   return `    <td width="50%" valign="top">
-      <a href="${repoUrl}">${logo}</a>
-      <p><a href="${repoUrl}"><b>${escapeText(model.name)}</b></a>: ${escapeText(model.text)}</p>
-${badges.join("\n")}
+      ${card.logo}
+      ${card.body}
     </td>`;
 }
 
@@ -303,11 +311,78 @@ function projectCard(p, r, campaign, totals) {
   for (const badge of p.badges ?? []) {
     badges.push(`      ${linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent))}`);
   }
+  return {
+    logo: `<a href="${repoUrl}">${logo}</a>`,
+    body: `<p><a href="${repoUrl}"><b>${escapeText(p.name)}</b></a>: ${inlineHtml(p.text, campaign)}</p>
+${badges.join("\n")}`,
+  };
+}
+
+function projectCardHtml(p, r, campaign, totals) {
+  const card = projectCard(p, r, campaign, totals);
   return `    <td width="50%" valign="top">
-      <a href="${repoUrl}">${logo}</a>
-      <p><a href="${repoUrl}"><b>${escapeText(p.name)}</b></a>: ${inlineHtml(p.text, campaign)}</p>
-${badges.join("\n")}
+      ${card.logo}
+      ${card.body}
     </td>`;
+}
+
+// Models and projects share one section. A project that publishes models (Deixis, JevAlt, Tholos)
+// gets one full-width card: the project on the left, its models on the right.
+const MODEL_FAMILIES = { Deixis: "Deixis-", JevAlt: "Deem-4B|Karar-4B|Wähler-4B", Tholos: "Tholos-2B" };
+
+function familyModels(projectName, r) {
+  const pattern = MODEL_FAMILIES[projectName];
+  return pattern ? r.models.filter((m) => new RegExp(`^(${pattern})`).test(m.name)) : [];
+}
+
+function familyCard(p, models, r, campaign, totals) {
+  const project = projectCard(p, r, campaign, totals);
+  const lines = models.map((m) => `      ${modelCard(m, r).body.replace(/\n/g, "\n      ")}`);
+  return `  <tr>
+    <td width="50%" valign="top">
+      ${project.logo}
+      ${project.body}
+    </td>
+    <td width="50%" valign="top">
+${lines.join("\n")}
+    </td>
+  </tr>`;
+}
+
+// A project left alone in its row spans the full width, so the grid has no empty half.
+function pairedRow(list, r, campaign, totals) {
+  const cells = list.map((q) => projectCardHtml(q, r, campaign, totals));
+  if (list.length === 1) cells[0] = cells[0].replace('<td width="50%"', '<td colspan="2"');
+  return ["  <tr>", ...cells, "  </tr>"].join(String.fromCharCode(10));
+}
+
+function catalogGrid(r, campaign, totals) {
+  const rows = [featuredProjectCard(r.projects.featured, r, campaign, totals)];
+  const paired = [];
+  for (const p of r.projects.items) {
+    const models = familyModels(p.name, r);
+    if (models.length) {
+      if (paired.length) {
+        rows.push(pairedRow(paired, r, campaign, totals));
+        paired.length = 0;
+      }
+      rows.push(familyCard(p, models, r, campaign, totals));
+    } else {
+      paired.push(p);
+      if (paired.length === 2) {
+        rows.push(pairedRow(paired, r, campaign, totals));
+        paired.length = 0;
+      }
+    }
+  }
+  rows.push(pairedRow(paired, r, campaign, totals));
+  const grouped = new Set(r.projects.items.flatMap((p) => familyModels(p.name, r).map((m) => m.name)));
+  const ungrouped = r.models.filter((m) => !grouped.has(m.name));
+  for (let i = 0; i < ungrouped.length; i += 2) {
+    rows.push(`  <tr>\n${ungrouped.slice(i, i + 2).map((m) => modelCardHtml(m, r)).join("\n")}\n  </tr>`);
+  }
+  const platforms = platformRow(r, totals);
+  return `<table>\n${rows.join("\n")}\n</table>${platforms ? `\n\n${platforms}` : ""}`;
 }
 
 function featuredProjectCard(p, r, campaign, totals) {
@@ -407,15 +482,13 @@ export function renderReadme(data, totals = loadTotalsSnapshot()) {
 
   return `${header(r, campaign)}
 
+> Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Mert%20Kaya%20open%20source)**. We also accept GPU sponsorships.
+
 ${nowBlock(r, campaign)}
 
-## Models
+## Models and projects
 
-${modelGrid(r)}
-
-## Projects
-
-${projectGrid(r, campaign, totals)}
+${catalogGrid(r, campaign, totals)}
 
 ## Contribute
 
@@ -438,6 +511,10 @@ ${inlineMarkdown(r.openSource.more, campaign)}
 ## Activity
 
 ${details(r.activity.summary, activity(r.activity))}
+
+---
+
+<sub>Like this project? [Become a sponsor](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20Mert%20Kaya%20open%20source) and see your company or product here.</sub>
 
 ${viewsBadge(r, campaign)}
 `;
