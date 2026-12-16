@@ -326,63 +326,95 @@ function projectCardHtml(p, r, campaign, totals) {
     </td>`;
 }
 
-// Models and projects share one section. A project that publishes models (Deixis, JevAlt, Tholos)
-// gets one full-width card: the project on the left, its models on the right.
-const MODEL_FAMILIES = { Deixis: "Deixis-", JevAlt: "Deem-4B|Karar-4B|Wähler-4B", Tholos: "Tholos-2B" };
-
-function familyModels(projectName, r) {
-  const pattern = MODEL_FAMILIES[projectName];
-  return pattern ? r.models.filter((m) => new RegExp(`^(${pattern})`).test(m.name)) : [];
+// Models and projects share one section, laid out as a few grouped blocks of plain markdown:
+// a bold group line with the group logo, then the project line with its badges, then one line
+// per model with its platforms as inline links. Single-column blocks stay readable on phones.
+function projectLogoTag(p, width) {
+  const owner = p.owner ?? OWNER;
+  if (typeof p.logo === "string") return '<img alt="' + escapeAttr(p.name) + '" src="' + p.logo + '" width="' + width + '">';
+  const raw = (variant) => 'https://raw.githubusercontent.com/' + owner + '/' + p.repo + '/' + p.branch + '/docs/brand/svg/' + p.slug + '-logo-on-' + variant + '.svg';
+  return picture(raw("dark"), raw("light"), p.name, width);
 }
 
-function familyCard(p, models, r, campaign, totals) {
-  const project = projectCard(p, r, campaign, totals);
-  const lines = models.map((m) => `      ${modelCard(m, r).body.replace(/\n/g, "\n      ")}`);
-  return `  <tr>
-    <td width="50%" valign="top">
-      ${project.logo}
-      ${project.body}
-    </td>
-    <td width="50%" valign="top">
-${lines.join("\n")}
-    </td>
-  </tr>`;
-}
+let featuredRef = null;
 
-// A project left alone in its row spans the full width, so the grid has no empty half.
-function pairedRow(list, r, campaign, totals) {
-  const cells = list.map((q) => projectCardHtml(q, r, campaign, totals));
-  if (list.length === 1) cells[0] = cells[0].replace('<td width="50%"', '<td colspan="2"');
-  return ["  <tr>", ...cells, "  </tr>"].join(String.fromCharCode(10));
-}
-
-function catalogGrid(r, campaign, totals) {
-  const rows = [featuredProjectCard(r.projects.featured, r, campaign, totals)];
-  const paired = [];
-  for (const p of r.projects.items) {
-    const models = familyModels(p.name, r);
-    if (models.length) {
-      if (paired.length) {
-        rows.push(pairedRow(paired, r, campaign, totals));
-        paired.length = 0;
-      }
-      rows.push(familyCard(p, models, r, campaign, totals));
-    } else {
-      paired.push(p);
-      if (paired.length === 2) {
-        rows.push(pairedRow(paired, r, campaign, totals));
-        paired.length = 0;
+function projectBadges(p, r, campaign, totals) {
+  if (p === featuredRef) {
+    const badges = [];
+    for (const badge of p.badges) {
+      const src = badge.stars ? starsBadge(badge.stars, r.colors.stars) : staticBadge(badge, r.colors.accent);
+      badges.push(linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, src));
+      if (badge.stars) {
+        const extra = projectDownloadsBadge(p, r, totals);
+        if (extra) badges.push(extra.trim());
       }
     }
+    return badges.join("\n");
   }
-  rows.push(pairedRow(paired, r, campaign, totals));
-  const grouped = new Set(r.projects.items.flatMap((p) => familyModels(p.name, r).map((m) => m.name)));
-  const ungrouped = r.models.filter((m) => !grouped.has(m.name));
-  for (let i = 0; i < ungrouped.length; i += 2) {
-    rows.push(`  <tr>\n${ungrouped.slice(i, i + 2).map((m) => modelCardHtml(m, r)).join("\n")}\n  </tr>`);
+  const owner = p.owner ?? OWNER;
+  const badges = [linkedImage('https://github.com/' + owner + '/' + p.repo, p.name + ' GitHub stars', starsBadge(owner + '/' + p.repo, r.colors.stars))];
+  const downloadsBadge = projectDownloadsBadge(p, r, totals);
+  if (downloadsBadge) badges.push(downloadsBadge.trim());
+  for (const badge of p.badges ?? []) {
+    badges.push(linkedImage(withUtm(badge.link, campaign, badge.slot ?? "readme-link"), badge.alt, staticBadge(badge, r.colors.accent)));
   }
+  return badges.join("\n");
+}
+
+function projectBlock(p, r, campaign, totals) {
+  const owner = p.owner ?? OWNER;
+  const owner2 = p.owner ?? OWNER;
+  const logo = '<a href="https://github.com/' + owner2 + '/' + p.repo + '">' + projectLogoTag(p, 32) + '</a> ';
+  const text = Array.isArray(p.text) ? inlineMarkdown(p.text, campaign) : escapeText(p.text);
+  return logo + '**[' + p.name + '](https://github.com/' + owner + '/' + p.repo + ')**: ' + text + '\n\n' + projectBadges(p, r, campaign, totals);
+}
+
+const PLATFORM_NAMES = { "Hugging Face": "HF", "Docker Hub": "Docker" };
+
+function modelLine(model) {
+  const modelUrl = 'https://huggingface.co/eschatialabs/' + model.repo;
+  const repoUrl = 'https://github.com/' + model.github;
+  const links = [
+    ["Hugging Face", modelUrl],
+    ["Ollama", 'https://ollama.com/mertkayacs/' + model.slug],
+    ["LM Studio", 'https://lmstudio.ai/mertkayaai/' + model.slug],
+    ["Docker Hub", 'https://hub.docker.com/r/mertkayacs/' + model.slug],
+    ["ModelScope", 'https://www.modelscope.ai/models/mertkayaai/' + model.repo],
+  ];
+  if (model.kaggle) links.push(["Kaggle", model.kaggle]);
+  return '- **[' + model.name + '](' + repoUrl + ')**: ' + escapeText(model.text) + ' ' + links.map(([label, href]) => '[' + (PLATFORM_NAMES[label] ?? label) + '](' + href + ')').join(" · ");
+}
+
+const CATALOG_GROUPS = [
+  { title: "Agents and tools", logo: "localdive", items: ["localdive", "ReevesAgents", "Ultra Mod"] },
+  { title: "Deixis: screenshot grounding models", logo: "Deixis", items: ["Deixis", "Deixis-0.8B", "Deixis-4B", "Deixis-0.8B-Games", "Deixis-4B-Games"] },
+  { title: "JevAlt: decision models and evaluation", logo: "JevAlt", items: ["JevAlt", "Deem-4B", "Karar-4B", "Wähler-4B", "JevOss"] },
+  { title: "Safety and research", logo: "xdfdet", items: ["xdfdet", "Tholos", "Tholos-2B"] },
+];
+
+function catalogGrid(r, campaign, totals) {
+  featuredRef = r.projects.featured;
+  const projects = new Map([r.projects.featured, ...r.projects.items].map((p) => [p.name, p]));
+  const models = new Map(r.models.map((m) => [m.name, m]));
+  const blocks = CATALOG_GROUPS.map((group) => {
+    const lines = ['### ' + group.title, ""];
+    const modelLines = [];
+    for (const name of group.items) {
+      if (projects.has(name)) {
+        if (modelLines.length) { lines.push(modelLines.join("\n"), ""); modelLines.length = 0; }
+        lines.push(projectBlock(projects.get(name), r, campaign, totals), "");
+      } else {
+        modelLines.push(modelLine(models.get(name)));
+      }
+    }
+    if (modelLines.length) lines.push(modelLines.join("\n"), "");
+    return lines.join("\n").trimEnd();
+  });
+  const placed = new Set(CATALOG_GROUPS.flatMap((g) => g.items));
+  const missing = [...projects.keys(), ...models.keys()].filter((n) => !placed.has(n));
+  if (missing.length) throw new Error("Models and projects not placed in a group: " + missing.join(", "));
   const platforms = platformRow(r, totals);
-  return `<table>\n${rows.join("\n")}\n</table>${platforms ? `\n\n${platforms}` : ""}`;
+  return blocks.join("\n\n") + (platforms ? "\n\n" + platforms : "");
 }
 
 function featuredProjectCard(p, r, campaign, totals) {
