@@ -234,13 +234,13 @@ assert.deepEqual(
 );
 assert.deepEqual(
   groups.map((match) => match[2].split("\n").filter((line) => line.startsWith("- <a ")).length),
-  [15, 22, 6],
+  [17, 22, 6],
   "Contributions moved between groups.",
 );
 
 const lines = openSource[1].split("\n").filter((line) => line.startsWith("- <a "));
 const expectedLabels = [
-  "Bug fixes", "Official plugin and bug fixes", "Bug fix and tests", "Bug fixes", "Bug fix", "Bug fixes", "Bug fix",
+  "Bug fixes", "Official plugin and bug fixes", "Bug fix and tests", "Bug fixes", "Bug fix", "Bug fixes", "Bug fixes", "Bug fixes", "Bug fix",
   "Bug report", "Bug fix", "Bug report", "Bug fix", "Bug fixes", "Bug fixes", "Bug fix",
   "Bug fixes", "Bug fixes", "Bug fixes", "Bug fix", "Bug fixes", "Bug fix", "Bug fix",
   "Bug fix", "Bug fix", "Bug fixes", "Bug fix", "Bug fix", "Bug fixes", "Bug fix",
@@ -279,12 +279,12 @@ const rows = lines.map((line, index) => {
 
 const hash = (values) => createHash("sha256").update(JSON.stringify(values)).digest("hex");
 const contracts = {
-  name: "c188f08fb1a651b06ee184901188dac4fdd652ed01f939746a0e66b7ba80fb60",
-  href: "7a83050d50d234db0f5b94b7fa8b2f11e24897b3a79295c41c3fd92523f785b7",
-  logo: "d806cba0d09a774bee6de53cc9a8fbbc4117cbaf469cfef2a14b18a9d3348dd4",
-  state: "2f2f7ce9b8842b15e7e896a9c90b7152be3bf3f04ae54cb813901421bf1c89a5",
-  about: "b7c8f55910352909797c9ccb78df1e6da0f4155ecfdcaad372a60b840d060921",
-  evidence: "0125d9167aa72fd3bdadfa6388c3c376a7eb9c76e4ae0f06b5b8df179e18b6c3",
+  name: "4cbcb289603bf34963b3f0369c417d087d33e29d83bc44749d67cd360c6244de",
+  href: "cc0ee19d096d8729736e9c0599aef16d9ee453bd7806c62a6d7f04903911e7b2",
+  logo: "c39164e01bf74eb4d84bc07093ca58325dba5138037d562270797acc17460fcd",
+  state: "fb12f4f7844180689e7150e6970186e179a4405eba5ad3d05b054e81bc585039",
+  about: "3ff16a04ba7e5ca3f00c38b176ab7f1362e5ec1edf34de003b367d274480ee92",
+  evidence: "f454cff1e84bec73c03a9e1504f3018c2799fdaadb0ddae19778471f232f09a3",
 };
 
 for (const [field, expected] of Object.entries(contracts)) {
@@ -317,4 +317,4 @@ assert.ok(!/[–—]/.test(readme), "Em or en dash found.");
 assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u.test(readme), "Emoji found.");
 assert.ok(!/avatars\.githubusercontent\.com|gravatar\.com/i.test(readme), "A profile photo is linked.");
 
-console.log("README contract: generated from profile-data.json; header link row, localdive Now block, platform row, grouped models and projects, closed details, paper line, activity cards and views badge in place; 43 contribution lines (15, 22, 6); order, states, labels, about sentences, logos, links and evidence match.");
+console.log("README contract: generated from profile-data.json; header link row, localdive Now block, platform row, grouped models and projects, closed details, paper line, activity cards and views badge in place; 45 contribution lines (17, 22, 6); order, states, labels, about sentences, logos, links and evidence match.");

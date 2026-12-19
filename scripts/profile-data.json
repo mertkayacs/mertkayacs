@@ -986,7 +986,7 @@
               "logo": "rea.png",
               "state": "Credited",
               "kind": "Bug fixes",
-              "about": "rea gives AI agents tools for reverse engineering software, downloaded 1.38M times a month from npm. Fixed number, timestamp and locale parsing, and gave resource-limit refusals clear types.",
+              "about": "rea gives AI agents tools for reverse engineering software, downloaded 1.38M times a month from npm. Fixed number, timestamp and locale parsing in a reverse-engineering toolkit, gave its resource-limit refusals clear types, and told callers when a guest file size report needs correcting.",
               "evidence": [
                 {
                   "text": "6.8.0",
@@ -997,12 +997,12 @@
                   "href": "https://github.com/morluto/rea/pull/6194#issuecomment-6428452161"
                 },
                 {
-                  "text": "#19336",
-                  "href": "https://github.com/morluto/rea/pull/19336"
+                  "text": "#19363",
+                  "href": "https://github.com/morluto/rea/pull/19363"
                 },
                 {
-                  "text": "#4915",
-                  "href": "https://github.com/morluto/rea/pull/4915"
+                  "text": "#19497",
+                  "href": "https://github.com/morluto/rea/pull/19497"
                 }
               ]
             },
@@ -1090,6 +1090,22 @@
                   "href": "https://github.com/thedotmack/claude-mem/releases/tag/v17.2.1"
                 }
               ]
+            },
+            {
+              "name": "Pillow",
+              "href": "https://github.com/python-pillow/Pillow/pull/10848",
+              "logo": "pillow.png",
+              "state": "Merged",
+              "kind": "Bug fixes",
+              "about": "Pillow is the Python imaging library that opens, edits and saves images in many formats, downloaded 729M times a month from PyPI. Fixed odd-length dash patterns in ImageDraw, which drew where they should have skipped."
+            },
+            {
+              "name": "pylint",
+              "href": "https://github.com/pylint-dev/pylint/pull/12010",
+              "logo": "pylint.png",
+              "state": "Merged",
+              "kind": "Bug fixes",
+              "about": "With 39M downloads a month from PyPI, pylint checks Python code for errors, coding standards and code smells without running it. Made pylint exit with a clear usage error when a reporter output file cannot be written."
             },
             {
               "name": "Hugging Face Hub",
@@ -1198,15 +1214,23 @@
               "logo": "hyperframes.png",
               "state": "Merged",
               "kind": "Bug fixes",
-              "about": "HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 6.1M times a month from npm. Pointed users to the doctor command when the browser download fails, separated the loading, error and empty states of the global asset sidebar, and retried ffmpeg and ffprobe when the binary is briefly locked.",
+              "about": "HeyGen's HyperFrames renders HTML, CSS and animations to MP4 video, downloaded 6.1M times a month from npm. Kept an explicit zero for gesture recording scale, layout tolerance and root opacity, pointed users to the doctor command after a browser download failure, and retried locked ffmpeg and ffprobe.",
               "evidence": [
-                {
-                  "text": "#9383",
-                  "href": "https://github.com/heygen-com/hyperframes/pull/9383"
-                },
                 {
                   "text": "#9384",
                   "href": "https://github.com/heygen-com/hyperframes/pull/9384"
+                },
+                {
+                  "text": "#10115",
+                  "href": "https://github.com/heygen-com/hyperframes/pull/10115"
+                },
+                {
+                  "text": "#10119",
+                  "href": "https://github.com/heygen-com/hyperframes/pull/10119"
+                },
+                {
+                  "text": "#10121",
+                  "href": "https://github.com/heygen-com/hyperframes/pull/10121"
                 }
               ]
             },
@@ -1258,7 +1282,21 @@
               "logo": "cleanyourtv.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "CleanYourTV disables unwanted software on Android TV and Google TV over Wi-Fi, starred 63K times on GitHub."
+              "about": "CleanYourTV disables unwanted software on Android TV and Google TV over Wi-Fi, starred 65K times on GitHub. Made failed flame chart exports show a clear error, refused malformed app key activities and background colours, and kept the CPU figure when the launcher returns from Home.",
+              "evidence": [
+                {
+                  "text": "#4965",
+                  "href": "https://github.com/Gathin23/cleanyourtv/pull/4965"
+                },
+                {
+                  "text": "#4966",
+                  "href": "https://github.com/Gathin23/cleanyourtv/pull/4966"
+                },
+                {
+                  "text": "#4967",
+                  "href": "https://github.com/Gathin23/cleanyourtv/pull/4967"
+                }
+              ]
             },
             {
               "name": "colibrì",
@@ -1282,7 +1320,25 @@
               "logo": "laya.png",
               "state": "Merged",
               "kind": "Bug fix",
-              "about": "Laya turns text into choices, scores and yes-or-no answers, downloaded 282K times a month from PyPI."
+              "about": "Laya turns text into choices, scores and yes-or-no answers, downloaded 282K times a month from PyPI. Made oversized numeric answers fail validation cleanly, gave invalid confidence and hook thresholds and router timeouts a ValueError, and sent non-finite tool probabilities to the fallback tool.",
+              "evidence": [
+                {
+                  "text": "#1670",
+                  "href": "https://github.com/NandhaKishorM/laya/pull/1670"
+                },
+                {
+                  "text": "#1671",
+                  "href": "https://github.com/NandhaKishorM/laya/pull/1671"
+                },
+                {
+                  "text": "#1672",
+                  "href": "https://github.com/NandhaKishorM/laya/pull/1672"
+                },
+                {
+                  "text": "#1673",
+                  "href": "https://github.com/NandhaKishorM/laya/pull/1673"
+                }
+              ]
             },
             {
               "name": "CloakBrowser",
