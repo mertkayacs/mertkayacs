@@ -157,7 +157,7 @@
         "width": 720,
         "link": "https://github.com/EschatiaLabs/localdive"
       },
-      "line": "Fully local, free and open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux.",
+      "line": "The #1 fully local, free and open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux.",
       "running": "Start it once. It stays running in the background and keeps listening, like Skydive. Mute it any time. A tray or menu bar icon opens the bar, and localdive can start at login.",
       "badges": [
         {
@@ -275,7 +275,7 @@
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg",
         "logoWidth": 64,
         "link": "https://localdive.mertkayacs.com/",
-        "text": "The fully local, free and open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.",
+        "text": "The #1 fully local, free and open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.",
         "badges": [
           {
             "stars": "EschatiaLabs/localdive",

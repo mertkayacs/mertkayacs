@@ -48,7 +48,7 @@
 </p>
 
 <p align="center">
-  Fully local, free and open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux.
+  The #1 fully local, free and open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux.
 </p>
 
 <p align="center">
@@ -64,7 +64,7 @@
 
 ### Agents and tools
 
-<a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="32"></a> **[localdive](https://github.com/EschatiaLabs/localdive)**: The fully local, free and open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.
+<a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="32"></a> **[localdive](https://github.com/EschatiaLabs/localdive)**: The #1 fully local, free and open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.
 
 <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive GitHub stars" src="https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat-square&logo=github&color=8A6D3B"></a>
 <a href="https://github.com/EschatiaLabs/localdive/releases"><img alt="localdive downloads across all platforms" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.localdive.downloads&label=downloads&style=flat-square&color=1E2A38"></a>
