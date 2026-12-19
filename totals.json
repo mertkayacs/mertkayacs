@@ -1,0 +1,1054 @@
+{
+  "asOf": "2026-12-19",
+  "sources": {
+    "huggingFace": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 58550,
+      "byOwner": {
+        "mertkayacs": 0,
+        "eschatialabs": 58550
+      },
+      "items": {
+        "dataset:eschatialabs/DeixisBench": {
+          "type": "dataset",
+          "downloads": 213,
+          "downloads30Days": 213,
+          "project": "deixis"
+        },
+        "dataset:eschatialabs/emberwick-videos": {
+          "type": "dataset",
+          "downloads": 1414,
+          "downloads30Days": 560,
+          "project": "emberwick"
+        },
+        "dataset:eschatialabs/jevalt-bench": {
+          "type": "dataset",
+          "downloads": 3344,
+          "downloads30Days": 1043,
+          "project": "jevalt"
+        },
+        "dataset:eschatialabs/jevalt-data": {
+          "type": "dataset",
+          "downloads": 788,
+          "downloads30Days": 259,
+          "project": "jevalt"
+        },
+        "dataset:eschatialabs/tholos-bench": {
+          "type": "dataset",
+          "downloads": 610,
+          "downloads30Days": 316,
+          "project": "tholos"
+        },
+        "dataset:eschatialabs/tholos-trajectories": {
+          "type": "dataset",
+          "downloads": 422,
+          "downloads30Days": 182,
+          "project": "tholos"
+        },
+        "model:eschatialabs/Deem-4B": {
+          "type": "model",
+          "downloads": 468,
+          "downloads30Days": 131,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/Deem-4B-GGUF": {
+          "type": "model",
+          "downloads": 5205,
+          "downloads30Days": 3481,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/Deem-4B-web": {
+          "type": "model",
+          "downloads": 209,
+          "downloads30Days": 209,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/Deixis-0.8B": {
+          "type": "model",
+          "downloads": 274,
+          "downloads30Days": 274,
+          "project": "deixis"
+        },
+        "model:eschatialabs/Deixis-0.8B-Games": {
+          "type": "model",
+          "downloads": 115,
+          "downloads30Days": 115,
+          "project": "deixis"
+        },
+        "model:eschatialabs/Deixis-0.8B-Games-GGUF": {
+          "type": "model",
+          "downloads": 6290,
+          "downloads30Days": 6290,
+          "project": "deixis"
+        },
+        "model:eschatialabs/Deixis-0.8B-GGUF": {
+          "type": "model",
+          "downloads": 5903,
+          "downloads30Days": 5903,
+          "project": "deixis"
+        },
+        "model:eschatialabs/Deixis-4B": {
+          "type": "model",
+          "downloads": 228,
+          "downloads30Days": 228,
+          "project": "deixis"
+        },
+        "model:eschatialabs/Deixis-4B-Games": {
+          "type": "model",
+          "downloads": 113,
+          "downloads30Days": 113,
+          "project": "deixis"
+        },
+        "model:eschatialabs/Deixis-4B-Games-GGUF": {
+          "type": "model",
+          "downloads": 4406,
+          "downloads30Days": 4406,
+          "project": "deixis"
+        },
+        "model:eschatialabs/Deixis-4B-GGUF": {
+          "type": "model",
+          "downloads": 7417,
+          "downloads30Days": 7417,
+          "project": "deixis"
+        },
+        "model:eschatialabs/Karar-4B": {
+          "type": "model",
+          "downloads": 464,
+          "downloads30Days": 122,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/Karar-4B-GGUF": {
+          "type": "model",
+          "downloads": 4842,
+          "downloads30Days": 3102,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/Karar-4B-web": {
+          "type": "model",
+          "downloads": 177,
+          "downloads30Days": 177,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/Tholos-2B": {
+          "type": "model",
+          "downloads": 2818,
+          "downloads30Days": 686,
+          "project": "tholos"
+        },
+        "model:eschatialabs/Tholos-2B-GGUF": {
+          "type": "model",
+          "downloads": 2942,
+          "downloads30Days": 1996,
+          "project": "tholos"
+        },
+        "model:eschatialabs/Wahler-4B": {
+          "type": "model",
+          "downloads": 587,
+          "downloads30Days": 167,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/Wahler-4B-GGUF": {
+          "type": "model",
+          "downloads": 5482,
+          "downloads30Days": 3802,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/Wahler-4B-web": {
+          "type": "model",
+          "downloads": 147,
+          "downloads30Days": 147,
+          "project": "jevalt"
+        },
+        "model:eschatialabs/xdfdet": {
+          "type": "model",
+          "downloads": 3672,
+          "downloads30Days": 996,
+          "project": "xdfdet"
+        }
+      },
+      "note": "All-time downloads; each item also includes its 30-day count."
+    },
+    "huggingFaceCommunity": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 14757,
+      "byOwner": {
+        "mertkayacs": 0,
+        "eschatialabs": 14757
+      },
+      "items": {
+        "mradermacher/Deem-4B-GGUF": {
+          "base": "eschatialabs/Deem-4B",
+          "downloads": 2102,
+          "downloads30Days": 823,
+          "project": "jevalt"
+        },
+        "mradermacher/Deixis-0.8B-Games-GGUF": {
+          "base": "eschatialabs/Deixis-0.8B-Games",
+          "downloads": 1209,
+          "downloads30Days": 1209,
+          "project": "deixis"
+        },
+        "mradermacher/Deixis-0.8B-GGUF": {
+          "base": "eschatialabs/Deixis-0.8B",
+          "downloads": 1494,
+          "downloads30Days": 1494,
+          "project": "deixis"
+        },
+        "mradermacher/Deixis-4B-Games-GGUF": {
+          "base": "eschatialabs/Deixis-4B-Games",
+          "downloads": 1321,
+          "downloads30Days": 1321,
+          "project": "deixis"
+        },
+        "mradermacher/Deixis-4B-GGUF": {
+          "base": "eschatialabs/Deixis-4B",
+          "downloads": 1392,
+          "downloads30Days": 1392,
+          "project": "deixis"
+        },
+        "mradermacher/Karar-4B-GGUF": {
+          "base": "eschatialabs/Karar-4B",
+          "downloads": 2256,
+          "downloads30Days": 785,
+          "project": "jevalt"
+        },
+        "mradermacher/Tholos-2B-GGUF": {
+          "base": "eschatialabs/Tholos-2B",
+          "downloads": 2420,
+          "downloads30Days": 1404,
+          "project": "tholos"
+        },
+        "mradermacher/Wahler-4B-GGUF": {
+          "base": "eschatialabs/Wahler-4B",
+          "downloads": 2563,
+          "downloads30Days": 1300,
+          "project": "jevalt"
+        }
+      },
+      "note": "All-time downloads of quantized models (GGUF, MLX, AWQ and similar) made by other authors from one of our models; byOwner is the owner of the base model."
+    },
+    "npm": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 19080,
+      "byOwner": {
+        "mkcsai": 19080
+      },
+      "items": {
+        "localdive": {
+          "downloads": 782,
+          "firstPublished": "2026-12-15",
+          "project": "localdive"
+        },
+        "reevesagents": {
+          "downloads": 9023,
+          "firstPublished": "2026-06-04",
+          "project": "reevesagents"
+        },
+        "reevesagents-orchestrator": {
+          "downloads": 310,
+          "firstPublished": "2026-06-05",
+          "project": "reevesagents"
+        },
+        "reevesagents-win": {
+          "downloads": 5915,
+          "firstPublished": "2026-07-11",
+          "project": "reevesagents"
+        },
+        "ultramod": {
+          "downloads": 3050,
+          "firstPublished": "2026-10-07",
+          "project": "ultramod"
+        }
+      },
+      "note": "Downloads are summed from each package first-publish date through the snapshot date."
+    },
+    "pypi": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 0,
+      "byOwner": {
+        "mertkayacs": 0,
+        "eschatialabs": 0,
+        "mkcsai": 0
+      },
+      "items": {},
+      "note": "No PyPI packages found for mertkayacs, eschatialabs or mkcsai, or under a name of one of our repositories."
+    },
+    "github": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 884,
+      "byOwner": {
+        "mertkayacs": 106,
+        "EschatiaLabs": 778
+      },
+      "items": {
+        "mertkayacs/.github": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/16-Bit-Processor": {
+          "stars": 2,
+          "project": "other"
+        },
+        "mertkayacs/ETULang-Lexical-Analyzer": {
+          "stars": 1,
+          "project": "other"
+        },
+        "mertkayacs/FloorCutTree": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/Flutter-Meals-App": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/Forestfires-Prediction-with-Machine-Learning": {
+          "stars": 1,
+          "project": "other"
+        },
+        "mertkayacs/gmail-cleaner-ai": {
+          "stars": 2,
+          "project": "other"
+        },
+        "mertkayacs/homebrew-reevesagents": {
+          "stars": 2,
+          "project": "reevesagents"
+        },
+        "mertkayacs/HunterPreyGame": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/ID3-with-Depth-limit": {
+          "stars": 2,
+          "project": "other"
+        },
+        "mertkayacs/InformatiionRetrievalSystem": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/jevalt": {
+          "stars": 40,
+          "project": "jevalt"
+        },
+        "mertkayacs/jevoss": {
+          "stars": 6,
+          "project": "jevalt"
+        },
+        "mertkayacs/Leadership-Coach-Chatbot": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/mertkayacs": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/Mini-Batch-Gradient-Descent-Pure-Python": {
+          "stars": 2,
+          "project": "other"
+        },
+        "mertkayacs/Mini-Go-Projects": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/MonarchApi-Flask-Heroku": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/MyArchRice": {
+          "stars": 3,
+          "project": "other"
+        },
+        "mertkayacs/postkitty": {
+          "stars": 14,
+          "project": "postkitty"
+        },
+        "mertkayacs/Quadtree-Image-Compression": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/reevesagents-skill": {
+          "stars": 2,
+          "project": "reevesagents"
+        },
+        "mertkayacs/SecondProjectFor481": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/Slim-Chat-App": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/Smallest-Standart-Deviation-Finder": {
+          "stars": 2,
+          "project": "other"
+        },
+        "mertkayacs/Steamlike-MySQL-Tkinter-App": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/tholos": {
+          "stars": 2,
+          "project": "tholos"
+        },
+        "mertkayacs/TicTacToe-Game-GUI": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/ultramod": {
+          "stars": 11,
+          "project": "ultramod"
+        },
+        "mertkayacs/Weaviate-Based-LeadershipGuide-Chatbot": {
+          "stars": 1,
+          "project": "other"
+        },
+        "mertkayacs/WordFrequencyFinder": {
+          "stars": 0,
+          "project": "other"
+        },
+        "mertkayacs/xdfdet": {
+          "stars": 13,
+          "project": "xdfdet"
+        },
+        "EschatiaLabs/reevesagents": {
+          "stars": 313,
+          "project": "reevesagents"
+        },
+        "EschatiaLabs/.github": {
+          "stars": 0,
+          "project": "other"
+        },
+        "EschatiaLabs/Deixis": {
+          "stars": 37,
+          "project": "deixis"
+        },
+        "EschatiaLabs/localdive": {
+          "stars": 428,
+          "project": "localdive"
+        },
+        "EschatiaLabs/scoop-bucket": {
+          "stars": 0,
+          "project": "other"
+        },
+        "EschatiaLabs/homebrew-tap": {
+          "stars": 0,
+          "project": "other"
+        }
+      },
+      "note": "Stars on public non-fork repositories of mertkayacs and on every public repository of EschatiaLabs."
+    },
+    "githubReleases": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 1578,
+      "byOwner": {
+        "mertkayacs": 19,
+        "EschatiaLabs": 1559
+      },
+      "items": {
+        "EschatiaLabs/Deixis": {
+          "downloads": 0,
+          "releases": 1,
+          "project": "deixis"
+        },
+        "EschatiaLabs/localdive": {
+          "downloads": 1559,
+          "releases": 6,
+          "project": "localdive"
+        },
+        "EschatiaLabs/reevesagents": {
+          "downloads": 0,
+          "releases": 33,
+          "project": "reevesagents"
+        },
+        "mertkayacs/.github": {
+          "downloads": 0,
+          "releases": 1,
+          "project": "other"
+        },
+        "mertkayacs/jevalt": {
+          "downloads": 4,
+          "releases": 3,
+          "project": "jevalt"
+        },
+        "mertkayacs/jevoss": {
+          "downloads": 3,
+          "releases": 2,
+          "project": "jevalt"
+        },
+        "mertkayacs/postkitty": {
+          "downloads": 0,
+          "releases": 4,
+          "project": "postkitty"
+        },
+        "mertkayacs/reevesagents-skill": {
+          "downloads": 0,
+          "releases": 2,
+          "project": "reevesagents"
+        },
+        "mertkayacs/tholos": {
+          "downloads": 12,
+          "releases": 6,
+          "project": "tholos"
+        },
+        "mertkayacs/ultramod": {
+          "downloads": 0,
+          "releases": 15,
+          "project": "ultramod"
+        },
+        "mertkayacs/xdfdet": {
+          "downloads": 0,
+          "releases": 2,
+          "project": "xdfdet"
+        }
+      },
+      "note": "Downloads of package and installer assets (wheel, sdist, archive, installer) in versioned releases of the repositories counted for stars; Homebrew and Scoop install from these assets. Media, checksums and signatures do not count.",
+      "version": 2
+    },
+    "ollama": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 2495,
+      "byOwner": {
+        "mertkayacs": 2495
+      },
+      "items": {
+        "mertkayacs/deem-4b": {
+          "downloads": 192,
+          "approximate": false,
+          "displayed": "192",
+          "project": "jevalt"
+        },
+        "mertkayacs/deixis-0.8b": {
+          "downloads": 786,
+          "approximate": false,
+          "displayed": "786",
+          "project": "deixis"
+        },
+        "mertkayacs/deixis-0.8b-games": {
+          "downloads": 117,
+          "approximate": false,
+          "displayed": "117",
+          "project": "deixis"
+        },
+        "mertkayacs/deixis-4b": {
+          "downloads": 1031,
+          "approximate": false,
+          "displayed": "1031",
+          "project": "deixis"
+        },
+        "mertkayacs/deixis-4b-games": {
+          "downloads": 79,
+          "approximate": false,
+          "displayed": "79",
+          "project": "deixis"
+        },
+        "mertkayacs/karar-4b": {
+          "downloads": 98,
+          "approximate": false,
+          "displayed": "98",
+          "project": "jevalt"
+        },
+        "mertkayacs/tholos-2b": {
+          "downloads": 95,
+          "approximate": false,
+          "displayed": "95",
+          "project": "tholos"
+        },
+        "mertkayacs/wahler-4b": {
+          "downloads": 97,
+          "approximate": false,
+          "displayed": "97",
+          "project": "jevalt"
+        }
+      },
+      "note": "Pull counts parsed from the public owner page.",
+      "approximate": false
+    },
+    "dockerHub": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 367,
+      "byOwner": {
+        "mertkayacs": 367
+      },
+      "items": {
+        "mertkayacs/deem-4b": {
+          "downloads": 35,
+          "project": "jevalt"
+        },
+        "mertkayacs/deixis-0.8b": {
+          "downloads": 61,
+          "project": "deixis"
+        },
+        "mertkayacs/deixis-0.8b-games": {
+          "downloads": 57,
+          "project": "deixis"
+        },
+        "mertkayacs/deixis-4b": {
+          "downloads": 37,
+          "project": "deixis"
+        },
+        "mertkayacs/deixis-4b-games": {
+          "downloads": 43,
+          "project": "deixis"
+        },
+        "mertkayacs/karar-4b": {
+          "downloads": 44,
+          "project": "jevalt"
+        },
+        "mertkayacs/tholos-2b": {
+          "downloads": 53,
+          "project": "tholos"
+        },
+        "mertkayacs/wahler-4b": {
+          "downloads": 37,
+          "project": "jevalt"
+        }
+      },
+      "excluded": {
+        "mertkayacs/weaviate": {
+          "downloads": 467,
+          "owner": "mertkayacs",
+          "name": "weaviate",
+          "reason": "work image, not a published project"
+        },
+        "mertkayacs/weaviate-enocta-leadership": {
+          "downloads": 0,
+          "owner": "mertkayacs",
+          "name": "weaviate-enocta-leadership",
+          "reason": "work image, not a published project"
+        }
+      },
+      "note": "Public repository pull_count values from Docker Hub."
+    },
+    "modelScope": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 100,
+      "byOwner": {
+        "mertkayaai": 100
+      },
+      "items": {
+        "mertkayaai/Deem-4B": {
+          "downloads": 6,
+          "project": "jevalt"
+        },
+        "mertkayaai/Deem-4B-GGUF": {
+          "downloads": 4,
+          "project": "jevalt"
+        },
+        "mertkayaai/Deixis-0.8B": {
+          "downloads": 38,
+          "project": "deixis"
+        },
+        "mertkayaai/Deixis-0.8B-GGUF": {
+          "downloads": 10,
+          "project": "deixis"
+        },
+        "mertkayaai/Deixis-4B": {
+          "downloads": 4,
+          "project": "deixis"
+        },
+        "mertkayaai/Deixis-4B-GGUF": {
+          "downloads": 12,
+          "project": "deixis"
+        },
+        "mertkayaai/Karar-4B": {
+          "downloads": 6,
+          "project": "jevalt"
+        },
+        "mertkayaai/Karar-4B-GGUF": {
+          "downloads": 4,
+          "project": "jevalt"
+        },
+        "mertkayaai/Tholos-2B": {
+          "downloads": 4,
+          "project": "tholos"
+        },
+        "mertkayaai/Tholos-2B-GGUF": {
+          "downloads": 2,
+          "project": "tholos"
+        },
+        "mertkayaai/Wahler-4B": {
+          "downloads": 6,
+          "project": "jevalt"
+        },
+        "mertkayaai/Wahler-4B-GGUF": {
+          "downloads": 4,
+          "project": "jevalt"
+        }
+      },
+      "note": "Per-model downloads from the public API using the known repository list."
+    },
+    "kaggle": {
+      "ok": false,
+      "asOf": "2026-12-13",
+      "total": 13,
+      "byOwner": {
+        "mertilovski": 10,
+        "mertkayacs": 3
+      },
+      "views": 19,
+      "viewsByOwner": {
+        "mertilovski": 17,
+        "mertkayacs": 2
+      },
+      "items": {
+        "model:mertilovski/xdfdet": {
+          "type": "model",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "xdfdet"
+        },
+        "model:mertilovski/tholos-2b": {
+          "type": "model",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "tholos"
+        },
+        "model:mertilovski/jevalt": {
+          "type": "model",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "jevalt"
+        },
+        "dataset:mertilovski/iisec-benchmark-crops-subset": {
+          "type": "dataset",
+          "downloads": 2,
+          "downloadsAvailable": true,
+          "views": 7,
+          "viewsAvailable": true,
+          "project": "research"
+        },
+        "dataset:mertilovski/iisec-delivered-scores": {
+          "type": "dataset",
+          "downloads": 8,
+          "downloadsAvailable": true,
+          "views": 10,
+          "viewsAvailable": true,
+          "project": "research"
+        },
+        "notebook:mertilovski/iisec-01-scoring": {
+          "type": "notebook",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "research"
+        },
+        "notebook:mertilovski/iisec-02-statistics": {
+          "type": "notebook",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "research"
+        },
+        "notebook:mertilovski/xdfdet-quickstart": {
+          "type": "notebook",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "xdfdet"
+        },
+        "notebook:mertilovski/xdfdet-on-dfdc": {
+          "type": "notebook",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "xdfdet"
+        },
+        "notebook:mertilovski/fine-tune-minicpm5-2b-for-tholos": {
+          "type": "notebook",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "tholos"
+        },
+        "notebook:mertilovski/tholos-2b-quickstart": {
+          "type": "notebook",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "tholos"
+        },
+        "notebook:mertilovski/jevalt-quickstart-calibrated-decisions-on-cpu": {
+          "type": "notebook",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "jevalt"
+        },
+        "model:mertkayacs/deixis": {
+          "type": "model",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "deixis"
+        },
+        "dataset:mertkayacs/deixisbench": {
+          "type": "dataset",
+          "downloads": 3,
+          "downloadsAvailable": true,
+          "views": 2,
+          "viewsAvailable": true,
+          "project": "deixis"
+        },
+        "notebook:mertkayacs/deixis-t4probe": {
+          "type": "notebook",
+          "downloads": null,
+          "downloadsAvailable": false,
+          "views": null,
+          "viewsAvailable": false,
+          "project": "deixis"
+        }
+      },
+      "note": "Refresh failed: www.kaggle.com returned HTTP 401. Retained the last good value from 2026-12-13."
+    },
+    "lmStudio": {
+      "ok": true,
+      "asOf": "2026-12-19",
+      "total": 9,
+      "byOwner": {
+        "mertkayaai": 9
+      },
+      "items": {
+        "mertkayaai/deem-4b": {
+          "downloads": 1,
+          "project": "jevalt"
+        },
+        "mertkayaai/deixis-0.8b": {
+          "downloads": 2,
+          "project": "deixis"
+        },
+        "mertkayaai/deixis-0.8b-games": {
+          "downloads": 1,
+          "project": "deixis"
+        },
+        "mertkayaai/deixis-4b": {
+          "downloads": 1,
+          "project": "deixis"
+        },
+        "mertkayaai/deixis-4b-games": {
+          "downloads": 1,
+          "project": "deixis"
+        },
+        "mertkayaai/karar-4b": {
+          "downloads": 1,
+          "project": "jevalt"
+        },
+        "mertkayaai/tholos-2b": {
+          "downloads": 1,
+          "project": "tholos"
+        },
+        "mertkayaai/wahler-4b": {
+          "downloads": 1,
+          "project": "jevalt"
+        }
+      },
+      "note": "Download counts exposed by the public LM Studio owner page.",
+      "available": true
+    }
+  },
+  "totalDownloads": 96949,
+  "totalStars": 884,
+  "projects": {
+    "deixis": {
+      "downloads": 32658,
+      "stars": 37,
+      "models": 32442,
+      "datasets": 216,
+      "programs": 0,
+      "byPlatform": {
+        "huggingFace": 24959,
+        "community": 5416,
+        "githubReleases": 0,
+        "ollama": 2013,
+        "dockerHub": 198,
+        "modelScope": 64,
+        "kaggle": 3,
+        "lmStudio": 5
+      }
+    },
+    "tholos": {
+      "downloads": 9379,
+      "stars": 2,
+      "models": 8335,
+      "datasets": 1032,
+      "programs": 12,
+      "byPlatform": {
+        "huggingFace": 6792,
+        "community": 2420,
+        "githubReleases": 12,
+        "ollama": 95,
+        "dockerHub": 53,
+        "modelScope": 6,
+        "lmStudio": 1
+      }
+    },
+    "jevalt": {
+      "downloads": 29177,
+      "stars": 46,
+      "models": 25038,
+      "datasets": 4132,
+      "programs": 7,
+      "byPlatform": {
+        "huggingFace": 21713,
+        "community": 6921,
+        "githubReleases": 7,
+        "ollama": 387,
+        "dockerHub": 116,
+        "modelScope": 30,
+        "lmStudio": 3
+      }
+    },
+    "xdfdet": {
+      "downloads": 3672,
+      "stars": 13,
+      "models": 3672,
+      "datasets": 0,
+      "programs": 0,
+      "byPlatform": {
+        "huggingFace": 3672,
+        "githubReleases": 0
+      }
+    },
+    "reevesagents": {
+      "downloads": 15248,
+      "stars": 317,
+      "models": 0,
+      "datasets": 0,
+      "programs": 15248,
+      "byPlatform": {
+        "npm": 15248,
+        "githubReleases": 0
+      }
+    },
+    "localdive": {
+      "downloads": 2341,
+      "stars": 428,
+      "models": 0,
+      "datasets": 0,
+      "programs": 2341,
+      "byPlatform": {
+        "npm": 782,
+        "githubReleases": 1559
+      }
+    },
+    "postkitty": {
+      "downloads": 0,
+      "stars": 14,
+      "models": 0,
+      "datasets": 0,
+      "programs": 0,
+      "byPlatform": {
+        "githubReleases": 0
+      }
+    },
+    "ultramod": {
+      "downloads": 3050,
+      "stars": 11,
+      "models": 0,
+      "datasets": 0,
+      "programs": 3050,
+      "byPlatform": {
+        "npm": 3050,
+        "githubReleases": 0
+      }
+    },
+    "emberwick": {
+      "downloads": 1414,
+      "stars": 0,
+      "models": 0,
+      "datasets": 1414,
+      "programs": 0,
+      "byPlatform": {
+        "huggingFace": 1414
+      }
+    },
+    "research": {
+      "downloads": 10,
+      "stars": 0,
+      "models": 0,
+      "datasets": 10,
+      "programs": 0,
+      "byPlatform": {
+        "kaggle": 10
+      }
+    },
+    "other": {
+      "downloads": 0,
+      "stars": 16,
+      "models": 0,
+      "datasets": 0,
+      "programs": 0,
+      "byPlatform": {
+        "githubReleases": 0
+      }
+    }
+  },
+  "summary": {
+    "asOf": "2026-12-19",
+    "downloads": 96949,
+    "stars": 884,
+    "platforms": 10,
+    "byPlatform": {
+      "huggingFace": 58550,
+      "huggingFaceCommunity": 14757,
+      "npm": 19080,
+      "github": 884,
+      "githubReleases": 1578,
+      "ollama": 2495,
+      "dockerHub": 367,
+      "modelScope": 100,
+      "kaggle": 13,
+      "lmStudio": 9
+    },
+    "models": {
+      "downloads": 69487,
+      "own": 54730,
+      "community": 14757,
+      "byPlatform": {
+        "huggingFace": 51759,
+        "community": 14757,
+        "ollama": 2495,
+        "dockerHub": 367,
+        "modelScope": 100,
+        "kaggle": 0,
+        "lmStudio": 9
+      }
+    },
+    "datasets": {
+      "downloads": 6804,
+      "byPlatform": {
+        "huggingFace": 6791,
+        "kaggle": 13
+      }
+    },
+    "programs": {
+      "downloads": 20658,
+      "byPlatform": {
+        "npm": 19080,
+        "pypi": 0,
+        "githubReleases": 1578
+      }
+    }
+  }
+}
