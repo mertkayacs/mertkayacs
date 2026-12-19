@@ -170,7 +170,7 @@
         {
           "label": "Website",
           "alt": "localdive website",
-          "link": "https://localdive.mertkayacs.com/",
+          "link": "https://localdive.info/",
           "slot": "localdive-now-site-badge"
         }
       ]
@@ -274,7 +274,7 @@
         "downloadsLink": "https://github.com/EschatiaLabs/localdive/releases",
         "logo": "https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg",
         "logoWidth": 64,
-        "link": "https://localdive.mertkayacs.com/",
+        "link": "https://localdive.info/",
         "text": "The #1 fully local, free and open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.",
         "badges": [
           {
@@ -296,7 +296,7 @@
           {
             "label": "Website",
             "alt": "localdive website",
-            "link": "https://localdive.mertkayacs.com/",
+            "link": "https://localdive.info/",
             "slot": "localdive-site-badge"
           }
         ],
@@ -391,7 +391,7 @@
             {
               "label": "Website",
               "alt": "ReevesAgents website",
-              "link": "https://reevesagents.mertkayacs.com/",
+              "link": "https://reevesagents.com/",
               "slot": "reevesagents-site-badge"
             }
           ]

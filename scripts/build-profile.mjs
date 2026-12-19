@@ -20,7 +20,7 @@ const TOTALS_FEED = "https://raw.githubusercontent.com/mertkayacs/mertkayacs/dat
 const TOTALS_URL = process.env.TOTALS_URL ?? TOTALS_FEED;
 const totalsPath = join(root, "scripts/totals.json");
 // Links to these sites (and their subdomains) carry the README UTM tags.
-const OWN_SITES = ["mertkayacs.com", "eschatialabs.com"];
+const OWN_SITES = ["mertkayacs.com", "eschatialabs.com", "reevesagents.com", "localdive.info"];
 
 export function loadData() {
   return JSON.parse(readFileSync(join(root, "scripts/profile-data.json"), "utf8"));

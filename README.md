@@ -57,7 +57,7 @@
 
 <p align="center">
   <a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive source on GitHub" src="https://img.shields.io/badge/Source-1E2A38?style=flat-square&logo=github&logoColor=white"></a>
-  <a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-now-site-badge"><img alt="localdive website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
+  <a href="https://localdive.info/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-now-site-badge"><img alt="localdive website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
 </p>
 
 ## Models and projects
@@ -70,7 +70,7 @@
 <a href="https://github.com/EschatiaLabs/localdive/releases"><img alt="localdive downloads across all platforms" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.localdive.downloads&label=downloads&style=flat-square&color=1E2A38"></a>
 <a href="https://github.com/EschatiaLabs/homebrew-tap"><img alt="Install localdive with Homebrew" src="https://img.shields.io/badge/Homebrew-1E2A38?style=flat-square&logo=homebrew&logoColor=white"></a>
 <a href="https://github.com/EschatiaLabs/scoop-bucket"><img alt="Install localdive with Scoop" src="https://img.shields.io/badge/Scoop-1E2A38?style=flat-square"></a>
-<a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-site-badge"><img alt="localdive website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
+<a href="https://localdive.info/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-site-badge"><img alt="localdive website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
 
 <a href="https://github.com/EschatiaLabs/reevesagents"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EschatiaLabs/reevesagents/master/docs/brand/svg/reevesagents-logo-on-dark.svg"><img alt="ReevesAgents" src="https://raw.githubusercontent.com/EschatiaLabs/reevesagents/master/docs/brand/svg/reevesagents-logo-on-light.svg" width="32"></picture></a> **[ReevesAgents](https://github.com/EschatiaLabs/reevesagents)**: Runs Claude Code, Codex and 20+ other coding assistants side by side in one terminal, with one of them coordinating the rest.
 
@@ -78,7 +78,7 @@
 <a href="https://www.npmjs.com/package/reevesagents"><img alt="ReevesAgents downloads across all platforms" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.reevesagents.downloads&label=downloads&style=flat-square&color=1E2A38"></a>
 <a href="https://www.npmjs.com/package/reevesagents"><img alt="ReevesAgents on npm" src="https://img.shields.io/badge/npm-1E2A38?style=flat-square&logo=npm&logoColor=white"></a>
 <a href="https://github.com/mertkayacs/homebrew-reevesagents"><img alt="Install ReevesAgents with Homebrew" src="https://img.shields.io/badge/Homebrew-1E2A38?style=flat-square&logo=homebrew&logoColor=white"></a>
-<a href="https://reevesagents.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=reevesagents-site-badge"><img alt="ReevesAgents website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
+<a href="https://reevesagents.com/?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=reevesagents-site-badge"><img alt="ReevesAgents website" src="https://img.shields.io/badge/Website-1E2A38?style=flat-square"></a>
 
 <a href="https://github.com/mertkayacs/ultramod"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mertkayacs/ultramod/main/docs/brand/svg/ultramod-logo-on-dark.svg"><img alt="Ultra Mod" src="https://raw.githubusercontent.com/mertkayacs/ultramod/main/docs/brand/svg/ultramod-logo-on-light.svg" width="32"></picture></a> **[Ultra Mod](https://github.com/mertkayacs/ultramod)**: The all-in-one mod pack for Claude Code, with ten mods in one plugin.
 
