@@ -9,7 +9,8 @@
 
 <p align="center">
   Senior AI Engineer at Enocta.<br>
-  <b>Founder of Eschatia Labs, an independent, non-profit, international open-source AI research lab.</b>
+  <b>Founder of Eschatia Labs, an independent, non-profit, international open-source AI research lab.</b><br>
+  I lead the open-source products and research at Eschatia Labs.
 </p>
 
 <p align="center">
