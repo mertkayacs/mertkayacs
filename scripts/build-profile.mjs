@@ -209,7 +209,8 @@ function header(r, campaign) {
 
 <p align="center">
   ${escapeText(r.subtitle.line)}<br>
-  <b>${escapeText(r.subtitle.highlight)}</b>
+  <b>${escapeText(r.subtitle.highlight)}</b><br>
+  ${escapeText(r.subtitle.lead)}
 </p>
 
 <p align="center">

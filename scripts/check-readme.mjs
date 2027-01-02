@@ -10,17 +10,18 @@ assert.equal(readme, renderReadme(loadData()), "README.md is not the output of s
 
 // Header, in the order of the project READMEs: logo, tagline, subtitle, badge row, link row, then the Now block.
 const header = readme.match(
-  /^<p align="center">\n  <picture>\n    <source media="\(prefers-color-scheme: dark\)" srcset="docs\/brand\/svg\/mertkaya-logo-on-dark\.svg">\n    <img src="docs\/brand\/svg\/mertkaya-logo-on-light\.svg" alt="Mert Kaya" width="260">\n  <\/picture>\n<\/p>\n\n<h1 align="center">([^<]+)<\/h1>\n\n<p align="center">\n  ([^<]+)<br>\n  <b>([^<]+)<\/b>\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n(?:> Want to support us\?[^\n]*\n\n)?## Now\n/,
+  /^<p align="center">\n  <picture>\n    <source media="\(prefers-color-scheme: dark\)" srcset="docs\/brand\/svg\/mertkaya-logo-on-dark\.svg">\n    <img src="docs\/brand\/svg\/mertkaya-logo-on-light\.svg" alt="Mert Kaya" width="260">\n  <\/picture>\n<\/p>\n\n<h1 align="center">([^<]+)<\/h1>\n\n<p align="center">\n  ([^<]+)<br>\n  <b>([^<]+)<\/b><br>\n  ([^<]+)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n<p align="center">\n([\s\S]+?)\n<\/p>\n\n(?:> Want to support us\?[^\n]*\n\n)?## Now\n/,
 );
 assert.ok(header, "Header blocks are missing or out of order: logo, tagline, subtitle, badge row, link row, then the Now block.");
-const [, tagline, role, lab, badgeRow, linkRow] = header;
+const [, tagline, role, lab, lead, badgeRow, linkRow] = header;
 assert.ok([1, 2].includes(tagline.match(/[.!?](?= |$)/g)?.length), "The tagline must be one or two short sentences.");
 assert.match(role, /Enocta/, "The subtitle must name the role at Enocta.");
 assert.equal(lab, "Founder of Eschatia Labs, an independent, non-profit, international open-source AI research lab.", "The subtitle must describe Eschatia Labs in its fixed words.");
+assert.equal(lead, "I lead the open-source products and research at Eschatia Labs.", "The subtitle must say what Mert leads at Eschatia Labs in its fixed words.");
 
 // Now: the localdive launch block under the header, banner first, then the product lines and its two links.
 const now = readme.match(
-  /## Now\n\n<p align="center">\n  <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="[^"]+" src="[^"]+" width="\d+"><\/a>\n<\/p>\n\n<p align="center">\n  The #1 fully local, free and open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux\.\n<\/p>\n\n<p align="center">\n  Start it once\. It stays running in the background and keeps listening, like Skydive\. Mute it any time\. A tray or menu bar icon opens the bar, and localdive can start at login\.\n<\/p>\n\n<p align="center">\n  <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive source on GitHub" src="https:\/\/img\.shields\.io\/badge\/Source-1E2A38\?style=flat-square&logo=github&logoColor=white"><\/a>\n  <a href="https:\/\/localdive\.info\/\?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-now-site-badge"><img alt="localdive website" src="https:\/\/img\.shields\.io\/badge\/Website-1E2A38\?style=flat-square"><\/a>\n<\/p>\n\n## Models and projects\n/,
+  /## Now\n\n<p align="center">\n  <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="[^"]+" src="[^"]+" width="\d+"><\/a>\n<\/p>\n\n<p align="center">\n  A fully local, free and open source alternative to OpenAI Skydive: talk to your computer and it listens, answers and does the task on Mac, Windows and Linux\.\n<\/p>\n\n<p align="center">\n  Start it once\. It stays running in the background and keeps listening, like Skydive\. Mute it any time\. A tray or menu bar icon opens the bar, and localdive can start at login\.\n<\/p>\n\n<p align="center">\n  <a href="https:\/\/github\.com\/EschatiaLabs\/localdive"><img alt="localdive source on GitHub" src="https:\/\/img\.shields\.io\/badge\/Source-1E2A38\?style=flat-square&logo=github&logoColor=white"><\/a>\n  <a href="https:\/\/localdive\.info\/\?utm_source=github&utm_medium=readme&utm_campaign=mertkayacs-repo&utm_content=localdive-now-site-badge"><img alt="localdive website" src="https:\/\/img\.shields\.io\/badge\/Website-1E2A38\?style=flat-square"><\/a>\n<\/p>\n\n## Models and projects\n/,
 );
 assert.ok(now, "The Now block (localdive banner, product lines, source and site links) is missing or changed.");
 assert.equal(now?.[0].match(/style=flat-square/g)?.length, 2, "The Now block needs two flat-square badges.");
@@ -125,7 +126,7 @@ const catalogUrls = new Set([...catalog.matchAll(/href="([^"]+)"/g)].map((m) => 
 const blockOf = (name) => catalog.split(/\n\n+/).find((x) => x.includes("**[" + name + "](")) ?? "";
 const featuredCard = blockOf("localdive") + "\n" + (catalog.split(/\n\n+/)[catalog.split(/\n\n+/).findIndex((x) => x.includes("**[localdive](")) + 1] ?? "");
 assert.ok(featuredCard.includes('<a href="https://github.com/EschatiaLabs/localdive"><img alt="localdive" src="https://raw.githubusercontent.com/mertkayacs/mertkayacs/master/docs/brand/svg/localdive-logo.svg" width="32"></a>'), "The localdive logo must link to the repository.");
-assert.ok(featuredCard.includes('**[localdive](https://github.com/EschatiaLabs/localdive)**: The #1 fully local, free and open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.'), "The localdive name must link to the repository without changing its text.");
+assert.ok(featuredCard.includes('**[localdive](https://github.com/EschatiaLabs/localdive)**: A fully local, free and open source alternative to OpenAI Skydive. Local models see your screen, point, click, type, listen and talk back, on Windows, macOS and Linux.'), "The localdive name must link to the repository without changing its text.");
 for (const link of ["https://github.com/EschatiaLabs/localdive/releases", "https://github.com/EschatiaLabs/homebrew-tap", "https://github.com/EschatiaLabs/scoop-bucket"]) {
   assert.ok(featuredCard.includes('href="' + link + '"'), 'localdive link missing: ' + link);
 }
